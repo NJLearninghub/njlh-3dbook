@@ -113,6 +113,8 @@ export function build(lab){
   function stepRK(h){const a1=accel(phi,w),k1=w,a2=accel(phi+h/2*k1,w+h/2*a1),k2=w+h/2*a1,a3=accel(phi+h/2*k2,w+h/2*a2),k3=w+h/2*a2,a4=accel(phi+h*k3,w+h*a3),k4=w+h*a3;
     phi+=h/6*(k1+2*k2+2*k3+k4);w+=h/6*(a1+2*a2+2*a3+a4)}
   const wv=(i,v)=>C[i].g.localToWorld(v.clone());
+  // every text label in the scene can be switched off at once; this hides the drawing only, not the object, so the rest of the logic is untouched
+  const applyLabels=()=>{const on=P.labels!==false;root.traverse(o=>{if(o.isSprite&&o.material.visible!==on)o.material.visible=on})};
   function place(){rot.rotation.z=phi;rot.updateMatrixWorld(true);const two=P.coils===2;C[1].g.visible=BR[1].g.visible=two;
     const plain=P.ring!=='split';C[0].ring.visible=!plain;C[0].plain.visible=plain;for(const l of C[0].pq)l.visible=!plain;BR[0].X.position.z=ZR1+(plain?.2:0);BR[0].Y.position.z=ZR1-(plain?.2:0);
     const s=M.sense(P,phi),tau=M.torque(P,phi),F=M.force(P),flen=Math.min(.8+.9*F,3.6),h=C[0].h;
@@ -177,7 +179,7 @@ export function build(lab){
     shots:{main:shot([7.6,9,14.2],[0,3.1,.6],42,[10.5,12.4,22]),end:shot([.9,4.4,17],[0,3.5,0],40,[1.2,5,25]),angle:shot([6.4,5.2,25.5],[6.4,3.2,0],42,[13.1,3.6,17.5])},
     onStep(){setGraph();reset()},
     onPredict(){},
-    onParam(k){if(k==='slow')return;if(k==='graph'){setGraph();return}
+    onParam(k){if(k==='slow')return;if(k==='labels'){applyLabels();return}if(k==='graph'){setGraph();return}
       if(k==='field'||k==='forces'||k==='dots'){place();return}
       if(k==='A'){buildCoil(0);buildCoil(1)}
       if(running&&(k==='N'||k==='I'||k==='B'||k==='A')){place();return}
@@ -192,6 +194,6 @@ export function build(lab){
       else if(id==='nudge'){if(!running){running=true;held=false;lab.setPlaying(true)}w+=1.2*drive()}},
     play(){if(!running)go();else lab.setPlaying(!lab.playing)},
     onTheme(){lab.graph.legend();lab.graph.dirty=true},
-    update(dt){if(P.dots){const s=M.sense(P,phi),k=Math.min(dt,.05)*(P.slow?.25:1)*.8*P.I,ext=(s!==0||(P.coils===2&&M.sense(P,phi+Math.PI/2)!==0))?(P.rev?-1:1):0;
+    update(dt){applyLabels();if(P.dots){const s=M.sense(P,phi),k=Math.min(dt,.05)*(P.slow?.25:1)*.8*P.I,ext=(s!==0||(P.coils===2&&M.sense(P,phi+Math.PI/2)!==0))?(P.rev?-1:1):0;
         moveDots(C[0].dots,k*s);moveDots(dR,k*ext);moveDots(dLft,k*ext)}
       if(!running||!lab.playing)return;advance(Math.min(dt,.05)*(P.slow?.25:1));place();sample()}}}

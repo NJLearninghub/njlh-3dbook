@@ -13,7 +13,7 @@ export const GAP=6;                 // half-width of the commutator gap, degrees
 export const J=.015;                // moment of inertia of coil, axle and flywheel (kg m²)
 export const C=.1/(Math.PI*Math.PI);// friction torque per rad/s
 export const TS=.001;               // static/sliding friction torque (N m): the coil sticks while |τ| < TS
-export const defaults={N:50,I:2,B:.2,A:25,phi0:0,ring:'split',rev:false,swap:false,on:true,coils:1,view:'main',field:true,forces:true,dots:true,graph:true,slow:false};
+export const defaults={N:50,I:2,B:.2,A:25,phi0:0,ring:'split',rev:false,swap:false,on:true,coils:1,view:'main',field:true,forces:true,dots:true,graph:true,labels:true,slow:false};
 const rad=d=>d*Math.PI/180;
 export const width=p=>p.A*1e-4/L;                         // AD = BC (m)
 export const force=p=>p.N*p.I*L*p.B;                      // on each long side (N)
