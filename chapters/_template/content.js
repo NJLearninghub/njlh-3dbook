@@ -6,7 +6,9 @@ export default {
   question:'The guiding question for the whole chapter?',
   steps:[
     {id:'s1',title:'First step',shot:'overview',set:{a:1},/* layers:['main'], mode:'real', auto:'actionId', focus:['a'] */
+     predict:{q:'Before you try it: what will happen?',options:['A','B','C'],answer:1},  // optional; hides "What to expect" until the student commits
      question:'What happens when…?',action:'Drag the slider a.',expected:'You should see…',conclusion:'Because $x = a t$ …'},
     {id:'s2',title:'Second step',shot:'close',question:'…?',action:'…',expected:'…',conclusion:'…'}],
-  quiz:[{q:'Question?',options:['A','B','C','D'],answer:0,why:'Explanation.'}]
+  recap:{formulas:['x=a\\sin t'],points:['One line per idea a student must remember.'],mistakes:['The usual slip, said plainly.'],exam:['Typical question types.']},
+  quiz:[{tag:'Board-style',q:'Question?',options:['A','B','C','D'],answer:0,why:'Explanation.'}]  // tags: NCERT-type · Board-style · JEE-style · NEET-style · GUJCET-style (never claim a real past-paper year unless checked)
 };

@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics checks · NJ Learning Hub 3D Book</title>
+<style>body{font:15px Georgia,serif;margin:0 auto;max-width:860px;padding:16px;background:#f6f1e4;color:#1d1b18}h1{font-size:22px}table{border-collapse:collapse;width:100%;margin-bottom:18px}td{padding:4px 6px;border-bottom:1px solid #0001;vertical-align:top}.ok{color:#2e9b5b}.no{color:#c8433a;font-weight:600}small{color:#0009}</style></head>
+<body><h1>Physics checks</h1><p id="sum">Running…</p><div id="out"></div>
+<script type="module">
+// Lists chapters from catalog.json and runs each chapter's checks.js (serve the site first: python3 -m http.server).
+const cat=await (await fetch('../catalog.json')).json();let pass=0,fail=0,html='';
+for(const c of cat.chapters.filter(c=>c.status==='live'&&c.path)){let C;try{C=(await import('../'+c.path+'checks.js')).default}catch{html+=`<h2>${c.title}</h2><p class="no">no checks.js</p>`;continue}
+  html+=`<h2>${c.title}</h2><table>`;for(const t of C){let got,ok,err='';try{got=t.got();const d=t.abs?Math.abs(got-t.want):Math.abs(got-t.want)/Math.max(Math.abs(t.want),1e-300);ok=isFinite(got)&&d<=t.tol}catch(e){ok=false;err=e.message}
+    ok?pass++:fail++;html+=`<tr><td class="${ok?'ok':'no'}">${ok?'✓':'✗'}</td><td>${t.name}${t.src?`<br><small>${t.src}</small>`:''}</td><td>${typeof got==='number'?+got.toPrecision(6):err}</td><td><small>want ${t.want}</small></td></tr>`}html+='</table>'}
+document.getElementById('out').innerHTML=html;document.getElementById('sum').innerHTML=`<b class="${fail?'no':'ok'}">${pass} passed, ${fail} failed</b>`;
+</script></body></html>

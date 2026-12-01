@@ -113,7 +113,15 @@ export function build(lab){
   function vis(){const on=lab.layersOn;for(const[k,g]of Object.entries(L))g.visible=(!on||on.includes(k))&&(k==='urn'?!!P.urn:!P.urn)}
   function relayout(){layout();treeText()}
   relayout();
-  return{layers:L,
+  const pc=v=>(v*100).toFixed(1)+'%';
+  const inspect=[
+    {obj:people,title:()=>`${M.N} people`,read:()=>{const c=M.counts(P);return[['have the disease',`${c.nD}`],['healthy',`${c.nH}`],['true positives',`${c.TP}`],['false positives',`${c.FP}`],['false negatives',`${c.FN}`],['true negatives',`${c.TN}`]]},
+      note:()=>{const c=M.counts(P);return`Of the ${c.TP+c.FP} who test positive, only ${c.TP} are ill.`}},
+    {obj:tpB,title:'True positives',read:()=>{const b=M.bayes(P.prev/100,P.sens/100,P.fpr/100);return[['P(D) × P(+|D)',`${(b.a).toFixed(4)}`],['share of all positives',pc(b.post)]]},note:()=>'This share is P(D|+), the answer Bayes’ theorem gives.'},
+    {obj:fpB,title:'False positives',read:()=>{const b=M.bayes(P.prev/100,P.sens/100,P.fpr/100);return[['P(D′) × P(+|D′)',`${(b.b).toFixed(4)}`],['share of all positives',pc(1-b.post)]]},note:()=>'When the disease is rare, the healthy majority supplies most of the positives.'},
+    ...bags.map(({g},i)=>({obj:g,title:`Bag ${U.names[i]}`,read:l=>{const u=M.urnPost(),st=l.state||M.newTally();return[['prior P(E)',U.priorTxt[i]],['P(red | this bag)',`${U.red[i]}/${U.size}`],['posterior P(E | red)',`${u.post[i].toFixed(3)}`],['reds drawn from here',`${st.fromBag[i]} of ${st.red}`]]},
+      note:()=>'Posterior = prior × likelihood ÷ P(red).'}))];
+  return{layers:L,inspect,
     shots:{overview:{pos:[0,7.5,10],target:[0,.3,0],fov:40,portrait:{pos:[0,13,14],target:[0,.3,-.5],fov:50}},
       split:{pos:[0,9.5,8.5],target:[0,.8,-.8],fov:44,drift:.06},
       low:{pos:[-9.5,3.8,8.5],target:[-2.8,.6,-.5],fov:44},

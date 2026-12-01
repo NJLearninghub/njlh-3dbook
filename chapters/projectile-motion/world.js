@@ -44,7 +44,13 @@ export function build(lab){
   function fire(){t=0;running=true;tr.clear();lab.setPlaying(true);lab.beep(140,.25,'sawtooth');lab.rig.shake=.25}
   const Tmax=()=>Math.max(cur.real.at(-1).t,cur.cmp?cur.cmp.at(-1).t:0);
   layout();
-  return{layers:L,
+  const f1=v=>(+v).toFixed(1),f2=v=>(+v).toFixed(2);
+  const ballRows=(pts,th)=>{if(!pts)return[];const q=M.at(pts,t);return[['launch angle',`${th}°`],['time',`${f2(q.t)} s`],['x',`${f1(q.x)} m`],['height',`${f1(q.y)} m`],['vₓ',`${f1(q.vx)} m/s`],['vᵧ',`${f1(q.vy)} m/s`],['speed',`${f1(Math.hypot(q.vx,q.vy))} m/s`]]};
+  const inspect=[
+    {obj:ball,title:'Ball',read:l=>ballRows(cur.real,P.th),note:l=>l.mode==='real'?'Air drag slows both vₓ and vᵧ, so the path is not a true parabola.':'vₓ never changes; vᵧ falls by g = 9.8 m/s every second.'},
+    {obj:ball2,title:'Second ball',read:()=>ballRows(cur.cmp,90-P.th),note:()=>'Launched at 90° − θ with the same speed.'},
+    {obj:barrel,title:'Cannon',read:()=>{const I=M.ideal(P.u,P.th,P.g,P.h);return[['launch speed u',`${P.u} m/s`],['angle θ',`${P.th}°`],['u cos θ',`${f1(I.ux)} m/s`],['u sin θ',`${f1(I.uy)} m/s`],['height of launch',`${P.h} m`]]}}];
+  return{layers:L,inspect,
     shots:{overview:{pos:[0,5,14.5],target:[0,2,0],fov:38},side:{pos:[0,2.8,16.5],target:[0,2.4,0],fov:40,drift:.08},
       top:{pos:[2,6.5,8],target:[0,3.2,0],fov:42},wide:{pos:[-2,7,16],target:[0,2,0],fov:40},cliff:{pos:[-9,5,9],target:[-1,2.2,0],fov:44},low:{pos:[-8,.8,6],target:[0,1.8,0],fov:46}},
     onStep(s,lab){lab.layersOn=s.layers;t=0;running=false;tr.clear();layout()},

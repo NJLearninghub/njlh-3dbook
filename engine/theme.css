@@ -71,3 +71,72 @@ hr.soft{border:0;border-top:1px solid var(--glassB);margin:10px 0}
 .qq button.ok{background:var(--ok);color:#fff}.qq button.no{background:var(--bad);color:#fff}
 .qq .why{font-size:13px;color:var(--muted);margin-top:6px;display:none}.qq.done .why{display:block}
 body.cover #ui,body.cover .brand,body.cover #hint,body.cover #menu{display:none!important}
+
+/* ---- v2: predict-first, recap, graph strip, present mode, accessibility ---- */
+:focus-visible{outline:2.5px solid var(--acc2);outline-offset:2px}
+#bar button:focus-visible{outline-offset:-2px}
+.sec.pred .opts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.sec.pred p{margin:2px 0 4px}
+.sec.pred button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.sec.pred button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.sec.pred button:disabled{cursor:default;opacity:1}
+.sec.pred button:disabled:not(.ok):not(.no):not(.miss){opacity:.55}
+.sec.pred .multi button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sec.pred button.miss{border:2px dashed var(--ok);color:var(--ok);background:none}
+button.skip{font:inherit;font-size:12px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:2px 0}
+.reveal.locked{position:relative;max-height:3.2em;overflow:hidden;filter:blur(3px);opacity:.5;pointer-events:none;user-select:none}
+.reveal.locked::after{content:'';position:absolute;inset:0}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.04em;padding:1px 7px;border-radius:999px;background:var(--acc2);color:#fff;vertical-align:1px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px}.mh b{font-size:18px}
+#quiz ul{margin:4px 0 6px;padding-left:20px}#quiz li{margin:3px 0}
+#graph{position:fixed;z-index:3;left:12px;top:max(56px,calc(env(safe-area-inset-top) + 44px));width:min(380px,calc(100% - 24px));padding:6px 10px 8px;display:none}
+#graph.show{display:block}
+#graph canvas{display:block;width:100%;height:110px}
+#graph .gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;flex-wrap:wrap}
+#graph .gt{font-weight:600}
+#graph .gl{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted)}
+#graph .gl i{display:inline-block;width:12px;height:3px;border-radius:2px;background:var(--c);margin-right:4px;vertical-align:3px}
+#graph .gl small{font-size:11px}
+@media(max-width:600px){#graph canvas{height:84px}#graph{top:max(50px,calc(env(safe-area-inset-top) + 40px))}}
+@media(orientation:landscape) and (max-height:500px){#graph{width:280px}#graph canvas{height:64px}}
+body.present #hint{display:none}
+body.present #cardBody{font-size:18px;line-height:1.5}
+body.present #cardHead .t{font-size:21px}
+body.present .sec.q p{font-size:20px}
+body.present .row{font-size:17px;grid-template-columns:72px 1fr 92px}
+body.present .reads b{font-size:20px}
+body.present #graph canvas{height:150px}
+@media(min-width:1000px){body.present #ui{width:480px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body.cover #graph{display:none!important}
+[hidden]{display:none!important}
+/* ---- v3: book-style figure caption and tap-to-inspect cards ---- */
+:root{--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+#fig{position:fixed;top:max(16px,env(safe-area-inset-top));right:14px;z-index:3;display:flex;align-items:baseline;gap:8px;max-width:min(46vw,520px);pointer-events:none;color:var(--muted)}
+#fig .fn{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+#fig i{font-size:14px;color:var(--txt);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hint{top:max(38px,calc(env(safe-area-inset-top) + 24px))}
+@media(min-width:1000px){#fig{right:432px}#hint{right:432px}}
+@media(max-width:600px){#fig i{display:none}#hint{display:none}}
+#peek{position:fixed;left:0;top:0;z-index:6;min-width:190px;max-width:260px;padding:8px 12px 10px;border-radius:16px;font-size:13px;display:none;will-change:transform}
+#peek.show{display:block}
+#peek .ph{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+#peek .pk{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#peek .ph b{flex:1;font-size:14px}
+#peek .px{background:none;border:0;color:var(--muted);cursor:pointer;font-size:13px;padding:2px 4px}
+#peekB div{display:flex;justify-content:space-between;gap:12px;padding:2px 0;border-top:1px solid var(--chip)}
+#peekB span{color:var(--muted)}
+#peekB b{font-family:var(--mono);font-size:12.5px;font-weight:600;white-space:nowrap}
+#peekN{margin:6px 0 0;font-size:12px;font-style:italic;color:var(--muted);line-height:1.35}
+#peekDot{position:fixed;left:0;top:0;z-index:6;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(123,77,255,.25);display:none;pointer-events:none}
+#peekDot.show{display:block}
+body.cover #fig,body.cover #peek,body.cover #peekDot{display:none!important}
+body.present #fig i{font-size:17px}
+/* ---- v4: the graph never covers the figure: the scene is framed below it (engine/view.js), and it folds to a tab ---- */
+#graph .gh{position:relative;padding-right:52px}
+#graph .gx{position:absolute;right:-4px;top:-2px;font:inherit;font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--glassB);background:var(--chip);color:var(--txt);cursor:pointer}
+#graph.min{width:auto;padding:4px 6px 4px 12px}
+#graph.min .gl,#graph.min canvas{display:none}
+#graph.min .gh{padding-right:0;flex-wrap:nowrap;align-items:center}
+#graph.min .gx{position:static}
+@media(max-width:600px){#graph{padding:4px 8px 6px}#graph .gh{font-size:11px}#graph .gl{gap:6px}#graph canvas{height:72px}}

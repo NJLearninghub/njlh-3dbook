@@ -122,7 +122,7 @@ export function build(lab){
 <g font-family="Georgia" font-style="italic" font-size="11" fill="#1d1b18"><text x="34" y="88">B</text><text x="60" y="78">C</text><text x="228" y="38">D</text><text x="248" y="36">E</text>
 <text x="8" y="104">A₁,P₁</text><text x="258" y="50">A₂,P₂</text><text x="20" y="134">h₁</text><text x="260" y="110">h₂</text><text x="44" y="138" font-size="9">v₁Δt</text><text x="214" y="80" font-size="9">v₂Δt</text></g>
 <text x="150" y="166" text-anchor="middle" font-size="9" fill="#5a5345">Redrawn after NCERT XI Fig. 9.9 · h to the centre line</text></svg>`;
-  Object.assign(ref.style,{position:'fixed',left:'14px',top:'64px',width:'min(300px,46vw)',padding:'6px 8px',borderRadius:'14px',zIndex:5,pointerEvents:'none'});document.body.appendChild(ref);
+  Object.assign(ref.style,{position:'fixed',left:'14px',top:'64px',width:'min(300px,46vw)',padding:'6px 8px',borderRadius:'14px',zIndex:5,pointerEvents:'none'});document.body.appendChild(ref);lab.addOverlay?.(ref);
   // ---------- scene switching ----------
   function applyScene(){const sc=P.scene,K=KEYS[sc];L.pipe.visible=sc==='pipe';L.packet.visible=sc==='pipe'&&!!P.packet;L.bars.visible=sc==='pipe'&&!!P.bars;L.tank.visible=sc==='tank';L.lift.visible=sc==='lift';
     ground.visible=sc!=='lift';
@@ -130,10 +130,21 @@ export function build(lab){
     document.querySelectorAll('#console .row').forEach(r=>r.style.display=K.s.includes(r.dataset.k)?'':'none');
     document.querySelectorAll('#console [data-r]').forEach(e=>e.parentElement.style.display=K.r.includes(e.dataset.r)?'':'none');
     document.querySelectorAll('#console [data-b]').forEach(e=>e.style.display=K.b.includes(e.dataset.b)&&!(e.dataset.b==='spin'&&P.obj!=='ball')&&!(e.dataset.b==='ex914'&&P.obj==='ball')?'':'none')}
-  function layout(){if(P.scene==='pipe')layoutPipe();else if(P.scene==='tank')layoutTank();else layoutLift();applyScene()}
+  // invisible tap targets at the inlet and outlet ends of the pipe (raycast still hits a mesh whose material is hidden)
+  const hitM=new THREE.MeshBasicMaterial({visible:false}),hIn=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),hitM),hOut=hIn.clone();L.pipe.add(hIn,hOut);
+  const placeHits=()=>{for(const[h,sp]of[[hIn,.07],[hOut,.93]]){h.position.copy(C(sp));h.scale.setScalar(Math.max(R(sp)*1.3,.35))}};
+  function layout(){if(P.scene==='pipe'){layoutPipe();placeHits()}else if(P.scene==='tank')layoutTank();else layoutLift();applyScene()}
   layout();setTimeout(applyScene,0);
   const RESET={pipe:{v1:1.5,r1:2,r2:1.2,h1:1,h2:3,P1:40,rho:1000},tank:{hT:1.8,y1:1,PT:0,rho:1000},lift:{...M.EX914}};
-  return{layers:L,
+  const sect=n=>({obj:n===1?hIn:hOut,title:n===1?'Inlet (section 1)':'Outlet (section 2)',read:()=>{const q=M.pipe(P),v=n===1?q.v1:q.v2,pr=n===1?q.P1:q.P2,ke=n===1?q.ke1:q.ke2,pe=n===1?q.pe1:q.pe2;
+    return[['speed v',`${v.toFixed(2)} m/s`],['height h',`${(n===1?P.h1:P.h2).toFixed(2)} m`],['pressure P (gauge)',M.fmtP(pr)],['½ρv²',M.fmtP(ke)],['ρgh',M.fmtP(pe)],['P + ½ρv² + ρgh',M.fmtP(pr+ke+pe)]]},
+    note:()=>'The last line is the same at both ends: that is Bernoulli’s equation.'});
+  const inspect=[sect(1),sect(2),
+    {obj:hole,title:'Hole in the tank',read:()=>{const r=M.tank(P);return[['depth below the surface h',`${P.hT} m`],['speed of efflux v',`${r.v.toFixed(2)} m/s`],['open-tank value √(2gh)',`${r.vOpen.toFixed(2)} m/s`],['range on the floor',`${r.range.toFixed(2)} m`]]},
+      note:()=>P.PT>0?'Extra pressure on top pushes the water out faster than √(2gh).':'Torricelli: the water leaves as fast as if it had fallen freely through h.'},
+    {obj:ball,title:'Spinning ball',read:()=>{const l=M.lift(P);return[['air speed above',`${P.vt} m/s`],['air speed below',`${P.vb} m/s`],['pressure difference',M.fmtP(l.dP)]]},note:()=>'Faster air on one side means lower pressure there: the ball swings that way (Magnus effect).'},
+    {obj:wing,title:'Wing',read:()=>{const l=M.lift(P);return[['air speed above',`${P.vt} m/s`],['air speed below',`${P.vb} m/s`],['pressure difference ½ρ(v_top² − v_bottom²)',M.fmtP(l.dP)],['wing area',`${P.Aw} m²`],['lift F = ΔP × A',`${l.F.toFixed(0)} N`]]}}];
+  return{layers:L,inspect,
     shots:{fig:{pos:[0,3.6,18],target:[0,2,0],fov:40},packet:{pos:[-3,4,11.5],target:[-.3,1.9,0],fov:42,drift:.06},outlet:{pos:[6,5,9.5],target:[2.5,2.6,0],fov:42},
       bars:{pos:[2,7,16],target:[0,2,-1.2],fov:42},level:{pos:[0,2,13],target:[0,1,0],fov:42},
       tank:{pos:[2,2.6,8.5],target:[.3,1.3,0],fov:42},tank2:{pos:[-3,3.8,10.5],target:[1.4,1.4,0],fov:44},

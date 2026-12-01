@@ -14,15 +14,18 @@ export function canvasTex(w,h,draw){const c=document.createElement('canvas');c.w
 /** Hatching lines on a w×h rectangle (local XY plane). */
 export function hatch(w,h,n=10,op=.45){const p=[];for(let i=0;i<n;i++){const x=-w/2+i/n*w;p.push(new THREE.Vector3(x,-h/2,0),new THREE.Vector3(Math.min(x+h*.6,w/2),h/2,0))}
   return new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p),new THREE.LineBasicMaterial({color:COL.ink,transparent:true,opacity:op}))}
-/** Label sprite (always faces camera, drawn on top). label.setText(t) to change. */
+/** Label sprite (always faces camera, drawn on top). label.setText(t) to change. The sprite widens to fit long text. */
+const FONT='italic bold 62px Georgia, serif';let mctx=null;
+const textW=t=>{try{mctx=mctx||document.createElement('canvas').getContext('2d');mctx.font=FONT;return mctx.measureText(t).width||0}catch{return 0}};
 export function label(text,{color='#1d1b18',size=1,bg='rgba(255,255,255,.88)'}={}){
-  const mk=t=>canvasTex(256,96,(g,w,h)=>{g.fillStyle=bg;g.strokeStyle='#1d1b18';g.lineWidth=4;g.beginPath();g.roundRect(4,4,w-8,h-8,18);g.fill();g.stroke();g.fillStyle=color;g.font='italic bold 62px Georgia, serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,h/2+2)});
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mk(text),depthTest:false,toneMapped:false}));s.renderOrder=10;s.userData.base=size;
-  s.setText=t=>{if(t===s.userData.text)return;s.userData.text=t;s.material.map.dispose();s.material.map=mk(t)};s.userData.text=text;
-  s.scale.set(1.2*size,.45*size,1);LABELS.add(s);return s}
+  const mk=t=>{const w=Math.max(256,Math.ceil(textW(t)+52));return canvasTex(w,96,(g,w,h)=>{g.fillStyle=bg;g.strokeStyle='#1d1b18';g.lineWidth=4;g.beginPath();g.roundRect(4,4,w-8,h-8,18);g.fill();g.stroke();g.fillStyle=color;g.font=FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,h/2+2)})};
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mk(text),depthTest:false,toneMapped:false}));s.renderOrder=10;s.userData.base=size;s.userData.k=1;
+  const fit=()=>{const a=(s.material.map.image?.width||256)/96,b=s.userData.base*s.userData.k;s.scale.set(.45*b*a,.45*b,1)};s.userData.fit=fit;
+  s.setText=t=>{if(t===s.userData.text)return;s.userData.text=t;s.material.map.dispose();s.material.map=mk(t);fit()};s.userData.text=text;
+  fit();LABELS.add(s);return s}
 export const LABELS=new Set();
 /** Scale all labels (engine calls with ~1.35 on phones so text stays readable). */
-export function scaleLabels(k){for(const s of LABELS){const b=s.userData.base;s.scale.set(1.2*b*k,.45*b*k,1)}}
+export function scaleLabels(k){for(const s of LABELS){s.userData.k=k;s.userData.fit()}}
 /** Polyline; line.setPts([Vector3...]). */
 export function line(color=COL.ink,{dashed=false,dash=.12,gap=.08,opacity=1}={}){
   const mat=dashed?new THREE.LineDashedMaterial({color,dashSize:dash,gapSize:gap,transparent:opacity<1,opacity}):new THREE.LineBasicMaterial({color,transparent:opacity<1,opacity});

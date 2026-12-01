@@ -35,9 +35,15 @@ export function build(lab){
     tR1.position.set(XA-1.05,Y+R1*kr/2,0);tR2.position.set(XB+1.05,Y+R2*kr/2,0);
     tR1.setText(M.sig(Math.sqrt(f.A1/Math.PI)*100,3)+' cm');tR2.setText(M.sig(Math.sqrt(f.A2/Math.PI)*100,3)+' cm');
     capNote.setText(`v₂=${M.sig(ratio,3)}v₁`);capNote.visible=true;
-    parts.st.mode=P.bands?'bands':'plain';parts.place()}
+    parts.st.mode=P.bands?'bands':'plain';parts.place();placeHits()}
+  // invisible tap targets around each gate (raycast still hits a mesh whose material is hidden)
+  const hitMat=new THREE.MeshBasicMaterial({visible:false}),mkHit=G=>{const h=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1.6,24),hitMat);h.rotation.z=Math.PI/2;L.gauges.add(h);G.hit=h;return h};mkHit(G1);mkHit(G2);
+  const placeHits=()=>{const {R1,R2}=vis();for(const[G,R]of[[G1,R1],[G2,R2]]){G.hit.scale.set(R*kr,1,R*kr);G.hit.position.set(G.x,Y,0)}};
   layout();
-  return{layers:L,
+  const sec=n=>({obj:n===1?G1.hit:G2.hit,title:n===1?'Section 1 (inlet)':'Section 2 (outlet)',read:()=>{const f=M.flow(P),R=n===1?Math.sqrt(f.A1/Math.PI)*100:Math.sqrt(f.A2/Math.PI)*100,a=n===1?f.A1:f.A2,v=n===1?P.v1:f.v2;
+    return[['radius',`${M.sig(R,3)} cm`],['area A',`${M.sig(a*1e4,4)} cm²`],['speed v',`${M.sig(v,4)} m/s`],['A × v',`${M.sig(a*v*1e6,4)} cm³/s`]]},note:()=>'The same volume passes every section each second, so A × v is the same here as at the other gate.'});
+  const inspect=[sec(1),sec(2)];
+  return{layers:L,inspect,
     shots:{overview:{pos:[0,4.6,17.5],target:[0,1.9,0],fov:40},
       inlet:{pos:[-9,3.6,9],target:[-2.5,1.7,0],fov:42},
       outlet:{pos:[8.5,3.8,9.5],target:[2.2,1.7,0],fov:42},

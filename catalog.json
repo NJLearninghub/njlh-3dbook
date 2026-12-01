@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "book": "NJ Learning Hub \u00b7 3D Physics & Maths Book",
+  "book": "NJ Learning Hub · 3D Physics & Maths Book",
   "author": "Nihal Jani",
   "syllabus": "NCERT rationalised textbooks (2023-24 onwards)",
   "chapters": [
@@ -18,6 +18,31 @@
       "status": "soon",
       "question": "",
       "path": null
+    },
+    {
+      "slug": "motion-in-a-straight-line",
+      "title": "Motion in a Straight Line",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 2,
+        "title": "Motion in a Straight Line"
+      },
+      "question": "How can one graph tell you how far a car went, how fast it was going and how hard it braked?",
+      "steps": [
+        "Steady speed",
+        "Speeding up",
+        "Area = distance",
+        "Stopping distance",
+        "Free fall",
+        "Thrown up from a building",
+        "Relative velocity",
+        "Real vs ideal"
+      ],
+      "path": "chapters/motion-in-a-straight-line/",
+      "cover": null,
+      "status": "live",
+      "engine": true
     },
     {
       "slug": "physics-11-02-motion-in-a-straight-line",
@@ -75,11 +100,61 @@
         "Velocity is tangent",
         "Acceleration to the centre",
         "Double the speed",
-        "\u03c9, T and \u03bd",
+        "ω, T and ν",
         "Cut the string"
       ],
       "path": "chapters/uniform-circular-motion/",
       "cover": "covers/uniform-circular-motion.jpg",
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "newtons-laws-of-motion",
+      "title": "Newton’s Laws of Motion",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 4,
+        "title": "Laws of Motion"
+      },
+      "question": "Does a moving thing need a force to keep it moving, or only to change its motion?",
+      "steps": [
+        "First law: the puck",
+        "Inertia in a braking bus",
+        "Second law: a ∝ F",
+        "Second law: a ∝ 1/m",
+        "Impulse: taking a catch",
+        "Third law: pushing apart",
+        "Conservation of momentum",
+        "Real vs ideal: friction"
+      ],
+      "path": "chapters/newtons-laws-of-motion/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "free-body-diagrams",
+      "title": "Free-Body Diagram Studio",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 4,
+        "title": "Laws of Motion"
+      },
+      "question": "Which forces act on a body, and how do you turn them into an equation?",
+      "steps": [
+        "A book on a table",
+        "Incline: resting on a slope",
+        "Incline: sliding down",
+        "Block pressed against a wall",
+        "Two blocks and a pulley",
+        "Block on a table, block hanging",
+        "Your weight in a lift",
+        "Two blocks in contact"
+      ],
+      "path": "chapters/free-body-diagrams/",
+      "cover": null,
       "status": "live",
       "engine": true
     },
@@ -99,6 +174,31 @@
       "path": null
     },
     {
+      "slug": "work-energy-and-power",
+      "title": "Work, Energy and Power",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 5,
+        "title": "Work, Energy and Power"
+      },
+      "question": "Where does the work you do go, and why does a bead on a smooth wire always climb back to the height it started from?",
+      "steps": [
+        "Work at an angle",
+        "Work–energy theorem",
+        "Work by a variable force",
+        "Energy swap in a spring",
+        "Bead on a smooth wire",
+        "Power of a lift motor",
+        "Elastic and inelastic collisions",
+        "Real world: where the energy goes"
+      ],
+      "path": "chapters/work-energy-and-power/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-11-05-work-energy-and-power",
       "title": "Work, Energy and Power",
       "subject": "physics",
@@ -112,6 +212,31 @@
       "status": "soon",
       "question": "",
       "path": null
+    },
+    {
+      "slug": "rotational-motion",
+      "title": "System of Particles and Rotational Motion",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 6,
+        "title": "System of Particles and Rotational Motion"
+      },
+      "question": "Why does a spinning dumbbell’s centre still fly in a clean parabola, and why does a skater spin faster when the arms come in?",
+      "steps": [
+        "Centre of mass",
+        "Motion of the centre of mass",
+        "Torque",
+        "Principle of moments",
+        "Moment of inertia",
+        "Work and rotational kinetic energy",
+        "Conservation of angular momentum",
+        "Real world: friction torque"
+      ],
+      "path": "chapters/rotational-motion/",
+      "cover": null,
+      "status": "live",
+      "engine": true
     },
     {
       "slug": "physics-11-06-system-of-particles-and-rotational-motion",
@@ -129,6 +254,31 @@
       "path": null
     },
     {
+      "slug": "gravitation",
+      "title": "Gravitation",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 7,
+        "title": "Gravitation"
+      },
+      "question": "Why does a planet speed up near the Sun, and how fast must a ball go to never fall back?",
+      "steps": [
+        "Kepler’s first and second laws",
+        "Kepler’s third law",
+        "g above the surface",
+        "g below the surface",
+        "Orbital speed: Newton’s cannon",
+        "Escape speed",
+        "Energy of a satellite",
+        "Real world: launching east"
+      ],
+      "path": "chapters/gravitation/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-11-07-gravitation",
       "title": "Gravitation",
       "subject": "physics",
@@ -142,6 +292,31 @@
       "status": "soon",
       "question": "",
       "path": null
+    },
+    {
+      "slug": "mechanical-properties-of-solids",
+      "title": "Mechanical Properties of Solids",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 8,
+        "title": "Mechanical Properties of Solids"
+      },
+      "question": "How much does a steel wire really stretch, and why does a crane rope need to be so thick?",
+      "steps": [
+        "Stress, strain and Hooke’s law",
+        "A thicker wire",
+        "Young’s modulus of different metals",
+        "Elastic potential energy",
+        "The stress–strain curve",
+        "Application: a crane rope",
+        "Shear modulus",
+        "Bulk modulus"
+      ],
+      "path": "chapters/mechanical-properties-of-solids/",
+      "cover": null,
+      "status": "live",
+      "engine": true
     },
     {
       "slug": "physics-11-08-mechanical-properties-of-solids",
@@ -185,7 +360,7 @@
     },
     {
       "slug": "bernoullis-theorem",
-      "title": "Bernoulli\u2019s Principle",
+      "title": "Bernoulli’s Principle",
       "subject": "physics",
       "class": 11,
       "ncertChapter": {
@@ -196,19 +371,44 @@
       "question": "NCERT Fig. 9.9: why must the pressure change as fluid rises through a narrowing pipe?",
       "steps": [
         "The textbook figure (Fig. 9.9)",
-        "Equal volumes: v\u2081\u0394t and v\u2082\u0394t",
+        "Equal volumes: v₁Δt and v₂Δt",
         "Work done by the pressure forces",
         "Changes in KE and PE",
-        "Bernoulli\u2019s equation",
+        "Bernoulli’s equation",
         "Fluid at rest",
         "Level pipe: faster means lower pressure",
-        "Application: Torricelli\u2019s law",
+        "Application: Torricelli’s law",
         "Closed, pressurised tank",
         "Application: a spinning ball",
         "Lift on a wing (NCERT Ex 9.14)"
       ],
       "path": "chapters/bernoullis-theorem/",
       "cover": "covers/bernoullis-theorem.jpg",
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "pressure-viscosity-surface-tension",
+      "title": "Pressure, Viscosity and Surface Tension",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 9,
+        "title": "Mechanical Properties of Fluids"
+      },
+      "question": "Why does a 98 N push lift a car, why does a ball in oil stop speeding up, and why does water climb a thin tube?",
+      "steps": [
+        "Pressure grows with depth",
+        "The shape does not matter",
+        "Pascal’s law: the hydraulic lift",
+        "Viscous drag and terminal velocity",
+        "Small drops fall slowly",
+        "Capillary rise",
+        "Mercury goes down",
+        "Excess pressure in bubbles"
+      ],
+      "path": "chapters/pressure-viscosity-surface-tension/",
+      "cover": null,
       "status": "live",
       "engine": true
     },
@@ -228,6 +428,31 @@
       "path": null
     },
     {
+      "slug": "thermal-properties-of-matter",
+      "title": "Thermal Properties of Matter",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 10,
+        "title": "Thermal Properties of Matter"
+      },
+      "question": "Why does the temperature stop rising while ice melts, and why do railway lines have gaps?",
+      "steps": [
+        "Linear expansion",
+        "The bimetallic strip",
+        "Melting: heat without a temperature rise",
+        "Boiling takes far longer",
+        "Calorimetry: the method of mixtures",
+        "Conduction through two bars",
+        "Newton’s law of cooling",
+        "Using the law: the cooling pan"
+      ],
+      "path": "chapters/thermal-properties-of-matter/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-11-10-thermal-properties-of-matter",
       "title": "Thermal Properties of Matter",
       "subject": "physics",
@@ -241,6 +466,31 @@
       "status": "soon",
       "question": "",
       "path": null
+    },
+    {
+      "slug": "thermodynamics",
+      "title": "Thermodynamics",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 11,
+        "title": "Thermodynamics"
+      },
+      "question": "Where does the heat go when a gas expands, and why can no engine turn all of it into work?",
+      "steps": [
+        "Work is the area under the P–V curve",
+        "Locked piston: no work at all",
+        "Isothermal: all the heat becomes work",
+        "Adiabatic: the gas pays from its own energy",
+        "Fast compression heats the gas",
+        "A cycle: net work is the enclosed area",
+        "The Carnot engine sets the limit",
+        "Run it backwards: a refrigerator"
+      ],
+      "path": "chapters/thermodynamics/",
+      "cover": null,
+      "status": "live",
+      "engine": true
     },
     {
       "slug": "physics-11-11-thermodynamics",
@@ -258,6 +508,30 @@
       "path": null
     },
     {
+      "slug": "kinetic-theory",
+      "title": "Kinetic Theory",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 12,
+        "title": "Kinetic Theory"
+      },
+      "question": "How do invisible molecules hitting a wall make pressure, and what is temperature really?",
+      "steps": [
+        "Pressure is molecules hitting the walls",
+        "Squeeze the box: Boyle’s law",
+        "Heat it: faster molecules",
+        "Not all molecules have the same speed",
+        "Equipartition: collisions share the energy",
+        "Mean free path",
+        "Degrees of freedom and heat capacity"
+      ],
+      "path": "chapters/kinetic-theory/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-11-12-kinetic-theory",
       "title": "Kinetic Theory",
       "subject": "physics",
@@ -273,6 +547,57 @@
       "path": null
     },
     {
+      "slug": "simple-harmonic-motion",
+      "title": "Simple Harmonic Motion",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 13,
+        "title": "Oscillations",
+        "section": "13.3–13.8"
+      },
+      "question": "Why does a spring, a swing and a guitar string all keep the same beat?",
+      "steps": [
+        "Watch it oscillate",
+        "Shadow of a circle",
+        "Velocity and acceleration",
+        "The force law F = −kx",
+        "Bigger swing, same time",
+        "Energy goes back and forth",
+        "The simple pendulum",
+        "Real vs ideal"
+      ],
+      "path": "chapters/simple-harmonic-motion/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "springs-and-pendulums",
+      "title": "Springs and Pendulums",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 13,
+        "title": "Oscillations"
+      },
+      "question": "Why does a heavier mass bounce more slowly, and why does a pendulum keep better time in a falling lift… or does it?",
+      "steps": [
+        "More mass, longer period",
+        "Hanging it up changes nothing",
+        "Two springs end to end",
+        "Two springs side by side",
+        "Pendulum length",
+        "A pendulum in a lift",
+        "Big swings are a little slower",
+        "Resonance: shake it at the right rate"
+      ],
+      "path": "chapters/springs-and-pendulums/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-11-13-oscillations",
       "title": "Oscillations",
       "subject": "physics",
@@ -286,6 +611,31 @@
       "status": "soon",
       "question": "",
       "path": null
+    },
+    {
+      "slug": "waves",
+      "title": "Waves: Strings, Pipes and Beats",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 14,
+        "title": "Waves"
+      },
+      "question": "When a wave runs along a rope, what actually moves along it, and why can a flute or a guitar string play only certain notes?",
+      "steps": [
+        "The shape moves, the string does not",
+        "v = fλ: the string sets the speed",
+        "Tighter string, faster wave",
+        "Bouncing off the end",
+        "Only certain notes fit",
+        "A pipe closed at one end",
+        "Open at both ends",
+        "Beats: two forks, one wobbling sound"
+      ],
+      "path": "chapters/waves/",
+      "cover": null,
+      "status": "live",
+      "engine": true
     },
     {
       "slug": "physics-11-14-waves",
@@ -904,7 +1254,7 @@
     },
     {
       "slug": "bayes-theorem",
-      "title": "Bayes\u2019 Theorem",
+      "title": "Bayes’ Theorem",
       "subject": "maths",
       "class": 12,
       "ncertChapter": {

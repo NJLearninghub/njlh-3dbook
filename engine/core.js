@@ -4,13 +4,16 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {makeStage} from './stages.js';
 import {CameraRig} from './camera.js';
 import {UI} from './ui.js';
+import {Inspect} from './inspect.js';
+import {Graph} from './graph.js';
+import * as view from './view.js';
 import {scaleLabels} from './sketch.js';
 import * as progress from './progress.js';
 export {THREE};
 export async function boot({content,model,world,consoleSpec,root='../../'}){
   document.body.classList.add('lab');if(new URLSearchParams(location.search).has('cover'))document.body.classList.add('cover');
   const prefs=progress.prefs;if(prefs.get('dark',false))document.body.classList.add('dark');
-  const canvas=document.createElement('canvas');canvas.id='c';document.body.prepend(canvas);
+  const canvas=document.createElement('canvas');canvas.id='c';canvas.setAttribute('role','img');document.body.prepend(canvas);
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
   let pr=Math.min(devicePixelRatio||1,1.75);renderer.setPixelRatio(pr);
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -22,6 +25,12 @@ export async function boot({content,model,world,consoleSpec,root='../../'}){
   let actx;const beep=(f,d=.1,type='sine',vol=.14)=>{if(!lab.sound)return;try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch{}};
   const lab={THREE,scene,camera,renderer,stage,content,model,root,params:{...model.defaults},mode:'ideal',t:0,playing:false,step:0,sound:false,state:null,beep,
     get portrait(){return innerHeight>innerWidth}};
+  // ---- live graph strip (hidden until a world calls lab.graph.show(true))
+  lab.graph=new Graph();
+  // ---- floating panels the scene must stay clear of (the graph, a world's reference figure)
+  const overlays=[lab.graph.el];let reframe=()=>{};
+  const ro=typeof ResizeObserver==='function'?new ResizeObserver(()=>reframe()):null;
+  lab.addOverlay=el=>{overlays.push(el);ro?.observe(el);reframe()};ro?.observe(lab.graph.el);lab.graph.onChange=()=>reframe();
   // ---- world
   const W=await world.build(lab);lab.world=W;
   const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=3;controls.maxDistance=60;controls.maxPolarAngle=1.5;
@@ -35,7 +44,7 @@ export async function boot({content,model,world,consoleSpec,root='../../'}){
   function applyLayers(s){if(!W.layers)return;const on=s.layers;for(const[k,o]of Object.entries(W.layers))o.visible=!on||on.includes(k)}
   function go(i,{instant=false}={}){i=Math.max(0,Math.min(steps.length-1,i));const s=steps[i];lab.step=i;
     if(s.set)Object.assign(lab.params,s.set);if(s.mode)lab.mode=s.mode;applyLayers(s);rig.go(s.shot||Object.keys(W.shots)[0],instant);
-    W.onStep?.(s,lab);progress.markStep(content.slug,i);ui.showStep(i);
+    lab.inspect?.close();W.onStep?.(s,lab);progress.markStep(content.slug,i);ui.showStep(i);
     if(s.auto)action(s.auto);history.replaceState(null,'','#step-'+(i+1))}
   const setPlaying=p=>{lab.playing=p;ui.setPlaying(p)};lab.setPlaying=setPlaying;
   function param(k,v){lab.params[k]=v;W.onParam?.(k,lab);ui.sync()}
@@ -45,15 +54,23 @@ export async function boot({content,model,world,consoleSpec,root='../../'}){
   function theme(){const d=!document.body.classList.contains('dark');document.body.classList.toggle('dark',d);stage.setTheme(d);W.onTheme?.(d,lab);prefs.set('dark',d)}
   const ui=new UI(lab,consoleSpec,{go,param,action,mode,play,theme});lab.ui=ui;
   if(document.body.classList.contains('dark'))stage.setTheme(true);
+  // ---- tap-to-inspect (worlds that list inspectable bodies)
+  if(W.inspect?.length){lab.inspect=new Inspect(lab,canvas,W.inspect);const h=document.getElementById('hint');if(h)h.textContent='drag to look · tap a body for its numbers'}
   // KaTeX may finish loading after boot
   window.__kx=()=>ui.showStep(lab.step);
   // ---- keyboard
-  addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown')go(lab.step+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(lab.step-1);else if(e.key===' '){e.preventDefault();play()}else if(e.key==='q'&&content.quiz)ui.openQuiz();else if(e.key==='Escape')document.getElementById('quiz').classList.remove('show')});
+  addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;if((e.key===' '||e.key==='Enter')&&e.target.closest?.('button,a,summary,[role=button],[role=menuitem]'))return;if(e.key==='ArrowRight'||e.key==='PageDown')ui.next();else if(e.key==='ArrowLeft'||e.key==='PageUp')go(lab.step-1);else if(e.key===' '){e.preventDefault();play()}else if(e.key==='q'&&content.quiz)ui.openQuiz();else if(e.key==='r'&&content.recap)ui.openRecap();else if(e.key==='p')ui.togglePresent();else if(e.key==='i')lab.inspect?.cycle();else if(e.key==='Escape'){ui.closeModal();lab.inspect?.close()}});
   // ---- resize
+  // the figure is framed clear of the step card (bottom on phones, right on laptops) and of any floating panel;
+  // when a panel opens or closes the figure glides to its new place
+  const shown=el=>el.isConnected&&!el.classList.contains('min')&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden';
+  let vCur=null,vGoal=null;
+  reframe=()=>{vGoal=view.frame(innerWidth,innerHeight,overlays.filter(shown).map(el=>el.getBoundingClientRect()));if(!vCur||rig.still)vCur={...vGoal}};
+  function viewStep(dt){if(!vGoal)return;const k=1-Math.exp(-dt*6);let moved=false;
+    for(const q of['cx','cy','s']){const d=vGoal[q]-vCur[q];if(Math.abs(d)>(q==='s'?1e-4:.3)){vCur[q]+=d*k;moved=true}else vCur[q]=vGoal[q]}
+    if(moved)view.apply(camera,innerWidth,innerHeight,vCur)}
   function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
-    // portrait: the UI covers the bottom, so shift the scene up (view offset)
-    if(h>w)camera.setViewOffset(w,h,0,h*.2,w,h);else if(w>=1000)camera.setViewOffset(w,h,200,0,w,h);else camera.clearViewOffset();
-    camera.updateProjectionMatrix();composer?.setSize(w,h);scaleLabels(h>w?1.4:1);rig.refresh()}
+    vCur=null;reframe();view.apply(camera,w,h,vCur);composer?.setSize(w,h);scaleLabels(h>w?1.4:1);rig.refresh()}
   addEventListener('resize',resize);
   // ---- initial step: #step-n or last visited
   const m=location.hash.match(/step-(\d+)/);const start=m?+m[1]-1:(progress.get(content.slug).last||0);
@@ -62,8 +79,10 @@ export async function boot({content,model,world,consoleSpec,root='../../'}){
   const clock=new THREE.Clock();let acc=0,frames=0,fpsT=0,fps=60,checked=false,elapsed=0;
   renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;frames++;fpsT+=dt;
     if(fpsT>=1){fps=frames/fpsT;frames=0;fpsT=0;lab.fps=fps;if(!checked&&elapsed>4){checked=true;if(fps<28)lowfps()}}
-    W.update?.(dt,lab);rig.update(dt);
-    acc+=dt;if(acc>.125){acc=0;ui.readouts()}
+    W.update?.(dt,lab);rig.update(dt);viewStep(dt);
+    acc+=dt;if(acc>.125){acc=0;ui.readouts();lab.inspect?.refresh()}
+    lab.inspect?.frame();
+    lab.graph.draw();
     composer?composer.render():renderer.render(scene,camera)});
   function lowfps(){document.body.classList.add('lowfps');pr=1;renderer.setPixelRatio(1);renderer.shadowMap.enabled=false;if(bloomPass)bloomPass.enabled=false;resize()}
   // ---- test hook

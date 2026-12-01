@@ -1,0 +1,40 @@
+// Data-only control panel. `show` hides controls that do not belong to the current scene.
+const is=k=>p=>p.sys===k;
+export default {
+  intro:'Colours: <b style="color:#7b4dff">gravity and areas</b>, <b style="color:#e0662a">the moving body and kinetic energy</b>, <b style="color:#2b7de9">velocities and potential energy</b>.',
+  sliders:[
+    {key:'a',label:'a',name:'semi-major axis: half the longest width of the orbit',min:.5,max:5,step:.1,unit:'AU',show:is('kepler')},
+    {key:'e',label:'e',name:'eccentricity: 0 is a circle, near 1 a long thin ellipse',min:0,max:.8,step:.05,unit:'',dp:2,show:is('kepler')},
+    {key:'W',label:'W₀',name:'weight of the body on the ground',min:10,max:300,step:1,unit:'N',dp:0,show:is('g')},
+    {key:'x',label:'r/R',name:'distance from the Earth’s centre in Earth radii (below 1: down a shaft)',min:0,max:3,step:.05,unit:'',dp:2,show:is('g')},
+    {key:'v',label:'v',name:'speed of the ball as it leaves the cannon (relative to the ground)',min:3,max:12,step:.01,unit:'km/s',dp:2,show:is('cannon')},
+    {key:'h',label:'h',name:'height of the satellite above the ground',min:200,max:40000,step:100,unit:'km',dp:0,show:is('sat')},
+    {key:'ms',label:'m',name:'mass of the satellite',min:50,max:1000,step:50,unit:'kg',dp:0,show:is('sat')}],
+  readouts:[
+    {key:'rk',label:'r',unit:'AU',dp:2,name:'distance of the planet from the Sun',show:is('kepler')},
+    {key:'vk',label:'v',unit:'km/s',dp:1,name:'speed of the planet',show:is('kepler')},
+    {key:'Tk',label:'T',unit:'yr',dp:2,name:'time for one orbit',show:is('kepler')},
+    {key:'ak',label:'dA/dt',unit:'AU²/yr',dp:3,name:'area swept per year by the line to the Sun',show:is('kepler')},
+    {key:'vr',label:'v_near/v_far',unit:'',dp:2,name:'speed when closest divided by speed when farthest',show:is('kepler')},
+    {key:'xr',label:'r/R',unit:'',dp:2,name:'distance from the centre in Earth radii',show:is('g')},
+    {key:'dk',label:'h or d',unit:'km',dp:0,name:'height above or depth below the ground',show:is('g')},
+    {key:'gx',label:'g',unit:'m/s²',dp:2,name:'acceleration due to gravity there',show:is('g')},
+    {key:'Wx',label:'pull',unit:'N',dp:1,name:'force of the Earth on the body there',show:is('g')},
+    {key:'vg',label:'v ground',unit:'km/s',dp:2,name:'speed relative to the ground',show:is('cannon')},
+    {key:'vs',label:'v space',unit:'km/s',dp:2,name:'speed relative to the Earth’s centre (adds the Earth’s turn in real mode)',show:(p,m)=>p.sys==='cannon'&&m==='real'},
+    {key:'alt',label:'height',unit:'km',dp:0,name:'height of the ball above the ground',show:is('cannon')},
+    {key:'vn',label:'v now',unit:'km/s',dp:2,name:'speed of the ball now',show:is('cannon')},
+    {key:'ep',label:'E per kg',unit:'MJ/kg',dp:2,name:'total energy per kilogram, ½v² − GM/r (negative: bound)',show:is('cannon')},
+    {key:'rs',label:'r',unit:'km',dp:0,name:'radius of the orbit, R + h',show:is('sat')},
+    {key:'vsat',label:'v',unit:'km/s',dp:2,name:'orbital speed',show:is('sat')},
+    {key:'Ts',label:'T',unit:'min',dp:1,name:'time for one orbit',show:is('sat')},
+    {key:'Ks',label:'K',unit:'GJ',dp:2,name:'kinetic energy, GMm/2r',show:is('sat')},
+    {key:'Us',label:'U',unit:'GJ',dp:2,name:'potential energy, −GMm/r',show:is('sat')},
+    {key:'Es',label:'E',unit:'GJ',dp:2,name:'total energy, −GMm/2r',show:is('sat')}],
+  buttons:[{id:'go',label:'▶ Go'},
+    {id:'kepler',label:'☀️ Orbits',show:p=>p.sys!=='kepler'},{id:'g',label:'🌍 g up and down',show:p=>p.sys!=='g'},{id:'cannon',label:'💥 Cannon',show:p=>p.sys!=='cannon'},{id:'sat',label:'🛰️ Satellite',show:p=>p.sys!=='sat'},
+    {id:'earth',label:'🌍 Earth’s orbit',toggle:'earth',show:is('kepler')},
+    {id:'vo',label:'Orbit speed',show:is('cannon')},{id:'ve',label:'Escape speed',show:is('cannon')},{id:'geo',label:'Geostationary',show:is('sat')},
+    {id:'graph',label:'📈 Graph',toggle:'graph',show:p=>p.sys!=='sat'},{id:'slow',label:'Slow-mo',toggle:'slow'}],
+  formula:'$$F=\\frac{Gm_1m_2}{r^2},\\quad g=\\frac{GM}{R^2},\\quad T^2=\\frac{4\\pi^2}{GM}a^3,\\quad v_o=\\sqrt{\\frac{GM}{r}},\\quad v_e=\\sqrt{\\frac{2GM}{R}}$$'
+};

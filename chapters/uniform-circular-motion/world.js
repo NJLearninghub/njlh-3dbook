@@ -15,7 +15,12 @@ export function build(lab){
   let ang=0,cut=false,cutT=0,cutP=new THREE.Vector3(),cutV=new THREE.Vector3();
   function ring(){const R=P.r,a=[],b=[];for(let i=0;i<=72;i++){const t=i/72*Math.PI*2;a.push(new THREE.Vector3(Math.cos(t)*R,HUB,Math.sin(t)*R));b.push(new THREE.Vector3(Math.cos(t)*R,.02,Math.sin(t)*R))}orbit.setPts(a);shadow.setPts(b)}
   ring();lab.setPlaying?.(true);
-  return{layers:L,
+  const f2=v=>(+v).toFixed(2);
+  const inspect=[
+    {obj:stone,title:'Stone',read:()=>cut?[['speed',`${f2(P.v*.9)} m/s (scene speed)`],['force from the string','0 N']]:[['speed v',`${f2(P.v)} m/s`],['radius r',`${f2(P.r)} m`],['ω = v/r',`${f2(M.omega(P))} rad/s`],['a꜀ = v²/r',`${f2(M.ac(P))} m/s²`],['F = mv²/r',`${f2(P.m*M.ac(P))} N`]],
+      note:()=>cut?'String cut: nothing pulls it inwards, so it leaves along the tangent.':'Speed stays the same; the direction keeps changing, so it is accelerating towards the centre.'},
+    {obj:pole,title:'Centre of the circle',read:()=>[['period T = 2πr/v',`${f2(M.period(P))} s`],['frequency',`${f2(1/M.period(P))} Hz`]],note:()=>'The string pulls the stone towards here at every instant.'}];
+  return{layers:L,inspect,
     shots:{overview:{pos:[0,6.5,9.5],target:[0,1.6,0],fov:40},top:{pos:[0,11,1.2],target:[0,HUB,0],fov:36,drift:.05},side:{pos:[7.5,3.2,5],target:[0,1.8,0],fov:40}},
     onStep(){cut=false;L.ghost.visible=false;lab.setPlaying(true);ring()},
     onParam(k){if(k==='r')ring()},
