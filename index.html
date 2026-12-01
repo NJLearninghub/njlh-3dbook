@@ -43,10 +43,10 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center}
 <div class="wrap">
 <header><span class="brand glass">NJ Learning Hub · <b>Nihal Jani</b></span><button id="theme" aria-label="theme">◐</button></header>
 <h1>The 3D <em>Physics & Maths</em> Book</h1>
-<p class="sub">A growing set of 3D labs for NCERT Class 11–12: each one a guided lab with a question, things to try, what to expect, and the textbook section it comes from.</p>
+<p class="sub">A growing set of 3D labs for NCERT Class 11–12, with extras for Std 9: each one a guided lab with a question, things to try, what to expect, and the textbook section it comes from.</p>
 <div class="filters glass">
  <span class="seg" id="fSub"><button data-v="all" class="on">All</button><button data-v="physics">Physics</button><button data-v="maths">Maths</button></span>
- <span class="seg" id="fCls"><button data-v="all" class="on">XI & XII</button><button data-v="11">Class XI</button><button data-v="12">Class XII</button></span>
+ <span class="seg" id="fCls"><button data-v="all" class="on">All</button><button data-v="9">Std IX</button><button data-v="11">Class XI</button><button data-v="12">Class XII</button></span>
  <span class="seg" id="fSt"><button data-v="all" class="on">All</button><button data-v="live">Live</button></span>
 </div>
 <div class="stat" id="stat"></div>
@@ -59,12 +59,12 @@ if(prefs.get('dark',false))document.body.classList.add('dark');
 document.getElementById('theme').onclick=()=>{const d=document.body.classList.toggle('dark');prefs.set('dark',d)};
 const cat=await (await fetch('catalog.json')).json(),P=all();
 const st={sub:'all',cls:'all',st:'all',...prefs.get('filters',{})};
-const ROMAN={11:'XI',12:'XII'};
-function card(c){const live=c.status==='live',p=P[c.slug],n=c.steps.length,seen=p?.seen?.length||0;
+const ROMAN={9:'IX',11:'XI',12:'XII'};
+function card(c){const live=c.status==='live',p=P[c.progress||c.slug],n=c.steps.length,seen=p?.seen?.length||0;
   const pct=n?Math.round(Math.min(seen,n)/n*100):0;const done=p&&(n?seen>=n:true);
-  const inner=`<div class="cover ${live?'':'soon'}${live&&!c.cover?' nocover':''}" ${live&&c.cover?`style="background-image:url('${c.cover}')"`:''}>${live?(c.cover?'':c.title):c.ncertChapter.number}
+  const sci=c.class==9;const inner=`<div class="cover ${live?'':'soon'}${live&&!c.cover?' nocover':''}" ${live&&c.cover?`style="background-image:url('${c.cover}')"`:''}>${live?(c.cover?'':c.title):c.ncertChapter.number}
    <span class="badge ${live?'live':''}">${live?'● Live':'Coming soon'}</span>${p?`<span class="prog">${p.quiz?`Quiz ${p.quiz.score}/${p.quiz.total}`:done?'✓ Done':pct+'%'}</span>`:''}</div>
-   <div class="body"><div class="meta">${c.subject==='physics'?'PHYSICS':'MATHS'} ${ROMAN[c.class]} · CH ${c.ncertChapter.number}${c.ncertChapter.section?' · §'+c.ncertChapter.section:''}</div>
+   <div class="body"><div class="meta">${sci?'SCIENCE':c.subject==='physics'?'PHYSICS':'MATHS'} ${ROMAN[c.class]} · ${c.ncertChapter.number?'CH '+c.ncertChapter.number:c.ncertChapter.title}${c.ncertChapter.section?' · §'+c.ncertChapter.section:''}</div>
    <b>${c.title}</b>${c.question?`<p>${c.question}</p>`:`<p>${c.ncertChapter.title}</p>`}${live&&n?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}</div>`;
   return live?`<a class="card glass" href="${c.path}">${inner}</a>`:`<div class="card glass soon">${inner}</div>`}
 // a chapter that already has a live lab no longer shows its "coming soon" placeholder
@@ -72,9 +72,9 @@ const liveCh=new Set(cat.chapters.filter(c=>c.status==='live').map(c=>`${c.subje
 const shown=cat.chapters.filter(c=>c.status==='live'||!liveCh.has(`${c.subject}|${c.class}|${c.ncertChapter.number}`));
 function render(){const f=shown.filter(c=>(st.sub==='all'||c.subject===st.sub)&&(st.cls==='all'||c.class==+st.cls)&&(st.st==='all'||c.status==='live'));
   const groups={};for(const c of f){const k=`${c.subject}|${c.class}`;(groups[k]=groups[k]||[]).push(c)}
-  const live=f.filter(c=>c.status==='live').length;const nCh=new Set(f.filter(c=>c.status==='live').map(c=>`${c.subject}|${c.class}|${c.ncertChapter.number}`)).size;document.getElementById('stat').textContent=`${live} live labs in ${nCh} chapter${nCh===1?'':'s'} · ${f.length-live} chapters coming soon`;
+  const live=new Set(f.filter(c=>c.status==='live').map(c=>c.path)).size;const nCh=new Set(f.filter(c=>c.status==='live').map(c=>c.ncertChapter.number?`${c.subject}|${c.class}|${c.ncertChapter.number}`:st.cls==='9'?c.path:null).filter(Boolean)).size,soon=f.filter(c=>c.status!=='live').length;document.getElementById('stat').textContent=`${live} live lab${live===1?'':'s'} in ${nCh} chapter${nCh===1?'':'s'} · ${soon} chapters coming soon`;
   document.getElementById('list').innerHTML=Object.entries(groups).map(([k,cs])=>{const[s,cl]=k.split('|');cs.sort((a,b)=>(b.status==='live')-(a.status==='live')||a.ncertChapter.number-b.ncertChapter.number);
-    return`<h2>${s==='physics'?'Physics':'Mathematics'} · Class ${ROMAN[cl]} <small>${cs.filter(c=>c.status==='live').length}/${cs.length} live</small></h2><div class="grid">${cs.map(card).join('')}</div>`}).join('')||'<p>No chapters match.</p>';
+    return`<h2>${cl==9?'Science · Std':s==='physics'?'Physics · Class':'Mathematics · Class'} ${ROMAN[cl]} <small>${cs.filter(c=>c.status==='live').length}/${cs.length} live</small></h2><div class="grid">${cs.map(card).join('')}</div>`}).join('')||'<p>No chapters match.</p>';
   for(const[id,key]of[['fSub','sub'],['fCls','cls'],['fSt','st']])document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',b.dataset.v===String(st[key])))}
 for(const[id,key]of[['fSub','sub'],['fCls','cls'],['fSt','st']])document.getElementById(id).onclick=e=>{const v=e.target.dataset.v;if(!v)return;st[key]=v;prefs.set('filters',st);render()};
 render();

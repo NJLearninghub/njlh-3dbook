@@ -532,6 +532,30 @@
       "engine": true
     },
     {
+      "slug": "gas-pressure-derivation",
+      "title": "Gas Pressure, Step by Step",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 12,
+        "title": "Kinetic Theory"
+      },
+      "question": "How do we get P = ⅓ρv²rms, starting from one molecule hitting one wall?",
+      "steps": [
+        "Step 1: one molecule, one hit",
+        "Step 2: how often does it come back?",
+        "Step 3: the average force",
+        "Step 4: pressure from one molecule",
+        "Step 5: add the other molecules",
+        "Step 6: no direction is special",
+        "Step 7: the result"
+      ],
+      "path": "chapters/gas-pressure-derivation/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-11-12-kinetic-theory",
       "title": "Kinetic Theory",
       "subject": "physics",
@@ -696,6 +720,30 @@
       "status": "soon",
       "question": "",
       "path": null
+    },
+    {
+      "slug": "dc-motor",
+      "title": "The DC Motor: Why the Coil Keeps Turning",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 4,
+        "title": "Moving Charges and Magnetism"
+      },
+      "question": "A current-carrying coil in a magnetic field only rocks to a stop. What turns it into a motor that spins?",
+      "steps": [
+        "A wire in a field feels a push",
+        "Two forces make a turning couple",
+        "Plain rings: it only rocks",
+        "The split ring keeps it turning",
+        "Torque that pulses, speed that settles",
+        "What makes it stronger",
+        "The dead spot, and why real motors have many coils"
+      ],
+      "path": "chapters/dc-motor/",
+      "cover": null,
+      "status": "live",
+      "engine": true
     },
     {
       "slug": "physics-12-04-moving-charges-and-magnetism",
@@ -1277,6 +1325,31 @@
       "cover": "covers/bayes-theorem.jpg",
       "status": "live",
       "engine": true
+    },
+    {
+      "slug": "dc-motor-std9",
+      "title": "The DC Motor: Why the Coil Keeps Turning",
+      "subject": "physics",
+      "class": 9,
+      "ncertChapter": {
+        "number": null,
+        "title": "EXTRA · motor is in NCERT X"
+      },
+      "question": "A current-carrying coil in a magnetic field only rocks to a stop. What turns it into a motor that spins?",
+      "steps": [
+        "A wire in a field feels a push",
+        "Two forces make a turning couple",
+        "Plain rings: it only rocks",
+        "The split ring keeps it turning",
+        "Torque that pulses, speed that settles",
+        "What makes it stronger",
+        "The dead spot, and why real motors have many coils"
+      ],
+      "path": "chapters/dc-motor/",
+      "cover": null,
+      "status": "live",
+      "engine": true,
+      "progress": "dc-motor"
     }
   ]
 }
