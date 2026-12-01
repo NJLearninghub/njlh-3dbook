@@ -21,10 +21,10 @@ const disposeTree=o=>o.traverse(q=>{q.geometry?.dispose?.()});
 export function build(lab){
   const P=lab.params,root=new THREE.Group();lab.scene.add(root);
   const L={main:root};
-  {const f=ink(new THREE.BoxGeometry(34,.06,10),{mat:fill(0xe2dccd),shadow:false});f.position.set(4,-.03,0);root.add(f)}
+  {const f=ink(new THREE.BoxGeometry(34,.06,10),{mat:fill(0xe2dccd),shadow:false});f.position.set(4,-.01,0);root.add(f)}  // top at y=.02, clear of the stage sheet at y=0 (no z-fighting)
   // ---------- magnets and field ----------
   const mag=(x,hex,t)=>{const g=new THREE.Group(),b=ink(new THREE.BoxGeometry(2,4.4,4.4),{mat:fill(hex,.15)});b.position.set(x,AY,0);g.add(b);
-    const base=ink(new THREE.BoxGeometry(2.4,1,4.8),{mat:fill(0x8a8070)});base.position.set(x,.5,0);g.add(base);const bh=hatch(2.4,1,9);bh.position.set(x,.5,2.401);g.add(bh);
+    const base=ink(new THREE.BoxGeometry(2.4,1,4.8),{mat:fill(0x8a8070)});base.position.set(x,.5,0);g.add(base);const bh=hatch(2.4,1,9);bh.position.set(x,.5,2.42);g.add(bh);
     const l=label(t,{size:.75,color:'#'+hex.toString(16).padStart(6,'0')});l.position.set(x,AY+2.75,1.2);g.add(l);root.add(g);b.userData.lab=l;return b};
   const magN=mag(-4.4,COL.red,'N'),magS=mag(4.4,COL.blue,'S');
   const poles=()=>{const sw=P.swap;for(const [b,isN] of[[magN,!sw],[magS,sw]]){b.userData.mesh.material.color.setHex(isN?COL.red:COL.blue);b.userData.mesh.material.emissive.setHex(isN?COL.red:COL.blue);

@@ -24,7 +24,7 @@ const coil=parent=>{const g=new THREE.Group(),m=new THREE.Mesh(HGEO,fill(COL.ink
 export function build(lab){
   const P=lab.params,root=new THREE.Group();lab.scene.add(root);const L={main:root};
   const SC={spring:new THREE.Group(),pend:new THREE.Group(),res:new THREE.Group()};for(const g of Object.values(SC))root.add(g);
-  {const f=ink(new THREE.BoxGeometry(18,.06,4),{mat:fill(0xe2dccd),shadow:false});f.position.y=-.03;root.add(f)}
+  {const f=ink(new THREE.BoxGeometry(18,.06,4),{mat:fill(0xe2dccd),shadow:false});f.position.y=-.01;root.add(f)}  // top at y=.02, clear of the stage sheet at y=0
 
   // ---------- spring stations ----------
   function station(hex,col,xc,name){const g=new THREE.Group();SC.spring.add(g);
