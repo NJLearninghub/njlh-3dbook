@@ -1327,13 +1327,13 @@
       "engine": true
     },
     {
-      "slug": "dc-motor-std9",
+      "slug": "dc-motor-std10",
       "title": "The DC Motor: Why the Coil Keeps Turning",
       "subject": "physics",
-      "class": 9,
+      "class": 10,
       "ncertChapter": {
-        "number": null,
-        "title": "EXTRA · motor is in NCERT X"
+        "number": 12,
+        "title": "Magnetic Effects of Electric Current"
       },
       "question": "A current-carrying coil in a magnetic field only rocks to a stop. What turns it into a motor that spins?",
       "steps": [
