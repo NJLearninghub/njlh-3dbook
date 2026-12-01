@@ -47,7 +47,7 @@ export function build(lab){
   // brushes and their leads (pair 1 at ZR1, pair 2 at ZR2)
   const carbon=fill(0x34383c),wmat=fill(0x5b5346);
   const brushPair=z=>{const g=new THREE.Group();root.add(g);const bx=[];
-    for(const sx of[1,-1]){const b=ink(new THREE.BoxGeometry(.3,.22,.24),{mat:carbon});b.position.set(sx*(RR+.15),AY,z);g.add(b);bx.push(b);
+    for(const sx of[1,-1]){const b=ink(new THREE.BoxGeometry(.3,.22,.24),{mat:carbon});b.position.set(sx*(RR+.17),AY,z);g.add(b);bx.push(b);
       const hold=ink(new THREE.BoxGeometry(.18,.4,.3),{mat:fill(0x8a8070)});hold.position.set(sx*(RR+.45),AY,z);g.add(hold);
       const wp=[V(sx*(RR+.54),AY,z),V(sx*1.5,AY,z),V(sx*1.5,.45,z),V(sx*1.5,.45,4.4),V(sx*1.0,.45,4.4)];g.add(wire(wp,.035,wmat));bx.push(wp)}
     return{g,X:bx[0],Y:bx[2],wx:bx[1],wy:bx[3]}};
@@ -115,7 +115,8 @@ export function build(lab){
   const wv=(i,v)=>C[i].g.localToWorld(v.clone());
   // every text label in the scene can be switched off at once; this hides the drawing only, not the object, so the rest of the logic is untouched
   const applyLabels=()=>{const on=P.labels!==false;root.traverse(o=>{if(o.isSprite&&o.material.visible!==on)o.material.visible=on})};
-  function place(){rot.rotation.z=phi;rot.updateMatrixWorld(true);const two=P.coils===2;C[1].g.visible=BR[1].g.visible=two;
+  let txT=1;const noRecv=()=>rot.traverse(o=>{if(o.isMesh)o.receiveShadow=false});
+  function place(){const txt=!running||txT>=.12;if(txt)txT=0;rot.rotation.z=phi;rot.updateMatrixWorld(true);const two=P.coils===2;C[1].g.visible=BR[1].g.visible=two;
     const plain=P.ring!=='split';C[0].ring.visible=!plain;C[0].plain.visible=plain;for(const l of C[0].pq)l.visible=!plain;BR[0].X.position.z=ZR1+(plain?.2:0);BR[0].Y.position.z=ZR1-(plain?.2:0);
     const s=M.sense(P,phi),tau=M.torque(P,phi),F=M.force(P),flen=Math.min(.8+.9*F,3.6),h=C[0].h;
     // current A→B runs along −z in the coil's frame; F = I L × B
@@ -137,16 +138,16 @@ export function build(lab){
     [[V(xa,AY+ya,ZFv+.25),-s],[V(-xa,AY-ya,ZFv+.25),s]].forEach(([p,z],k)=>{mk[k].position.copy(p);mk[k].setText(z<0?'⊗':'⊙');mk[k].visible=P.forces&&s!==0});
     geo2.visible=P.forces;
     loa[0].setPts([V(xa,AY-2.7,ZFv),V(xa,AY+2.7,ZFv)]);loa[1].setPts([V(-xa,AY-2.7,ZFv),V(-xa,AY+2.7,ZFv)]);loa[0].visible=loa[1].visible=s!==0;
-    dL.setPts([V(-xa,AY-2.5,ZFv),V(xa,AY-2.5,ZFv)]);dT.setText(`lever arm d = b cos φ = ${f1(M.width(P)*Math.abs(cph)*100)} cm`);dT.position.set(0,AY-2.85,ZFv);
+    dL.setPts([V(-xa,AY-2.5,ZFv),V(xa,AY-2.5,ZFv)]);if(txt)dT.setText(`lever arm d = b cos φ = ${f1(M.width(P)*Math.abs(cph)*100)} cm`);dT.position.set(0,AY-2.85,ZFv);
     {const ps=Math.atan2(sph,cph),a0=cph>=0?0:Math.PI,dl=Math.atan2(Math.sin(ps-a0),Math.cos(ps-a0)),pts=[];for(let i=0;i<=24;i++){const q=a0+dl*i/24;pts.push(V(1.25*Math.cos(q),AY+1.25*Math.sin(q),ZFv))}
-      arcL.setPts(pts);const qm=a0+dl/2;arcT.position.set(1.75*Math.cos(qm)+(cph>=0?.35:-.35),AY+1.75*Math.sin(qm),ZFv);arcT.setText(`φ = ${f0(Math.abs(dl)*180/Math.PI)}°`)}
+      arcL.setPts(pts);const qm=a0+dl/2;arcT.position.set(1.75*Math.cos(qm)+(cph>=0?.35:-.35),AY+1.75*Math.sin(qm),ZFv);if(txt)arcT.setText(`φ = ${f0(Math.abs(dl)*180/Math.PI)}°`)}
     dR.g.visible=dLft.g.visible=C[0].dots.g.visible=P.dots;
     {const a=((phi*drive()*180/Math.PI)%360+360)%360;gdot.position.set(gx(a),gy(M.torque(P,phi)*drive()/M.tauMax(P)),GZ+.05)}
     // split-ring contact glow: the half touching X
     const cP=Math.cos(phi)>0;for(const [k,m] of[[0,C[0].ringP],[1,C[0].ringQ]])m.userData.mesh.material.emissiveIntensity=s!==0&&(k===0)===cP?.45:.08;
     const ab=s>0?'A → B':s<0?'B → A':'no current (brushes on the gaps)',pl=Math.abs(Math.atan2(Math.sin(phi),Math.abs(Math.cos(phi))))*180/Math.PI;
-    info.setText(`current in AB: ${ab} · τ = ${f1(Math.abs(tau)*1000)} mN·m · ${f1(Math.abs(M.rpm(w)))} rpm`);
-    info2.setText(P.ring==='split'?`split ring · coil plane at ${f0(pl)}° to the field`:`plain rings: current in AB never reverses · plane at ${f0(pl)}°`);
+    if(txt){info.setText(`current in AB: ${ab} · τ = ${f1(Math.abs(tau)*1000)} mN·m · ${f1(Math.abs(M.rpm(w)))} rpm`);
+    info2.setText(P.ring==='split'?`split ring · coil plane at ${f0(pl)}° to the field`:`plain rings: current in AB never reverses · plane at ${f0(pl)}°`)}
     lab.state={phi,omega:w,tau,s,rpm:Math.abs(M.rpm(w))}}
   function setGraph(){const g=lab.graph;if(!P.graph){g.show(false);return}
     const k=P.coils===2?1.5:1.15;
@@ -159,7 +160,7 @@ export function build(lab){
   function go(){reset();running=true;held=false;lab.setPlaying(true);lab.beep(240,.12,'triangle')}
   function advance(h){const n=Math.max(1,Math.ceil(h/HS)),dh=h/n;for(let i=0;i<n;i++){if(Math.abs(w)<.02&&Math.abs(M.torque(P,phi))<=M.TS)w=0;else stepRK(dh);t+=dh}}
   function sample(){if(!lab.graph.on)return;lab.graph.push(t,{tau:M.torque(P,phi)*1000*drive(),i:M.sense(P,phi)*P.I,w:M.rpm(w)*drive()})}
-  startState();poles();layoutBoard();place();setGraph();
+  startState();poles();layoutBoard();noRecv();place();setGraph();
 
   const coilRead=()=>{const s=M.sense(P,phi),pl=Math.abs(Math.atan2(Math.sin(phi),Math.abs(Math.cos(phi))))*180/Math.PI;
     return[['turns N',f0(P.N)],['AB = CD',`${f0(M.L*100)} cm`],['BC = AD',`${f1(M.width(P)*100)} cm`],['area A',`${f0(P.A)} cm²`],['force on AB, on CD',`${f2(M.force(P))} N each`],
@@ -181,7 +182,7 @@ export function build(lab){
     onPredict(){},
     onParam(k){if(k==='slow')return;if(k==='labels'){applyLabels();return}if(k==='graph'){setGraph();return}
       if(k==='field'||k==='forces'||k==='dots'){place();return}
-      if(k==='A'){buildCoil(0);buildCoil(1)}
+      if(k==='A'){buildCoil(0);buildCoil(1);noRecv()}
       if(running&&(k==='N'||k==='I'||k==='B'||k==='A')){place();return}
       setGraph();if(running||t>0)go();else reset()},
     action(id){if(id==='go')go();
@@ -196,4 +197,4 @@ export function build(lab){
     onTheme(){lab.graph.legend();lab.graph.dirty=true},
     update(dt){applyLabels();if(P.dots){const s=M.sense(P,phi),k=Math.min(dt,.05)*(P.slow?.25:1)*.8*P.I,ext=(s!==0||(P.coils===2&&M.sense(P,phi+Math.PI/2)!==0))?(P.rev?-1:1):0;
         moveDots(C[0].dots,k*s);moveDots(dR,k*ext);moveDots(dLft,k*ext)}
-      if(!running||!lab.playing)return;advance(Math.min(dt,.05)*(P.slow?.25:1));place();sample()}}}
+      if(!running||!lab.playing)return;txT+=dt;advance(Math.min(dt,.05)*(P.slow?.25:1));place();sample()}}}

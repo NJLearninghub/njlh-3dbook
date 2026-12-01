@@ -1,11 +1,10 @@
 // Content: text, guided steps, NCERT mapping, recap, quiz. Data only.
 // Section names are from memory: check against the rationalised NCERT before selling.
-const R='NCERT Physics XII · Ch 4 Moving Charges and Magnetism';
 const X10='NCERT Science X · Magnetic Effects of Electric Current';
 const D={N:50,I:2,B:.2,A:25,phi0:0,ring:'split',rev:false,swap:false,on:true,coils:1,field:true,forces:true,dots:true,graph:true,slow:false};
 export default {
-  slug:'dc-motor', title:'The DC Motor: Why the Coil Keeps Turning', subject:'physics', class:12, stage:'paper',
-  ncert:{chapter:4,chapterTitle:'Moving Charges and Magnetism',ref:R},
+  slug:'dc-motor', title:'The DC Motor: Why the Coil Keeps Turning', subject:'physics', class:10, stage:'paper',
+  ncert:{chapter:12,chapterTitle:'Magnetic Effects of Electric Current',ref:X10},
   question:'A current-carrying coil in a magnetic field only rocks to a stop. What turns it into a motor that spins?',
   steps:[
     {id:'force',title:'A wire in a field feels a push',shot:'main',mode:'ideal',set:{...D,graph:false},focus:['I','B'],
@@ -13,19 +12,19 @@ export default {
      question:'Which way is the force on each long side of the coil?',action:'Look at the arrows on AB and CD. Point your left hand: first finger along B, second finger along the current, thumb gives the force. Press “Battery” to reverse the current.',
      expected:'AB is pushed down and CD up, each with F = NILB = 50 × 2 A × 0.05 m × 0.2 T = 1 N. The currents in AB and CD run opposite ways, so the forces are opposite. Reverse the battery, or swap the poles, and both forces flip; do both and nothing changes.',
      conclusion:'Force on a straight conductor: $F=ILB$ for one wire, $NILB$ for $N$ turns, at right angles to both the current and the field (Fleming’s left-hand rule).',
-     ref:R+' · Magnetic force on a current-carrying conductor'},
+     ref:X10+' · Force on a current-carrying conductor in a magnetic field'},
     {id:'couple',title:'Two forces make a turning couple',shot:'end',mode:'ideal',set:{...D,graph:false},focus:['phi0'],
      predict:{q:'Tilt the coil so its plane is at 60° to the field. Compared with the coil flat (0°), the turning effect is…',options:['the same','half','zero'],answer:1},
      question:'How does the torque depend on the coil’s angle?',action:'Drag φ₀ and watch τ now. In this front view ⊗ means current away from you, ⊙ toward you. The forces keep their size; what changes is the lever arm d between their dashed lines of action.',
      expected:'The forces stay 1 N each, but the lever arm between them is d = b cos φ. Torque = F·b cos φ = NIAB cos φ: 50 mN·m flat, 25 mN·m at 60°, zero when the coil is vertical. NCERT measures θ from the coil’s normal, so it writes NIAB sin θ; same thing.',
      conclusion:'Torque on a coil: $\\tau=NIAB\\sin\\theta$, or $\\vec\\tau=\\vec m\\times\\vec B$ with magnetic moment $m=NIA$. Biggest when the plane lies along $B$, zero when the plane is across $B$.',
-     ref:R+' · Torque on a current loop, magnetic dipole'},
+     ref:'Beyond Std 10 · Torque on a current-carrying coil'},
     {id:'plain',title:'Plain rings: it only rocks',shot:'main',mode:'ideal',set:{...D,ring:'plain'},auto:'go',focus:['phi0'],
      predict:{q:'With plain connections the current in AB always runs A to B. Release the coil from flat and it…',options:['keeps spinning','swings and settles with the coil vertical','stays where it is'],answer:1},
      question:'Why does a coil on its own not make a motor?',action:'Press ▶ Release. Watch the torque on the graph change sign as the coil passes the vertical.',
      expected:'AB is always pushed down, CD always up. Once AB passes the bottom, the same forces pull it back. The coil swings about the vertical and friction stops it there, with AB at the bottom. Its plane is then across the field, where the torque is zero.',
      conclusion:'With a steady current the torque reverses every half turn, so the coil settles where $\\vec m$ lines up with $\\vec B$. This is how a moving-coil meter needle finds its place (with a spring added).',
-     ref:R+' · Torque on a current loop, magnetic dipole'},
+     ref:'Beyond Std 10 · Torque on a current-carrying coil'},
     {id:'split',title:'The split ring keeps it turning',shot:'main',mode:'ideal',set:{...D},auto:'go',focus:['phi0'],
      predict:{q:'The split ring swaps which end of the coil touches brush X every half turn. The current in AB…',options:['always runs A to B','reverses every half turn','reverses every full turn'],answer:1},
      question:'How does a commutator turn rocking into spinning?',action:'Press ▶ Release. Watch P and Q swap brushes when the coil is vertical, and the current arrow on AB flip.',
@@ -37,13 +36,13 @@ export default {
      question:'Is the torque of a one-coil motor steady?',action:'Press ▶ Release. The board on the right plots the turning effect against the coil’s angle; the graph shows it against time. It rises and falls twice every turn but never goes negative. Switch to plain rings and compare.',
      expected:'τ = NIAB|cos φ|: peaks of 50 mN·m with the coil flat, zero at the vertical. Averaged over a turn it is (2/π) × 50 ≈ 32 mN·m. The motor speeds up until friction balances that average, about 29 rpm here.',
      conclusion:'A one-coil motor gives a pulsing torque of average $\\dfrac{2}{\\pi}NIAB$. It turns at the speed where the losses use up this average torque.',
-     ref:R+' · Torque on a current loop (applied)'},
+     ref:'Beyond Std 10 · Torque on a current-carrying coil (applied)'},
     {id:'factors',title:'What makes it stronger',shot:'main',mode:'ideal',set:{...D},auto:'go',focus:['N','I','B','A'],
      predict:{q:'You double the number of turns in the coil. The largest torque…',options:['stays the same','doubles','becomes four times'],answer:1},
      question:'What sets the torque of a motor?',action:'Drag N, I, B and A while it runs, and watch τ max and the speed.',
      expected:'τ max = NIAB, so doubling any one of N, I, B or A doubles it. Doubling A (a wider coil) leaves the force on each side the same and doubles the lever arm instead. Here friction grows in step with speed, so the speed doubles too; in a real motor the back emf from the spinning coil also limits it (beyond this chapter).',
      conclusion:'A stronger motor: more turns, more current, a stronger magnet, a bigger coil. All enter as the product $NIAB$.',
-     ref:R+' · Torque on a current loop, magnetic dipole'},
+     ref:'Beyond Std 10 · Torque on a current-carrying coil'},
     {id:'dead',title:'The dead spot, and why real motors have many coils',shot:'end',mode:'ideal',set:{...D,phi0:90},auto:'go',focus:['phi0'],
      predict:{q:'The coil starts exactly vertical, with the brushes on the gaps of the split ring. Press ▶ and it…',options:['starts turning','does not move','rocks'],answer:1},
      question:'Can a one-coil motor always start by itself?',action:'Press ▶ Release: nothing happens. Press 👉 Nudge to start it. Then switch to two coils at 90° and release again from the vertical.',

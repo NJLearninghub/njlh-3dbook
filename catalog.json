@@ -722,30 +722,6 @@
       "path": null
     },
     {
-      "slug": "dc-motor",
-      "title": "The DC Motor: Why the Coil Keeps Turning",
-      "subject": "physics",
-      "class": 12,
-      "ncertChapter": {
-        "number": 4,
-        "title": "Moving Charges and Magnetism"
-      },
-      "question": "A current-carrying coil in a magnetic field only rocks to a stop. What turns it into a motor that spins?",
-      "steps": [
-        "A wire in a field feels a push",
-        "Two forces make a turning couple",
-        "Plain rings: it only rocks",
-        "The split ring keeps it turning",
-        "Torque that pulses, speed that settles",
-        "What makes it stronger",
-        "The dead spot, and why real motors have many coils"
-      ],
-      "path": "chapters/dc-motor/",
-      "cover": null,
-      "status": "live",
-      "engine": true
-    },
-    {
       "slug": "physics-12-04-moving-charges-and-magnetism",
       "title": "Moving Charges and Magnetism",
       "subject": "physics",
@@ -1327,7 +1303,7 @@
       "engine": true
     },
     {
-      "slug": "dc-motor-std10",
+      "slug": "dc-motor",
       "title": "The DC Motor: Why the Coil Keeps Turning",
       "subject": "physics",
       "class": 10,
@@ -1348,8 +1324,7 @@
       "path": "chapters/dc-motor/",
       "cover": null,
       "status": "live",
-      "engine": true,
-      "progress": "dc-motor"
+      "engine": true
     }
   ]
 }
