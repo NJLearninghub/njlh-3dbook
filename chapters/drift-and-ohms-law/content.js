@@ -1,0 +1,58 @@
+// Content: text, guided steps, NCERT mapping, recap, quiz. Data only.
+// Section titles follow the rationalised NCERT Physics XII Part 1 (2023-24); section numbers and pages not checked, so none are given.
+const C3='NCERT Physics XII · Ch 3 Current Electricity';
+const D={mat:'cu',V:.5,l:1,A:.1,T:20,trail:true};
+export default {
+  slug:'drift-and-ohms-law', title:'Electron Drift and Ohm’s Law', subject:'physics', class:12, stage:'paper',
+  ncert:{chapter:3,chapterTitle:'Current Electricity',ref:C3+' · Drift of electrons and the origin of resistivity'},
+  question:'Electrons in a wire race about at a million metres a second, yet they drift along at about a millimetre a second. How does that give Ohm’s law?',
+  steps:[
+    {id:'random',title:'No battery: random motion',shot:'main',layers:['main'],set:{...D,V:0},focus:['T'],
+     predict:{q:'With no battery, the electrons move very fast. Their average velocity is…',options:['very large','zero','about 1 mm/s'],answer:1},
+     question:'If the electrons are moving so fast, why is there no current without a battery?',action:'Watch the electrons (blue) bounce off the ions (grey). Follow the yellow one.',
+     expected:'Each electron moves fast but changes direction at every collision. Their directions are random, so the average velocity is zero and no charge flows across the wire on balance.',
+     conclusion:'Thermal motion is random: $\\langle\\vec v\\rangle=0$, so $I=0$ with no field.',
+     ref:C3+' · Drift of electrons and the origin of resistivity'},
+    {id:'drift',title:'Switch on: a slow drift',shot:'main',layers:['main'],set:{...D,V:.5},focus:['V'],
+     predict:{q:'The field E points to the right along the wire. The electrons drift…',options:['to the right, along E','to the left, against E','across the wire'],answer:1},
+     question:'What does the electric field do to the electrons?',action:'Watch the yellow electron’s path. Between collisions it curves a little to the left. Change V.',
+     expected:'Each electron gains a little velocity −eEt/m between collisions. On average the gain lasts τ, so all of them drift to the left at v_d = eEτ/m. The current I points to the right, opposite to the electrons.',
+     conclusion:'$v_d=\\dfrac{eE}{m}\\tau$, opposite to $\\vec E$. The current direction is the direction positive charge would move.',
+     ref:C3+' · Drift of electrons and the origin of resistivity'},
+    {id:'speed',title:'How fast is the drift?',shot:'main',layers:['main'],set:{...D,V:.255},focus:['A'],
+     predict:{q:'1.5 A flows in a copper wire of cross-section 1.0 × 10⁻⁷ m² (n = 8.5 × 10²⁸ m⁻³). The drift speed is about…',options:['1 mm/s','1 m/s','3 × 10⁸ m/s'],answer:0},
+     question:'How fast do the electrons actually move along the wire?',action:'Read v_d. Then make the wire thicker (A) and read v_d and I again.',
+     expected:'I = 1.5 A gives v_d = I/(neA) = 1.1 × 10⁻³ m/s: crossing 1 m takes about 15 minutes. Yet a lamp lights at once, because the field is set up all along the wire almost instantly and every electron starts drifting together.',
+     conclusion:'$I=neAv_d$. $v_d$ is about a millimetre per second; it is the field, not the electrons, that travels fast.',
+     ref:C3+' · Drift of electrons and the origin of resistivity (NCERT exercise)'},
+    {id:'ohm',title:'Ohm’s law',shot:'main',layers:['main'],set:{...D,V:.5},focus:['V'],
+     predict:{q:'The voltage across the wire is doubled. The current…',options:['stays the same','doubles','becomes four times'],answer:1},
+     question:'Why is the current proportional to the voltage?',action:'Change V and watch the point on the V–I graph and the drift speed.',
+     expected:'E = V/l and v_d = eEτ/m, so v_d ∝ V and I = neAv_d ∝ V. The points lie on a straight line through the origin; its slope is 1/R. τ does not depend on E, which is why the line is straight.',
+     conclusion:'$V=IR$ with $R=\\dfrac{m}{ne^2\\tau}\\,\\dfrac{l}{A}$. Ohm’s law holds because $\\tau$ does not change with $E$.',
+     ref:C3+' · Ohm’s law'},
+    {id:'resistivity',title:'Length, area and material',shot:'main',layers:['main'],set:{...D,V:.5},focus:['l','A'],
+     predict:{q:'A wire is replaced by one twice as long and twice as thick (area). Its resistance…',options:['doubles','stays the same','halves'],answer:1},
+     question:'What does the resistance of a wire depend on?',action:'Change l, A and the material. Watch the slope of the V–I line.',
+     expected:'R = ρl/A: double l and R doubles; double A and R halves. ρ = m/(ne²τ) belongs to the material: aluminium (2.7 × 10⁻⁸ Ω m) resists more than copper (1.7 × 10⁻⁸ Ω m).',
+     conclusion:'$R=\\rho\\dfrac{l}{A}$. Resistivity $\\rho$ depends on the material and temperature, not on the shape.',
+     ref:C3+' · Ohm’s law; Resistivity of various materials'},
+    {id:'temperature',title:'Hot wires resist more',shot:'main',layers:['main'],set:{...D,V:.5},focus:['T'],
+     predict:{q:'A copper wire is heated from 20 °C to 100 °C at the same V. The current…',options:['increases','decreases','stays the same'],answer:1},
+     question:'Why does a metal resist more when it is hot?',action:'Raise T. Watch the ions shake harder and the collisions come more often.',
+     expected:'The ions vibrate more, so collisions are more frequent and τ is shorter. n hardly changes in a metal, so ρ rises: R(100 °C) = 1.31 × R(20 °C) for copper, and I falls.',
+     conclusion:'$\\rho_T=\\rho_0[1+\\alpha(T-T_0)]$, with $\\alpha>0$ for metals because $\\tau$ falls as $T$ rises.',
+     ref:C3+' · Temperature dependence of resistivity'}],
+  recap:{
+    formulas:['v_d=\\dfrac{eE}{m}\\tau','I=neAv_d','R=\\rho\\dfrac{l}{A}','\\rho=\\dfrac{m}{ne^2\\tau}','\\rho_T=\\rho_0[1+\\alpha(T-T_0)]'],
+    points:['Random thermal motion gives no current; the field adds a slow drift.','Drift speed is about a millimetre per second; the field travels almost at once.','Electrons drift against E; conventional current is along E.','Ohm’s law holds because τ does not depend on E.','A metal’s resistivity rises with temperature because τ falls.'],
+    mistakes:['Thinking electrons move along the wire at nearly the speed of light.','Thinking the drift direction is the current direction.','Thinking a thicker wire has a faster drift (same E, same v_d).','Forgetting to convert mm² to m².','Using the change in R as the change in ρ when the length or area also changes.'],
+    exam:['Drift speed from current, area and n.','Resistivity from R, l and A.','Temperature coefficient from two readings.','Derive v_d = eEτ/m and ρ = m/ne²τ.']},
+  quiz:[
+    {tag:'NCERT-type',q:'A wire 15 m long with cross-section 6.0 × 10⁻⁷ m² has resistance 5.0 Ω. Its resistivity is…',options:['2.0 × 10⁻⁷ Ω m','5.0 × 10⁻⁸ Ω m','1.25 × 10⁻⁶ Ω m','2.0 × 10⁻⁶ Ω m'],answer:0,why:'$\\rho=RA/l=5\\times6\\times10^{-7}/15=2.0\\times10^{-7}$ Ω m.'},
+    {tag:'NCERT-type',q:'A silver wire has 2.1 Ω at 27.5 °C and 2.7 Ω at 100 °C. Its temperature coefficient is about…',options:['0.0039 /°C','0.039 /°C','0.0029 /°C','0.0049 /°C'],answer:0,why:'$\\alpha=(2.7-2.1)/(2.1\\times72.5)\\approx0.0039$ /°C.'},
+    {tag:'Board-style',q:'If the potential difference across a wire is doubled, the drift speed…',options:['halves','stays the same','doubles','becomes four times'],answer:2,why:'$v_d=eE\\tau/m$ and $E=V/l$, so $v_d\\propto V$.'},
+    {tag:'JEE-style',q:'Two wires of the same material and length carry the same current; one has twice the area. Its drift speed is…',options:['half','the same','double','four times'],answer:0,why:'$v_d=I/(neA)$: same $I$, double $A$, half $v_d$ (its field is also half).'},
+    {tag:'NEET-style',q:'The relaxation time of electrons in a metal, as temperature rises…',options:['increases','decreases','stays the same','becomes zero'],answer:1,why:'Ions vibrate more, so collisions are more frequent.'},
+    {tag:'GUJCET-style',q:'Resistivity of a wire depends on…',options:['its length','its area','its material and temperature','the current'],answer:2,why:'$R$ depends on shape; $\\rho$ only on the material and temperature.'}]
+};

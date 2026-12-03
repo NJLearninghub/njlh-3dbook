@@ -1,0 +1,58 @@
+// Content: text, guided steps, NCERT mapping, recap, quiz. Data only.
+// Section titles follow the rationalised NCERT Physics XII Part 1 (2023-24); section numbers and pages not checked, so none are given.
+const C4='NCERT Physics XII · Ch 4 Moving Charges and Magnetism';
+const D={mode:'loop',m:200,L:1.5,Iw:2,Bw:.3,N:20,a:10,b:10,I:12,B:.8,th:30,gN:30,gA:36,gB:.25,k:2.7,Rg:10,gI:.5};
+export default {
+  slug:'torque-and-galvanometer', title:'Torque on a Current Loop and the Moving Coil Galvanometer', subject:'physics', class:12, stage:'paper',
+  ncert:{chapter:4,chapterTitle:'Moving Charges and Magnetism',ref:C4+' · Force on a current-carrying conductor; torque on a current loop; the moving coil galvanometer'},
+  question:'How does a magnetic field turn a coil, and how does that turning measure a current?',
+  steps:[
+    {id:'wire',title:'Force on a wire',shot:'wire',layers:['main'],set:{...D,mode:'wire'},focus:['Bw'],
+     predict:{q:'A straight wire of mass 200 g and length 1.5 m carries 2 A. The horizontal field that holds it up is…',options:['0.33 T','0.65 T','1.3 T'],answer:1},
+     question:'Can a magnetic force hold up a wire against gravity?',action:'Raise B until the wire floats.',
+     expected:'F = I L B and the weight is m g. They balance when B = m g/(I L) = 0.2 × 9.8/(2 × 1.5) = 0.65 T. The force is at right angles to both the wire and B.',
+     conclusion:'$\\vec F=I\\,\\vec L\\times\\vec B$, $F=ILB\\sin\\theta$.',
+     ref:C4+' · Magnetic force on a current-carrying conductor (NCERT example)'},
+    {id:'forces',title:'Forces on a coil',shot:'loop',layers:['main'],set:{...D,th:60},focus:['th'],
+     predict:{q:'A rectangular coil carries a current in a uniform field. The total force on it is…',options:['zero','I b B','2 I a B'],answer:0},
+     question:'What do the four sides of a coil feel?',action:'Change θ and watch the four force arrows.',
+     expected:'The two sides along the axis feel equal and opposite forces N I a B, along different lines: a couple. The top and bottom feel equal and opposite forces along the axis, which cancel. The total force is zero, but there is a torque.',
+     conclusion:'In a uniform field the net force on a current loop is zero; the side forces make a couple.',
+     ref:C4+' · Torque on a current loop'},
+    {id:'torque',title:'The torque',shot:'loop',layers:['main'],set:{...D},focus:['th'],
+     predict:{q:'A square coil of side 10 cm with 20 turns carries 12 A. Its normal is at 30° to a 0.80 T field. The torque is…',options:['0.96 N m','1.66 N m','1.92 N m'],answer:0},
+     question:'How does the torque depend on the angle?',action:'Read τ. Try θ = 0°, 90° and 180°.',
+     expected:'τ = N I A B sin θ = 20 × 12 × 0.01 × 0.8 × 0.5 = 0.96 N m. It is largest at 90° (coil plane along B) and zero at 0° and 180°.',
+     conclusion:'$\\vec\\tau=\\vec m\\times\\vec B$, $\\tau=NIAB\\sin\\theta$, $m=NIA$.',
+     ref:C4+' · Torque on a current loop (NCERT exercise)'},
+    {id:'align',title:'Let it turn',shot:'loop',layers:['main'],set:{...D,th:150},focus:['th'],
+     predict:{q:'The coil is let go at θ = 150°. Where does it come to rest?',options:['θ = 90°','θ = 0°, with m along B','θ = 180°'],answer:1},
+     question:'Which way does the torque turn the coil?',action:'Press “Let go”. Then set θ to exactly 180° and let go again.',
+     expected:'It swings and settles at θ = 0°: the torque turns m towards B, and U = −mB cos θ is lowest there. At exactly 180° the torque is also zero, but the smallest push turns it round: that position is unstable.',
+     conclusion:'$U=-\\vec m\\cdot\\vec B$: stable at $\\theta=0$, unstable at $\\theta=180°$.',
+     ref:C4+' · Torque on a current loop; the magnetic dipole'},
+    {id:'galvo',title:'The moving coil galvanometer',shot:'galvo',layers:['main'],set:{...D,mode:'galvo'},focus:['gI'],
+     predict:{q:'In a moving coil galvanometer the current is doubled. The deflection…',options:['doubles','goes up four times','goes up, but not in proportion'],answer:0},
+     question:'Why is a galvanometer’s scale evenly spaced?',action:'Change I and watch the pointer.',
+     expected:'The curved pole pieces and iron core make a radial field, so the coil’s plane is always along B and the torque is N I A B at every angle. The spring’s torque is kφ, so φ = (NAB/k) I: twice the current, twice the deflection.',
+     conclusion:'$\\phi=\\left(\\dfrac{NAB}{k}\\right)I$: a linear scale.',
+     ref:C4+' · The moving coil galvanometer'},
+    {id:'sensitivity',title:'Sensitivity',shot:'galvo',layers:['main'],set:{...D,mode:'galvo',gI:.2},focus:['gI'],
+     predict:{q:'Meter M1: 10 Ω, 30 turns, 3.6 × 10⁻³ m², 0.25 T. M2: 14 Ω, 42 turns, 1.8 × 10⁻³ m², 0.50 T. Same springs. Voltage sensitivity of M2 / M1 is…',options:['1.4','1','0.71'],answer:1},
+     question:'What makes a galvanometer more sensitive?',action:'Switch between M1 and M2. Compare the deflection per mA and per mV.',
+     expected:'Current sensitivity NAB/k: M2 has 42 × 1.8 × 0.5 against 30 × 3.6 × 0.25, so 1.4 times M1. Voltage sensitivity NAB/(kR) also divides by the resistance: 1.4 × 10/14 = 1, the same.',
+     conclusion:'Current sensitivity $\\dfrac{\\phi}{I}=\\dfrac{NAB}{k}$; voltage sensitivity $\\dfrac{\\phi}{V}=\\dfrac{NAB}{kR}$.',
+     ref:C4+' · The moving coil galvanometer (NCERT exercise)'}],
+  recap:{
+    formulas:['\\vec F=I\\,\\vec L\\times\\vec B','\\tau=NIAB\\sin\\theta','\\vec\\tau=\\vec m\\times\\vec B,\;m=NIA','U=-mB\\cos\\theta','\\phi=\\dfrac{NAB}{k}I'],
+    points:['A wire across a field feels a force at right angles to both.','In a uniform field a loop feels no net force, only a torque.','The torque turns m towards B.','A radial field makes the galvanometer’s torque independent of angle.','More turns, more area or a stronger field make a galvanometer more sensitive.'],
+    mistakes:['Taking θ as the angle between B and the plane of the coil instead of its normal.','Forgetting N in τ = NIAB sin θ.','Thinking more current sensitivity always means more voltage sensitivity.','Using cm² in A without converting to m².','Forgetting that a uniform field gives no net force on a loop.'],
+    exam:['Field needed to float a wire.','Torque on a coil at an angle.','Stable and unstable positions of a coil in a field.','Current and voltage sensitivity of two meters.']},
+  quiz:[
+    {tag:'NCERT-type',q:'A square coil of side 10 cm, 20 turns, 12 A, normal at 30° to 0.8 T. The torque is…',options:['0.96 N m','1.92 N m','0.48 N m','1.66 N m'],answer:0,why:'$\\tau=20\\times12\\times0.01\\times0.8\\times0.5$.'},
+    {tag:'Board-style',q:'The net force on a current loop in a uniform magnetic field is…',options:['NIAB','zero','NIAB sin θ','2ILB'],answer:1,why:'The forces on opposite sides cancel.'},
+    {tag:'JEE-style',q:'The work needed to turn a coil (moment m) from θ = 0 to θ = 180° in field B is…',options:['mB','2mB','zero','mB/2'],answer:1,why:'$\\Delta U=-mB\\cos180°-(-mB\\cos0°)=2mB$.'},
+    {tag:'NEET-style',q:'In a moving coil galvanometer the field is radial so that…',options:['the coil does not heat','the torque does not depend on the angle','the spring is not needed','the resistance is small'],answer:1,why:'The plane of the coil is always along B.'},
+    {tag:'GUJCET-style',q:'Doubling the number of turns of a galvanometer coil (resistance doubles too) changes its voltage sensitivity by a factor…',options:['2','1','1/2','4'],answer:1,why:'$NAB/(kR)$: N and R both double.'},
+    {tag:'Board-style',q:'A coil is most stable in a field when its magnetic moment is…',options:['along B','opposite to B','perpendicular to B','at 45° to B'],answer:0,why:'U = −mB cos θ is least at θ = 0.'}]
+};

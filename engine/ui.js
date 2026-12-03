@@ -1,5 +1,6 @@
 // Liquid-glass UI: brand, chapter card (step text + data-defined console), toolbar, steps menu, quiz, recap, present mode.
 import * as progress from './progress.js';
+import {showLabels} from './sketch.js';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'');
 const ICON={menu:'M4 7h16M4 12h12M4 17h16',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',play:'M8 5l11 7-11 7z',pause:'M7 5h3v14H7zM14 5h3v14h-3z',
@@ -47,7 +48,7 @@ export class UI{
   togglePresent(){const on=document.body.classList.toggle('present');$('#card').classList.add('open');
     try{if(on&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}
     dispatchEvent(new Event('resize'))}
-  showStep(i){const c=this.lab.content,s=c.steps[i],pr=progress.get(c.slug),seen=pr.seen;
+  showStep(i){if(this.labelsOn)showLabels(this.labelsOn(),this.lab.scene);const c=this.lab.content,s=c.steps[i],pr=progress.get(c.slug),seen=pr.seen;
     $('#stepN').textContent=i+1;$('#stepT').innerHTML=`${esc(s.title)}<small>${esc(c.title)} · step ${i+1} of ${c.steps.length}</small>`;
     const ref=s.ref||c.ncert?.ref,P=s.predict,picked=P?pr.pred?.[i]:undefined,locked=P&&picked===undefined,multi=P&&Array.isArray(P.answer);
     // multi-select predict (e.g. "tick every force on the block"): answer is an array of option indices
@@ -88,13 +89,17 @@ ${s.math?`<div class="f">${s.math}</div>`:''}</div>${ref?`<span class="ref">📖
     if(lab.model.supportsReal)h+=`<div class="btns"><span class="seg" id="modeSeg" role="group" aria-label="Model"><button data-m="ideal">Ideal</button><button data-m="real">Real</button></span><span class="note" id="modeNote"></span></div>`;
     for(const s of sp.sliders||[])h+=`<div class="row" data-k="${s.key}"><span id="lb-${s.key}">${s.label}</span><input type="range" data-k="${s.key}" ${s.name?`aria-label="${s.name}"`:`aria-labelledby="lb-${s.key}"`} min="${s.min}" max="${s.max}" step="${s.step}" value="${P[s.key]}"><output data-o="${s.key}"></output></div>`;
     if(sp.readouts?.length)h+=`<div class="reads">${sp.readouts.map(r=>`<div${r.name?` title="${r.name}"`:''}>${r.label}<b data-r="${r.key}">–</b></div>`).join('')}</div>`;
-    if(sp.buttons?.length)h+=`<div class="btns">${sp.buttons.map(b=>`<button class="pill" data-b="${b.id}" ${b.toggle?`data-t="${b.toggle}" aria-pressed="false"`:''}>${typeof b.label==='function'?b.label(P,lab.mode):b.label}</button>`).join('')}</div>`;
+    // every lab gets a Labels switch for the on-scene text (remembered on this device)
+    h+=`<div class="btns">${(sp.buttons||[]).map(b=>`<button class="pill" data-b="${b.id}" ${b.toggle?`data-t="${b.toggle}" aria-pressed="false"`:''}>${typeof b.label==='function'?b.label(P,lab.mode):b.label}</button>`).join('')}<button class="pill" id="bLabels" aria-pressed="true" title="Show or hide the text labels in the 3D scene">Labels</button></div>`;
     h+=`<div class="note" id="liveNote"></div>`;
     if(sp.formula)h+=`<div class="f">${sp.formula}</div>`;
     const el=$('#console');el.innerHTML=h;renderMath(el);
     el.querySelectorAll('input[type=range]').forEach(inp=>inp.oninput=()=>this.h.param(inp.dataset.k,+inp.value));
     el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(b.dataset.t)this.h.param(b.dataset.t,!P[b.dataset.t]);else this.h.action(b.dataset.b)});
-    el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>this.h.mode(b.dataset.m))}
+    el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>this.h.mode(b.dataset.m));
+    let on=true;try{on=localStorage.getItem('njlh-labels')!=='off'}catch(e){}
+    const lb=el.querySelector('#bLabels'),setL=v=>{on=v;showLabels(v,lab.scene);lb.classList.toggle('on',v);lb.setAttribute('aria-pressed',v);try{localStorage.setItem('njlh-labels',v?'on':'off')}catch(e){}};
+    lb.onclick=()=>setL(!on);this.labelsOn=()=>on;setL(on)}
   sync(){const sp=this.spec,lab=this.lab,P=lab.params,el=$('#console');
     // optional show:(params,mode)=>bool on sliders, readouts and buttons (one console for several scenes)
     for(const s of sp.sliders||[])if(s.show)el.querySelector(`.row[data-k="${s.key}"]`).hidden=!s.show(P,lab.mode);

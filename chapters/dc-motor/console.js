@@ -25,7 +25,7 @@ export default {
     {id:'coils',label:p=>p.coils===2?'Coils: two at 90°':'Coils: one'},
     {id:'nudge',label:'👉 Nudge'},
     {id:'view',label:p=>p.view==='main'?'View: 3D':p.view==='end'?'View: front':'View: torque vs angle'},
-    {id:'field',label:'Field lines',toggle:'field'},{id:'forces',label:'Forces',toggle:'forces'},{id:'dots',label:'Current dots',toggle:'dots'},{id:'labels',label:'Labels',toggle:'labels'},
+    {id:'field',label:'Field lines',toggle:'field'},{id:'forces',label:'Forces',toggle:'forces'},{id:'dots',label:'Current dots',toggle:'dots'},
     {id:'graph',label:'📈 Graph',toggle:'graph'},{id:'slow',label:'Slow-mo',toggle:'slow'}],
   formula:'$$F=NILB,\\qquad \\tau=NIAB\\sin\\theta=NIAB\\cos\\phi,\\qquad \\vec\\tau=\\vec m\\times\\vec B,\\ m=NIA$$'
 };

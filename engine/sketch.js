@@ -22,8 +22,12 @@ export function label(text,{color='#1d1b18',size=1,bg='rgba(255,255,255,.88)'}={
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mk(text),depthTest:false,toneMapped:false}));s.renderOrder=10;s.userData.base=size;s.userData.k=1;
   const fit=()=>{const a=(s.material.map.image?.width||256)/96,b=s.userData.base*s.userData.k;s.scale.set(.45*b*a,.45*b,1)};s.userData.fit=fit;
   s.setText=t=>{if(t===s.userData.text)return;s.userData.text=t;s.material.map.dispose();s.material.map=mk(t);fit()};s.userData.text=text;
-  fit();LABELS.add(s);return s}
+  s.material.visible=labelsOn;fit();LABELS.add(s);return s}
 export const LABELS=new Set();
+let labelsOn=true;
+/** Master switch for on-scene text: hides every sprite label (engine labels and any lab-made ones) without touching the labs' own visibility logic. */
+export function showLabels(on,scene){labelsOn=!!on;for(const s of LABELS)s.material.visible=labelsOn;scene?.traverse(o=>{if(o.isSprite)o.material.visible=labelsOn})}
+export const labelsShown=()=>labelsOn;
 /** Scale all labels (engine calls with ~1.35 on phones so text stays readable). */
 export function scaleLabels(k){for(const s of LABELS){s.userData.k=k;s.userData.fit()}}
 /** Polyline; line.setPts([Vector3...]). */

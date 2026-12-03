@@ -1,0 +1,58 @@
+// Content: text, guided steps, NCERT mapping, recap, quiz. Data only.
+// Section titles follow the rationalised NCERT Physics XII Part 1 (2023-24); section numbers and pages not checked, so none are given.
+const C4='NCERT Physics XII · Ch 4 Moving Charges and Magnetism';
+const D={mode:'loop',I:.4,N:100,R:8,x:0,d:20,n:2500,xs:0,lines:true};
+export default {
+  slug:'biot-savart', title:'Biot–Savart: Fields of a Wire, a Loop and a Solenoid', subject:'physics', class:12, stage:'paper',
+  ncert:{chapter:4,chapterTitle:'Moving Charges and Magnetism',ref:C4+' · Biot–Savart law; field on the axis of a circular loop; Ampère’s law; the solenoid'},
+  question:'How does the shape of a wire decide the magnetic field its current makes?',
+  steps:[
+    {id:'wire',title:'A long straight wire',shot:'main',layers:['main'],set:{...D,mode:'wire',I:35,d:10},focus:['d'],
+     predict:{q:'A long straight wire carries 35 A. The field 20 cm away is…',options:['3.5 × 10⁻⁵ T','7 × 10⁻⁵ T','1.75 × 10⁻⁵ T'],answer:0},
+     question:'What shape is the field round a straight current, and how does it fall off?',action:'Move the probe out to 20 cm. Watch the circles and the arrow.',
+     expected:'The field lines are circles round the wire (right-hand rule: thumb along I, fingers along B). B = μ₀I/2πd = 3.5 × 10⁻⁵ T at 20 cm; double the distance and B halves.',
+     conclusion:'$B=\\dfrac{\\mu_0 I}{2\\pi d}$, in circles round the wire.',
+     ref:C4+' · Ampère’s circuital law (NCERT exercise)'},
+    {id:'centre',title:'The centre of a coil',shot:'main',layers:['main'],set:{...D},focus:['I'],
+     predict:{q:'A coil of 100 turns, radius 8.0 cm, carries 0.40 A. The field at its centre is about…',options:['3.1 × 10⁻⁴ T','3.1 × 10⁻⁶ T','1.0 × 10⁻⁴ T'],answer:0},
+     question:'Why is the field strongest at the centre of a loop?',action:'Read B at the centre. Change I and N.',
+     expected:'Every element of the loop is at the same distance R and at right angles to the line to the centre, so all their dB point the same way along the axis: B = μ₀NI/2R = 3.14 × 10⁻⁴ T.',
+     conclusion:'$B_{centre}=\\dfrac{\\mu_0 N I}{2R}$.',
+     ref:C4+' · Magnetic field on the axis of a circular current loop (NCERT exercise)'},
+    {id:'axis',title:'Along the axis',shot:'main',layers:['main'],set:{...D},focus:['x'],
+     predict:{q:'At a distance x = R along the axis, the field is what fraction of the centre value?',options:['1/2','about 0.35','1/4'],answer:1},
+     question:'How does the field change as you move along the axis?',action:'Slide x out to 8 cm (= R). Watch the curve at the top.',
+     expected:'B = μ₀NIR²/2(R² + x²)^{3/2}. At x = R this is 1/2^{3/2} = 0.354 of the centre value. Off the axis the sideways parts of dB do not cancel, but on the axis they do.',
+     conclusion:'$B=\\dfrac{\\mu_0 N I R^2}{2(x^2+R^2)^{3/2}}$ on the axis.',
+     ref:C4+' · Magnetic field on the axis of a circular current loop'},
+    {id:'far',title:'Far away: a magnetic dipole',shot:'main',layers:['main'],set:{...D,x:20},focus:['x'],
+     predict:{q:'Far along the axis, doubling the distance makes the field…',options:['1/2 as big','1/4 as big','1/8 as big'],answer:2},
+     question:'What does a current loop look like from far away?',action:'Compare B at x = 20 cm and x = 40 cm, and compare B with the dipole formula.',
+     expected:'From 20 to 40 cm B drops about 6.8 times, and it gets closer to 8 the farther out you go: B ≈ μ₀m/2πx³ with m = NIπR². A current loop is a magnetic dipole, like a small bar magnet.',
+     conclusion:'Far away, $B\\approx\\dfrac{\\mu_0}{4\\pi}\\dfrac{2m}{x^3}$ with $m=NIA$.',
+     ref:C4+' · Magnetic field on the axis of a circular current loop'},
+    {id:'solenoid',title:'Inside a solenoid',shot:'main',layers:['main'],set:{...D,mode:'solenoid',I:8,n:2500,xs:0},focus:['I'],
+     predict:{q:'A solenoid 80 cm long has 2000 turns and carries 8.0 A. The field inside is about…',options:['2.5 × 10⁻² T','2.5 × 10⁻⁴ T','0.25 T'],answer:0},
+     question:'Why is the field inside a long solenoid uniform?',action:'Read B inside. Look at the field lines between the turns.',
+     expected:'n = 2000/0.80 = 2500 turns per metre, so B = μ₀nI = 2.5 × 10⁻² T. Inside the turns add along the axis; outside they nearly cancel. (The drawing is shorter and fatter than the real 80 cm × 1.8 cm coil.)',
+     conclusion:'$B=\\mu_0 n I$ inside a long solenoid, and nearly zero outside.',
+     ref:C4+' · The solenoid (NCERT exercise)'},
+    {id:'ends',title:'At the end of a solenoid',shot:'main',layers:['main'],set:{...D,mode:'solenoid',I:8,n:2500,xs:0},focus:['xs'],
+     predict:{q:'At an open end of a long solenoid the field on the axis is…',options:['the same as inside','half the value inside','zero'],answer:1},
+     question:'What happens to the field as you come out of the end?',action:'Slide the probe to the end, at 40 cm.',
+     expected:'At the end only the turns on one side are there, so B = μ₀nI/2. Beyond the end it falls away quickly; the curve at the top shows the flat middle and the half-height ends.',
+     conclusion:'$B_{end}=\\tfrac12\\mu_0 n I$.',
+     ref:C4+' · The solenoid'}],
+  recap:{
+    formulas:['d\\vec B=\\dfrac{\\mu_0}{4\\pi}\\dfrac{I\\,d\\vec l\\times\\hat r}{r^2}','B=\\dfrac{\\mu_0 I}{2\\pi d}','B_{centre}=\\dfrac{\\mu_0 N I}{2R}','B_{axis}=\\dfrac{\\mu_0 N I R^2}{2(x^2+R^2)^{3/2}}','B=\\mu_0 n I'],
+    points:['Field lines round a straight wire are circles.','The field at a loop’s centre is along its axis.','Far away a loop is a magnetic dipole with m = NIA.','Inside a long solenoid the field is uniform; outside it is almost zero.','At a solenoid’s end the field is half the inside value.'],
+    mistakes:['Using cm instead of m in μ₀I/2πd.','Forgetting N for a coil.','Using total turns N instead of turns per metre n for a solenoid.','Getting the direction wrong: use the right-hand rule.','Using the centre formula away from the centre.'],
+    exam:['Field of a straight wire and of a coil’s centre.','Field on the axis of a loop and its far-field (dipole) form.','Field inside a solenoid.','Direction of the field by the right-hand rule.']},
+  quiz:[
+    {tag:'NCERT-type',q:'A long straight wire carries 35 A. The field 20 cm away is…',options:['3.5 × 10⁻⁵ T','3.5 × 10⁻⁴ T','7 × 10⁻⁵ T','1.4 × 10⁻⁵ T'],answer:0,why:'$B=2\\times10^{-7}\\times35/0.2$.'},
+    {tag:'Board-style',q:'The field at the centre of a coil is doubled by…',options:['doubling R','doubling I','halving N','halving I'],answer:1,why:'$B=\\mu_0NI/2R$.'},
+    {tag:'JEE-style',q:'At x = √3 R on the axis of a loop, the field is what fraction of the centre value?',options:['1/2','1/4','1/8','1/√8'],answer:2,why:'$(R^2/(4R^2))^{3/2}=1/8$.'},
+    {tag:'NEET-style',q:'The field inside a long solenoid depends on…',options:['its radius','turns per unit length and current','its total length only','the position inside'],answer:1,why:'$B=\\mu_0nI$.'},
+    {tag:'GUJCET-style',q:'A long solenoid has field B inside. At its end the field is…',options:['B','2B','B/2','0'],answer:2,why:'Only half the solenoid is on one side.'},
+    {tag:'Board-style',q:'A current loop behaves like…',options:['an electric dipole','a magnetic dipole','a single magnetic pole','nothing magnetic'],answer:1,why:'Far away its field is a dipole field with m = NIA.'}]
+};

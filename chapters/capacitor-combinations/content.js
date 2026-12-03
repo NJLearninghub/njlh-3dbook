@@ -1,0 +1,58 @@
+// Content: text, guided steps, NCERT mapping, recap, quiz. Data only.
+// Section titles follow the rationalised NCERT Physics XII Part 1 (2023-24); section numbers and pages not checked, so none are given.
+const C2='NCERT Physics XII · Ch 2 Electrostatic Potential and Capacitance';
+const D={mode:'series',n:3,c1:9,c2:9,c3:9,V:120,s1:6,s2:6,shared:false};
+export default {
+  slug:'capacitor-combinations', title:'Capacitors in Series and in Parallel', subject:'physics', class:12, stage:'paper',
+  ncert:{chapter:2,chapterTitle:'Electrostatic Potential and Capacitance',ref:C2+' · Combination of capacitors'},
+  question:'When capacitors are joined in a chain or side by side, what is shared: the charge, or the voltage?',
+  steps:[
+    {id:'series',title:'Series: same charge',shot:'main',layers:['main'],set:{...D},focus:['c1'],
+     predict:{q:'Three 9 pF capacitors are joined in series. Together they behave like…',options:['27 pF','9 pF','3 pF'],answer:2},
+     question:'What is the same, and what adds up, in a series chain?',action:'Read the charge and voltage on each capacitor. Each dot on a plate stands for the same amount of charge.',
+     expected:'C = 3 pF. Across 120 V each capacitor gets 40 V and every one carries the same 360 pC: charge pushed onto one plate induces an equal and opposite charge on the next.',
+     conclusion:'Series: $\\dfrac1C=\\dfrac1{C_1}+\\dfrac1{C_2}+\\dfrac1{C_3}$, the same $Q$ on each, $V=V_1+V_2+V_3$. $C$ is smaller than the smallest one.',
+     ref:C2+' · Capacitors in series (NCERT exercise)'},
+    {id:'unequal',title:'Series: the smallest takes the most voltage',shot:'main',layers:['main'],set:{...D,c1:2,c2:3,c3:6},focus:['c1','c3'],
+     predict:{q:'2 pF, 3 pF and 6 pF in series across 120 V. Which has the largest voltage?',options:['2 pF','3 pF','6 pF'],answer:0},
+     question:'How is the voltage shared when the capacitors are different?',action:'Compare the blue V bars. Change one capacitor and watch all three voltages move.',
+     expected:'1/C = 1/2 + 1/3 + 1/6 = 1, so C = 1 pF and Q = 120 pC on each. V = Q/C gives 60 V, 40 V and 20 V: the smallest capacitor gets the largest share.',
+     conclusion:'In series $V_i=Q/C_i$, so $V_i\\propto 1/C_i$.',
+     ref:C2+' · Capacitors in series'},
+    {id:'parallel',title:'Parallel: same voltage',shot:'main',layers:['main'],set:{...D,mode:'parallel',c1:2,c2:3,c3:4,V:100},focus:['c2'],
+     predict:{q:'2 pF, 3 pF and 4 pF in parallel across 100 V. The charge drawn from the battery is…',options:['100 pC','900 pC','300 pC'],answer:1},
+     question:'What is the same, and what adds up, when capacitors are side by side?',action:'Read the charges. Every capacitor is joined straight across the battery.',
+     expected:'C = 2 + 3 + 4 = 9 pF. Each one has 100 V across it, so the charges are 200, 300 and 400 pC, 900 pC in all.',
+     conclusion:'Parallel: $C=C_1+C_2+C_3$, the same $V$ on each, $Q=Q_1+Q_2+Q_3$ with $Q_i=C_iV$.',
+     ref:C2+' · Capacitors in parallel (NCERT exercise)'},
+    {id:'mixed',title:'A mixed network',shot:'main',layers:['main'],set:{...D,mode:'mixed',c1:6,c2:4,c3:8,V:60},focus:['c1'],
+     predict:{q:'6 pF in series with (4 pF ∥ 8 pF), across 60 V. The voltage on the 6 pF is…',options:['20 V','30 V','40 V'],answer:2},
+     question:'How do you solve a network that has both?',action:'Reduce the parallel pair first, then the series pair. Check the numbers on each capacitor.',
+     expected:'4 ∥ 8 = 12 pF; 6 and 12 in series give 4 pF, so Q = 240 pC. C₁ gets 240/6 = 40 V; the pair gets 20 V, so Q₂ = 80 pC and Q₃ = 160 pC, adding up to C₁’s 240 pC.',
+     conclusion:'Replace each group by its equivalent, step by step; then work back out using “same Q in series, same V in parallel”.',
+     ref:C2+' · Combination of capacitors'},
+    {id:'energy',title:'Series or parallel: which stores more?',shot:'main',layers:['main'],set:{...D,mode:'series',n:2,c1:10,c2:10,V:100},focus:['V'],
+     predict:{q:'Two 10 pF capacitors on 100 V: in parallel compared with in series, the energy stored is…',options:['the same','2 times','4 times'],answer:2},
+     question:'How does the way they are joined change the energy stored?',action:'Read U in series, then press the “Joined” button to switch to parallel and read U again.',
+     expected:'Series: C = 5 pF, U = ½ × 5 pF × 100² = 2.5 × 10⁻⁸ J. Parallel: C = 20 pF, U = 1.0 × 10⁻⁷ J, 4 times as much.',
+     conclusion:'$U=\\tfrac12C_{eq}V^2$ for the whole network, and it equals the sum of $\\tfrac12C_iV_i^2$ over the capacitors.',
+     ref:C2+' · Energy stored in a capacitor; Combination of capacitors'},
+    {id:'share',title:'Sharing charge loses energy',shot:'main',layers:['main'],set:{...D,mode:'share',s1:6,s2:6,V:200},auto:'connect',focus:['s2'],
+     predict:{q:'600 pF charged to 200 V is joined to an uncharged 600 pF. The energy lost is…',options:['zero','6 × 10⁻⁶ J','1.2 × 10⁻⁵ J'],answer:1},
+     question:'When charge flows from one capacitor to another, is energy conserved?',action:'Press ▶ Connect and watch the charge spread.',
+     expected:'Charge is conserved: 1.2 × 10⁻⁷ C ends up shared, 100 V on each. The energy falls from 1.2 × 10⁻⁵ J to 6 × 10⁻⁶ J: half is lost as heat (and radiation) while the charge flows through the wires.',
+     conclusion:'Common potential $V=\\dfrac{C_1V_1+C_2V_2}{C_1+C_2}$. Energy lost $=\\dfrac{C_1C_2(V_1-V_2)^2}{2(C_1+C_2)}$, however small the resistance of the wires.',
+     ref:C2+' · Energy stored in a capacitor (NCERT exercise)'}],
+  recap:{
+    formulas:['\\dfrac1{C_s}=\\dfrac1{C_1}+\\dfrac1{C_2}+\\cdots','C_p=C_1+C_2+\\cdots','U=\\tfrac12C_{eq}V^2','V_{common}=\\dfrac{C_1V_1+C_2V_2}{C_1+C_2}'],
+    points:['Series: same charge on each; voltages add; Cs is less than the smallest.','Parallel: same voltage on each; charges add; Cp is more than the largest.','In series the smallest capacitor gets the largest voltage.','Charge is conserved when capacitors are joined, but energy is lost as heat.','Solve networks by replacing groups with their equivalents.'],
+    mistakes:['Using the resistor rules (series capacitances do not add).','Thinking capacitors in series have the same voltage.','Thinking energy is conserved when charge is shared.','Forgetting that the charge on C₁ equals Q₂ + Q₃ in a mixed network.','Mixing up pF, nF and μF.'],
+    exam:['Equivalent capacitance of series and parallel combinations.','Charge and voltage on each capacitor in a network.','Common potential and energy lost when capacitors are joined.','Energy stored in a combination.']},
+  quiz:[
+    {tag:'NCERT-type',q:'Three 9 pF capacitors in series are connected to 120 V. The voltage across each is…',options:['120 V','60 V','40 V','360 V'],answer:2,why:'$C_s=3$ pF, $Q=360$ pC, $V=Q/C=360/9=40$ V.'},
+    {tag:'NCERT-type',q:'2, 3 and 4 pF in parallel on 100 V. The charge on the 3 pF capacitor is…',options:['100 pC','300 pC','900 pC','33 pC'],answer:1,why:'$Q=CV=3\\times100=300$ pC.'},
+    {tag:'Board-style',q:'Which is the same for capacitors in series?',options:['voltage','charge','energy','capacitance'],answer:1,why:'The charge on each plate is induced by the charge on the next, so every one has the same $Q$.'},
+    {tag:'JEE-style',q:'A 4 μF capacitor charged to 50 V is joined to an uncharged 1 μF capacitor. The common potential is…',options:['10 V','40 V','50 V','25 V'],answer:1,why:'$V=C_1V_1/(C_1+C_2)=200/5=40$ V.'},
+    {tag:'NEET-style',q:'n equal capacitors C in parallel, compared with in series, have equivalent capacitance in the ratio…',options:['n','n²','1/n','1'],answer:1,why:'$nC\\div(C/n)=n^2$.'},
+    {tag:'GUJCET-style',q:'When two charged capacitors are joined, the total…',options:['charge and energy are conserved','charge is conserved, energy decreases','energy is conserved, charge decreases','both decrease'],answer:1,why:'Charge cannot vanish; energy is lost as heat while charge flows.'}]
+};

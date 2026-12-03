@@ -1,0 +1,58 @@
+// Content: text, guided steps, NCERT mapping, recap, quiz. Data only.
+// Section titles follow the rationalised NCERT Physics XII Part 1 (2023-24); section numbers and pages not checked, so none are given.
+const C3='NCERT Physics XII · Ch 3 Current Electricity';
+const D={mode:'cell',E1:10,r1:3,E2:2,r2:.3,R:17,rev:false,flow:true};
+export default {
+  slug:'kirchhoffs-rules', title:'Cells, EMF and Kirchhoff’s Rules', subject:'physics', class:12, stage:'paper',
+  ncert:{chapter:3,chapterTitle:'Current Electricity',ref:C3+' · Cells, emf, internal resistance; Kirchhoff’s rules'},
+  question:'Why does a battery’s voltage drop when it gives a large current, and how do you find the currents when several cells push at once?',
+  steps:[
+    {id:'terminal',title:'EMF and terminal voltage',shot:'main',layers:['main'],set:{...D},focus:['R'],
+     predict:{q:'A 10 V cell with internal resistance 3 Ω drives 0.5 A through a resistor. The voltage across the resistor is…',options:['10 V','8.5 V','1.5 V'],answer:1},
+     question:'Is the voltage a cell gives the same as its emf?',action:'Change the load R. Watch the current and the cell’s terminal voltage.',
+     expected:'I = ε/(R + r) = 10/20 = 0.5 A, so R = 17 Ω. The cell uses Ir = 1.5 V inside itself, leaving V = ε − Ir = 8.5 V across R. Make R larger and V gets closer to 10 V.',
+     conclusion:'$I=\\dfrac{\\varepsilon}{R+r}$ and $V=\\varepsilon-Ir$. The terminal voltage equals the emf only when no current flows.',
+     ref:C3+' · Cells, emf, internal resistance (NCERT example)'},
+    {id:'short',title:'The largest current',shot:'main',layers:['main'],set:{...D,E1:12,r1:.4,R:5},focus:['R'],
+     predict:{q:'A 12 V battery has internal resistance 0.4 Ω. The largest current it can give is…',options:['12 A','30 A','unlimited'],answer:1},
+     question:'What limits the current a battery can give?',action:'Turn R down to 0 (a short circuit) and read I.',
+     expected:'With R = 0, I = ε/r = 12/0.4 = 30 A, and the terminal voltage falls to 0: all the emf is used inside the battery. A car battery needs a very small r to turn the starter motor.',
+     conclusion:'$I_{max}=\\dfrac{\\varepsilon}{r}$ at a short circuit, where $V=0$.',
+     ref:C3+' · Cells, emf, internal resistance (NCERT exercise)'},
+    {id:'series',title:'Cells in series',shot:'main',layers:['main'],set:{...D,mode:'series',E1:1.5,r1:.2,E2:2,r2:.3,R:3},focus:['E2'],
+     predict:{q:'1.5 V (0.2 Ω) and 2.0 V (0.3 Ω) in series drive a 3 Ω resistor. The current is…',options:['0.5 A','1.0 A','1.17 A'],answer:1},
+     question:'What happens to the emfs and internal resistances of cells in series?',action:'Read I and each cell’s terminal voltage.',
+     expected:'ε = 1.5 + 2.0 = 3.5 V and r = 0.2 + 0.3 = 0.5 Ω, so I = 3.5/3.5 = 1.0 A. The cells’ terminal voltages are 1.3 V and 1.7 V.',
+     conclusion:'Series: $\\varepsilon_{eq}=\\varepsilon_1+\\varepsilon_2$, $r_{eq}=r_1+r_2$.',
+     ref:C3+' · Cells in series and in parallel'},
+    {id:'charging',title:'Charging a battery',shot:'main',layers:['main'],set:{...D,mode:'series',E1:120,r1:0,E2:8,r2:.5,R:15.5,rev:true},focus:['R'],
+     predict:{q:'An 8 V battery (0.5 Ω) is charged from a 120 V supply through 15.5 Ω. During charging its terminal voltage is…',options:['8 V','11.5 V','4.5 V'],answer:1},
+     question:'What is the terminal voltage of a battery that is being charged?',action:'Cell 2 is turned round, so the current goes into its + terminal. Read I and its terminal voltage.',
+     expected:'I = (120 − 8)/(15.5 + 0.5) = 7 A. The current is forced into the + terminal, so V = ε + Ir = 8 + 3.5 = 11.5 V, more than the emf. The series resistor keeps the current from being too large.',
+     conclusion:'Charging: $V=\\varepsilon+Ir$. Discharging: $V=\\varepsilon-Ir$.',
+     ref:C3+' · Cells, emf, internal resistance (NCERT exercise)'},
+    {id:'parallel',title:'Cells in parallel',shot:'main',layers:['main'],set:{...D,mode:'parallel',E1:1.5,r1:.2,E2:2,r2:.3,R:1.58},focus:['E1'],
+     predict:{q:'1.5 V (0.2 Ω) and 2.0 V (0.3 Ω) in parallel act like a single cell of emf…',options:['3.5 V','1.7 V','1.75 V'],answer:1},
+     question:'What single cell could replace two cells in parallel?',action:'Read ε_eq and r_eq, and the current in each cell.',
+     expected:'ε_eq = (1.5 × 0.3 + 2.0 × 0.2)/0.5 = 1.7 V and r_eq = 0.06/0.5 = 0.12 Ω, so 1 A flows through 1.58 Ω. Cell 1 carries −0.4 A: the stronger cell is charging the weaker one.',
+     conclusion:'Parallel: $\\varepsilon_{eq}=\\dfrac{\\varepsilon_1r_2+\\varepsilon_2r_1}{r_1+r_2}$, $r_{eq}=\\dfrac{r_1r_2}{r_1+r_2}$.',
+     ref:C3+' · Cells in series and in parallel (NCERT exercise)'},
+    {id:'network',title:'Kirchhoff’s two rules',shot:'main',layers:['main'],set:{...D,mode:'parallel',E1:12,r1:2,E2:6,r2:3,R:6},focus:['R'],
+     predict:{q:'12 V (with 2 Ω) and 6 V (with 3 Ω) both feed a 6 Ω resistor. In the 6 V branch the current flows…',options:['out of the + terminal','into the + terminal','not at all'],answer:1},
+     question:'How do you find every current in a network?',action:'Read the three currents and the equations at the top. Change R and watch the sums stay zero.',
+     expected:'Junction: I₁ + I₂ = I₃. Loops: 12 − 2I₁ − 6I₃ = 0 and 6 − 3I₂ − 6I₃ = 0. So I₁ = 2 A, I₂ = −0.67 A, I₃ = 1.33 A: the 6 V cell is being charged.',
+     conclusion:'Junction rule (charge is conserved): currents in = currents out. Loop rule (energy is conserved): the sum of emfs and IR drops round any closed loop is zero.',
+     ref:C3+' · Kirchhoff’s rules'}],
+  recap:{
+    formulas:['I=\\dfrac{\\varepsilon}{R+r}','V=\\varepsilon-Ir','\\varepsilon_{eq}=\\varepsilon_1+\\varepsilon_2,\;r_{eq}=r_1+r_2','\\varepsilon_{eq}=\\dfrac{\\varepsilon_1r_2+\\varepsilon_2r_1}{r_1+r_2}','\\sum I=0,\;\\sum(\\varepsilon-IR)=0'],
+    points:['Terminal voltage is less than the emf while the cell gives current.','A short circuit gives the largest current, ε/r.','A battery being charged has terminal voltage ε + Ir.','Cells in parallel: the weaker one can be charged by the stronger.','Kirchhoff’s rules come from conservation of charge and of energy.'],
+    mistakes:['Using V = ε when current flows.','Adding internal resistances of cells in parallel.','Choosing a current direction and then distrusting a negative answer (it just means the other way).','Getting signs wrong when going round a loop through a cell.','Forgetting the internal resistance in the loop.'],
+    exam:['Terminal voltage and maximum current of a cell.','Equivalent emf and internal resistance of cells in series and parallel.','Charging a battery through a resistor.','Branch currents in a two-loop network using Kirchhoff’s rules.']},
+  quiz:[
+    {tag:'NCERT-type',q:'A storage battery of emf 12 V and internal resistance 0.4 Ω. The maximum current it can give is…',options:['4.8 A','12 A','30 A','0.03 A'],answer:2,why:'$I=\\varepsilon/r=12/0.4=30$ A.'},
+    {tag:'NCERT-type',q:'Six 2.0 V cells (0.015 Ω each) in series drive 8.5 Ω. The current is about…',options:['1.4 A','0.24 A','12 A','2.0 A'],answer:0,why:'$I=12/(8.5+0.09)\\approx1.4$ A.'},
+    {tag:'Board-style',q:'The terminal voltage of a cell is greater than its emf when…',options:['it is open','it is short-circuited','it is being charged','never'],answer:2,why:'Current enters the + terminal: $V=\\varepsilon+Ir$.'},
+    {tag:'JEE-style',q:'n identical cells (ε, r) in parallel drive R. The current is…',options:['nε/(R + r)','ε/(R + r/n)','ε/(nR + r)','nε/(R + nr)'],answer:1,why:'$\\varepsilon_{eq}=\\varepsilon$, $r_{eq}=r/n$.'},
+    {tag:'NEET-style',q:'Kirchhoff’s loop rule is a statement of conservation of…',options:['charge','energy','momentum','mass'],answer:1,why:'The work per unit charge round a closed loop is zero.'},
+    {tag:'GUJCET-style',q:'A cell of emf 2 V and internal resistance 0.5 Ω gives 1 A. Its terminal voltage is…',options:['2.5 V','2 V','1.5 V','0.5 V'],answer:2,why:'$V=\\varepsilon-Ir=2-0.5=1.5$ V.'}]
+};

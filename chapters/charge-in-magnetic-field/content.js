@@ -1,0 +1,58 @@
+// Content: text, guided steps, NCERT mapping, recap, quiz. Data only.
+// Section titles follow the rationalised NCERT Physics XII Part 1 (2023-24); section numbers and pages not checked, so none are given.
+const C4='NCERT Physics XII · Ch 4 Moving Charges and Magnetism';
+const D={part:'e',v:30,B:.6,th:90,trail:true};
+export default {
+  slug:'charge-in-magnetic-field', title:'A Charge in a Magnetic Field: Circles and Helices', subject:'physics', class:12, stage:'paper',
+  ncert:{chapter:4,chapterTitle:'Moving Charges and Magnetism',ref:C4+' · Magnetic force; motion in a magnetic field'},
+  question:'Why does a magnetic field bend a moving charge into a circle without ever speeding it up?',
+  steps:[
+    {id:'force',title:'The magnetic force',shot:'main',layers:['main'],set:{...D},focus:['B'],
+     predict:{q:'An electron moves across a magnetic field. The work done on it by the magnetic force is…',options:['positive','zero','negative'],answer:1},
+     question:'Which way does the magnetic force push, and does it change the speed?',action:'Watch the red force arrow as the electron moves. Change B.',
+     expected:'F = q v × B is always at right angles to both v and B. A force across the motion does no work, so the speed (and kinetic energy) stays the same; only the direction turns.',
+     conclusion:'$\\vec F=q\\,\\vec v\\times\\vec B$, $F=qvB\\sin\\theta$. The magnetic force does no work.',
+     ref:C4+' · Magnetic force'},
+    {id:'circle',title:'A circle',shot:'end',layers:['main'],set:{...D},focus:['v'],
+     predict:{q:'An electron at 3 × 10⁷ m/s moves across a field of 6 × 10⁻⁴ T. The radius of its circle is about…',options:['2.8 mm','28 cm','2.8 m'],answer:1},
+     question:'How big is the circle?',action:'Look along the field. Read r, T and f.',
+     expected:'The force gives the centripetal force: qvB = mv²/r, so r = mv/qB ≈ 28 cm (NCERT uses m = 9 × 10⁻³¹ kg; the lab uses 9.1 × 10⁻³¹ kg, so it shows 28.4 cm and 16.8 MHz instead of 17 MHz). The energy is about 2.5 keV.',
+     conclusion:'$r=\\dfrac{mv}{qB}$, $\;\\nu=\\dfrac{qB}{2\\pi m}$.',
+     ref:C4+' · Motion in a magnetic field (NCERT example)'},
+    {id:'speed',title:'Faster, same period',shot:'end',layers:['main'],set:{...D},focus:['v'],
+     predict:{q:'The electron’s speed is doubled. The time for one round…',options:['doubles','stays the same','halves'],answer:1},
+     question:'Does a faster particle take longer to go round?',action:'Double v from 30 to 60. Compare r and T.',
+     expected:'r doubles, but so does the speed, so the time for one round, T = 2πm/qB, stays the same. The frequency depends only on q/m and B.',
+     conclusion:'$T=\\dfrac{2\\pi m}{qB}$ does not depend on $v$.',
+     ref:C4+' · Motion in a magnetic field'},
+    {id:'proton',title:'A proton instead',shot:'end',layers:['main'],set:{...D},focus:['B'],
+     predict:{q:'A proton with the same speed enters the same field. It goes round…',options:['the same circle','the other way, on a much bigger circle','the other way, on the same circle'],answer:1},
+     question:'What changes when the charge is positive and much heavier?',action:'Press “Particle” to switch to a proton. Watch which way it turns.',
+     expected:'The force reverses with the sign of q, so the proton turns the other way. Its mass is 1835 times larger, so r = mv/qB is 1835 times bigger (about 0.5 km here) and its period is 1835 times longer.',
+     conclusion:'The sense of rotation depends on the sign of q; r and T are proportional to m/q.',
+     ref:C4+' · Motion in a magnetic field'},
+    {id:'helix',title:'A helix',shot:'main',layers:['main'],set:{...D,v:26.5,B:150,th:30},focus:['th'],
+     predict:{q:'An electron accelerated through 2 kV enters a 0.15 T field at 30° to it. The pitch of its helix is about…',options:['0.5 mm','5.5 mm','55 mm'],answer:1},
+     question:'What happens when v is not at right angles to B?',action:'Change θ and watch the helix stretch or squeeze.',
+     expected:'v sin θ goes round a circle of radius 0.5 mm; v cos θ moves it along B by p = v cos θ × T ≈ 5.5 mm each round. At 90° it is a circle of 1.0 mm.',
+     conclusion:'$r=\\dfrac{mv\\sin\\theta}{qB}$, pitch $p=v\\cos\\theta\\cdot\\dfrac{2\\pi m}{qB}$.',
+     ref:C4+' · Motion in a magnetic field (NCERT exercise)'},
+    {id:'along',title:'Along the field',shot:'main',layers:['main'],set:{...D,v:26.5,B:150,th:15},focus:['th'],
+     predict:{q:'If the electron moves exactly along B, its path is…',options:['a circle','a straight line at constant speed','a spiral that slows down'],answer:1},
+     question:'Is there ever no magnetic force on a moving charge?',action:'Turn θ down to 0.',
+     expected:'At θ = 0, sin θ = 0, so F = 0: the electron goes straight along the field lines. A charge at rest feels no magnetic force either.',
+     conclusion:'No force when $\\vec v\\parallel\\vec B$ or $v=0$.',
+     ref:C4+' · Magnetic force'}],
+  recap:{
+    formulas:['\\vec F=q\\,\\vec v\\times\\vec B','r=\\dfrac{mv\\sin\\theta}{qB}','T=\\dfrac{2\\pi m}{qB},\;\\nu=\\dfrac{qB}{2\\pi m}','p=v\\cos\\theta\\,T'],
+    points:['The magnetic force is always perpendicular to v, so it does no work.','Across the field the path is a circle; at an angle it is a helix.','The period does not depend on the speed.','Opposite charges turn opposite ways.','Along the field there is no force.'],
+    mistakes:['Saying the magnetic field speeds the charge up.','Using v instead of v sin θ for the radius of a helix.','Using v instead of v cos θ for the pitch.','Forgetting that an electron turns the opposite way to a proton.','Mixing up gauss and tesla (1 G = 10⁻⁴ T).'],
+    exam:['Radius, frequency and energy of a particle in a field.','Path when v makes an angle with B: radius and pitch.','Comparing paths of an electron, proton and alpha particle.','Why the magnetic force does no work.']},
+  quiz:[
+    {tag:'NCERT-type',q:'An electron at 4.8 × 10⁶ m/s moves across a 6.5 G field. The radius of its path is…',options:['4.2 mm','4.2 cm','42 cm','4.2 m'],answer:1,why:'$r=mv/eB=9.1\\times10^{-31}\\times4.8\\times10^6/(1.6\\times10^{-19}\\times6.5\\times10^{-4})=4.2$ cm.'},
+    {tag:'Board-style',q:'The kinetic energy of a charge moving in a uniform magnetic field…',options:['increases','decreases','stays the same','depends on its direction'],answer:2,why:'The force is perpendicular to v, so it does no work.'},
+    {tag:'JEE-style',q:'A proton and an alpha particle with the same speed enter the same field. The ratio r_α/r_p is…',options:['1','2','4','1/2'],answer:1,why:'$r\\propto m/q$: alpha has 4m and 2e.'},
+    {tag:'NEET-style',q:'The frequency of revolution of a charge in a field B does NOT depend on…',options:['its charge','its mass','B','its speed'],answer:3,why:'$\\nu=qB/2\\pi m$.'},
+    {tag:'GUJCET-style',q:'A charge enters a field at 30° to it. Its path is…',options:['a circle','a straight line','a helix','a parabola'],answer:2,why:'The component across B goes round; the one along B carries it forward.'},
+    {tag:'Board-style',q:'Two particles with the same momentum and charge enter a field. Their radii are…',options:['equal','in the ratio of their masses','in the inverse ratio of their masses','zero'],answer:0,why:'$r=p/qB$.'}]
+};

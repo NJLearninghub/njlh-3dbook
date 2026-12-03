@@ -1,0 +1,58 @@
+// Content: text, guided steps, NCERT mapping, recap, quiz. Data only.
+// Section titles follow the rationalised NCERT Physics XII Part 1 (2023-24); section numbers and pages not checked, so none are given.
+const C2='NCERT Physics XII · Ch 2 Electrostatic Potential and Capacitance';
+const D={A:60,d:3,K:6,t:3,ins:0,batt:true,V0:100,Qlock:0,field:true};
+export default {
+  slug:'parallel-plate-capacitor', title:'The Capacitor and the Dielectric Slab', subject:'physics', class:12, stage:'paper',
+  ncert:{chapter:2,chapterTitle:'Electrostatic Potential and Capacitance',ref:C2+' · The parallel plate capacitor; Effect of dielectric on capacitance'},
+  question:'Why does a slab of mica between the plates let a capacitor hold more charge, and does it matter whether the battery is still connected?',
+  steps:[
+    {id:'plates',title:'Area and gap',shot:'main',layers:['main'],set:{...D},focus:['A','d'],
+     predict:{q:'Plates of area 6 × 10⁻³ m² are 3 mm apart: C = 17.7 pF. If the gap is halved, C becomes…',options:['8.9 pF','17.7 pF','35.4 pF'],answer:2},
+     question:'What decides the capacitance of two parallel plates?',action:'Change the plate area A and the gap d. Watch C and the charge Q on the plates (the battery keeps V = 100 V).',
+     expected:'A = 60 cm², d = 3 mm: C = ε0A/d = 17.7 pF and Q = CV = 1.77 × 10⁻⁹ C. Double A and C doubles; halve d and C doubles. C does not depend on V or Q.',
+     conclusion:'$C=\\dfrac{\\varepsilon_0A}{d}$. Capacitance depends only on the size, shape and spacing of the conductors (and what fills the gap).',
+     ref:C2+' · Capacitors and capacitance; The parallel plate capacitor'},
+    {id:'field',title:'The field between the plates',shot:'side',layers:['main'],set:{...D},focus:['V0','d'],
+     predict:{q:'The battery stays connected and the gap is doubled. The field between the plates…',options:['doubles','stays the same','halves'],answer:2},
+     question:'How strong is the field between the plates, and where does it come from?',action:'Look from the side. The density of field lines shows E. Change V and d.',
+     expected:'E = V/d = 100/0.003 = 3.33 × 10⁴ V/m, the same everywhere between the plates (edges ignored). It is also σ/ε0, where σ = Q/A. Outside the plates E is zero.',
+     conclusion:'$E=\\dfrac{\\sigma}{\\varepsilon_0}=\\dfrac{V}{d}$, uniform between large plates. Each plate alone gives $\\sigma/2\\varepsilon_0$; between them the two add, outside they cancel.',
+     ref:C2+' · The parallel plate capacitor'},
+    {id:'connected',title:'Slab in, battery connected',shot:'main',layers:['main'],set:{...D},auto:'slide',focus:['K'],
+     predict:{q:'A 3 mm mica sheet (K = 6) is slid in while the 100 V battery stays connected. The charge on the plates…',options:['stays 1.77 × 10⁻⁹ C','becomes 6 times larger','becomes 6 times smaller'],answer:1},
+     question:'What does a dielectric do when the voltage is held fixed?',action:'Press ▶ Slide (or drag the slab in). Watch the bars: each one compares a quantity with its value at the start.',
+     expected:'C = 6 × 17.7 = 106 pF. V stays 100 V, so the battery pushes more charge on: Q = 1.06 × 10⁻⁸ C. The energy ½CV² also becomes 6 times larger; the battery supplies it.',
+     conclusion:'With $V$ fixed: $C\\to KC_0$, $Q\\to KQ_0$, $U\\to KU_0$, and $E=V/d$ is unchanged.',
+     ref:C2+' · Dielectrics and polarisation; Effect of dielectric on capacitance (NCERT exercise)'},
+    {id:'isolated',title:'Slab in, battery disconnected',shot:'main',layers:['main'],set:{...D,batt:false},auto:'slide',focus:['K'],
+     predict:{q:'Now the capacitor is charged to 100 V, the battery is removed, and the mica is slid in. The voltage becomes…',options:['100 V','16.7 V','600 V'],answer:1},
+     question:'What changes when the charge, not the voltage, is fixed?',action:'The switch is open. Slide the slab in and watch Q, V, E and U.',
+     expected:'Q has nowhere to go: it stays 1.77 × 10⁻⁹ C. C becomes 106 pF, so V = Q/C = 16.7 V. The bound charges on the slab’s faces (σ(1 − 1/K)) cancel most of the field: E inside falls 6 times, and U falls 6 times.',
+     conclusion:'With $Q$ fixed: $C\\to KC_0$, $V\\to V_0/K$, $E\\to E_0/K$, $U\\to U_0/K$. The field inside a dielectric is reduced by the polarisation charges.',
+     ref:C2+' · Dielectrics and polarisation; Effect of dielectric on capacitance (NCERT exercise)'},
+    {id:'thin',title:'A slab thinner than the gap',shot:'side',layers:['main'],set:{...D,d:4,t:3,ins:1},focus:['t','K'],
+     predict:{q:'A slab of K = 6 fills 3/4 of the gap. C becomes about…',options:['6 C0','2.7 C0','1.5 C0'],answer:1},
+     question:'What if the slab does not fill the gap?',action:'Change the slab thickness t and K. Compare E in the air and in the slab.',
+     expected:'C = ε0A/(d − t + t/K). With t = 3d/4 and K = 6: C = 4K/(K + 3) × C0 = 2.67 C0. The air layer is the bottleneck: E there is K times larger than in the slab.',
+     conclusion:'$C=\\dfrac{\\varepsilon_0A}{d-t+t/K}$; the slab acts like a thinner air gap of thickness $t/K$. For $t=d$ this gives $KC_0$.',
+     ref:C2+' · Effect of dielectric on capacitance (NCERT example)'},
+    {id:'energy',title:'Energy stored in the field',shot:'main',layers:['main'],set:{...D},focus:['V0'],
+     predict:{q:'The battery voltage is doubled. The energy stored becomes…',options:['2 times','4 times','the same'],answer:1},
+     question:'Where is a capacitor’s energy, and how much is there?',action:'Change V. Watch U and the U bar.',
+     expected:'U = ½CV² = ½ × 17.7 pF × (100 V)² = 8.85 × 10⁻⁸ J. Double V and U becomes 4 times larger. The same number comes from ½ε0E² (energy per unit volume) × Ad (the volume between the plates).',
+     conclusion:'$U=\\dfrac{Q^2}{2C}=\\dfrac12CV^2=\\dfrac12QV$, stored in the field with energy density $u=\\dfrac12\\varepsilon_0E^2$.',
+     ref:C2+' · Energy stored in a capacitor'}],
+  recap:{
+    formulas:['C=\\dfrac{\\varepsilon_0A}{d}','C=\\dfrac{K\\varepsilon_0A}{d}','C=\\dfrac{\\varepsilon_0A}{d-t+t/K}','U=\\dfrac12CV^2=\\dfrac{Q^2}{2C}','u=\\dfrac12\\varepsilon_0E^2'],
+    points:['C depends on A, d and the dielectric, not on Q or V.','A dielectric multiplies C by K when it fills the gap.','Battery connected: V fixed, so Q and U rise K times.','Battery disconnected: Q fixed, so V, E and U fall K times.','The polarised slab has bound charges on its faces that reduce the field inside it.'],
+    mistakes:['Thinking a dielectric always increases the stored energy (only with the battery connected).','Thinking C depends on the charge or the voltage.','Using C = Kε0A/d when the slab is thinner than the gap.','Forgetting to convert cm² and mm to m² and m.','Thinking Q changes after the battery has been removed.'],
+    exam:['Capacitance from plate area and spacing.','Effect of inserting a dielectric with the battery connected or disconnected.','Capacitance with a slab thinner than the gap.','Energy stored and energy density.']},
+  quiz:[
+    {tag:'NCERT-type',q:'A capacitor of 8 pF (air) has its plate gap halved and filled with a dielectric of K = 6. Its capacitance becomes…',options:['24 pF','48 pF','96 pF','12 pF'],answer:2,why:'Halving d doubles C, and K = 6 multiplies it by 6: 8 × 2 × 6 = 96 pF.'},
+    {tag:'NCERT-type',q:'A 12 pF capacitor is connected to a 50 V battery. The energy stored is…',options:['3 × 10⁻¹⁰ J','6 × 10⁻¹⁰ J','1.5 × 10⁻⁸ J','3 × 10⁻⁸ J'],answer:2,why:'$U=\\tfrac12CV^2=\\tfrac12\\times12\\times10^{-12}\\times2500=1.5\\times10^{-8}$ J.'},
+    {tag:'Board-style',q:'A charged capacitor is disconnected from the battery and a dielectric slab is inserted. Which stays the same?',options:['V','C','Q','U'],answer:2,why:'With no path for charge to flow, $Q$ is fixed; $C$ rises, $V$ and $U$ fall.'},
+    {tag:'JEE-style',q:'A slab of K = 4 and thickness d/2 is placed between plates d apart. The new capacitance is…',options:['1.6 C0','2 C0','4 C0','2.5 C0'],answer:0,why:'$C=\\varepsilon_0A/(d/2+d/8)=\\tfrac85C_0=1.6C_0$.'},
+    {tag:'NEET-style',q:'With the battery connected, a dielectric slab is inserted. The energy stored…',options:['decreases K times','increases K times','stays the same','becomes zero'],answer:1,why:'$V$ is fixed and $C\\to KC$, so $U=\\tfrac12CV^2$ rises $K$ times.'},
+    {tag:'GUJCET-style',q:'The field between the plates of a parallel plate capacitor with surface charge density σ is…',options:['σ/2ε0','σ/ε0','2σ/ε0','zero'],answer:1,why:'Each plate gives $\\sigma/2\\varepsilon_0$; between the plates the two fields add.'}]
+};

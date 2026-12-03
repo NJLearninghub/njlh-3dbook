@@ -677,6 +677,79 @@
       "path": null
     },
     {
+      "slug": "coulombs-law",
+      "title": "Coulomb’s Law and Superposition",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 1,
+        "title": "Electric Charges and Fields"
+      },
+      "question": "How hard do two charges push or pull, and what happens when a third charge feels both at once?",
+      "steps": [
+        "Like charges repel, unlike attract",
+        "Double the distance, quarter the force",
+        "A big charge and a small one: who pulls harder?",
+        "Three charges: add the forces as vectors",
+        "Where does the force vanish?",
+        "Equal charges on a triangle",
+        "Charges in water: the force drops K times"
+      ],
+      "path": "chapters/coulombs-law/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "electric-field-and-dipole",
+      "title": "Electric Field Lines and the Dipole",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 1,
+        "title": "Electric Charges and Fields"
+      },
+      "question": "How can a picture of lines tell you the strength and direction of an electric field, and why does a dipole turn in a uniform field?",
+      "steps": [
+        "Field of one charge",
+        "A dipole: lines from + to −",
+        "Two positive charges: a neutral point",
+        "Unequal charges: not every line comes back",
+        "On the axis and on the bisector",
+        "A dipole in a uniform field: a turning couple",
+        "Let it go: where does it settle?"
+      ],
+      "path": "chapters/electric-field-and-dipole/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "gauss-law",
+      "title": "Gauss’s Law: Flux Through Closed Surfaces",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 1,
+        "title": "Electric Charges and Fields"
+      },
+      "question": "Why does the total electric flux out of any closed surface depend only on the charge inside it, and how does that give the field of a wire, a sheet and a shell?",
+      "steps": [
+        "Flux through a flat square",
+        "A closed box with no charge inside",
+        "A charge inside a sphere",
+        "Move it, change the shape",
+        "One face of a cube",
+        "An infinitely long line charge",
+        "An infinite charged sheet",
+        "A thin spherical shell"
+      ],
+      "path": "chapters/gauss-law/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-12-01-electric-charges-and-fields",
       "title": "Electric Charges and Fields",
       "subject": "physics",
@@ -690,6 +763,76 @@
       "status": "soon",
       "question": "",
       "path": null
+    },
+    {
+      "slug": "electric-potential",
+      "title": "Electric Potential: The Potential Hill",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 2,
+        "title": "Electrostatic Potential and Capacitance"
+      },
+      "question": "If potential is the height of a hill, what do the hill’s slope and its contour lines tell you about the electric field?",
+      "steps": [
+        "One charge: a hill",
+        "A negative charge: a well",
+        "A dipole: a hill beside a well",
+        "Unequal charges: where is V zero?",
+        "Slope = field, contours = equipotentials",
+        "Two routes, one answer",
+        "High potential, zero field"
+      ],
+      "path": "chapters/electric-potential/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "parallel-plate-capacitor",
+      "title": "The Capacitor and the Dielectric Slab",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 2,
+        "title": "Electrostatic Potential and Capacitance"
+      },
+      "question": "Why does a slab of mica between the plates let a capacitor hold more charge, and does it matter whether the battery is still connected?",
+      "steps": [
+        "Area and gap",
+        "The field between the plates",
+        "Slab in, battery connected",
+        "Slab in, battery disconnected",
+        "A slab thinner than the gap",
+        "Energy stored in the field"
+      ],
+      "path": "chapters/parallel-plate-capacitor/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "capacitor-combinations",
+      "title": "Capacitors in Series and in Parallel",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 2,
+        "title": "Electrostatic Potential and Capacitance"
+      },
+      "question": "When capacitors are joined in a chain or side by side, what is shared: the charge, or the voltage?",
+      "steps": [
+        "Series: same charge",
+        "Series: the smallest takes the most voltage",
+        "Parallel: same voltage",
+        "A mixed network",
+        "Series or parallel: which stores more?",
+        "Sharing charge loses energy"
+      ],
+      "path": "chapters/capacitor-combinations/",
+      "cover": null,
+      "status": "live",
+      "engine": true
     },
     {
       "slug": "physics-12-02-electrostatic-potential-and-capacitance",
@@ -707,6 +850,75 @@
       "path": null
     },
     {
+      "slug": "drift-and-ohms-law",
+      "title": "Electron Drift and Ohm’s Law",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 3,
+        "title": "Current Electricity"
+      },
+      "question": "Electrons in a wire race about at a million metres a second, yet they drift along at about a millimetre a second. How does that give Ohm’s law?",
+      "steps": [
+        "No battery: random motion",
+        "Switch on: a slow drift",
+        "How fast is the drift?",
+        "Ohm’s law",
+        "Length, area and material",
+        "Hot wires resist more"
+      ],
+      "path": "chapters/drift-and-ohms-law/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "kirchhoffs-rules",
+      "title": "Cells, EMF and Kirchhoff’s Rules",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 3,
+        "title": "Current Electricity"
+      },
+      "question": "Why does a battery’s voltage drop when it gives a large current, and how do you find the currents when several cells push at once?",
+      "steps": [
+        "EMF and terminal voltage",
+        "The largest current",
+        "Cells in series",
+        "Charging a battery",
+        "Cells in parallel",
+        "Kirchhoff’s two rules"
+      ],
+      "path": "chapters/kirchhoffs-rules/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "wheatstone-bridge",
+      "title": "Wheatstone Bridge and Metre Bridge",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 3,
+        "title": "Current Electricity"
+      },
+      "question": "How can a galvanometer that reads zero measure an unknown resistance precisely?",
+      "steps": [
+        "The balanced bridge",
+        "An unbalanced bridge",
+        "Swap the cell and the galvanometer",
+        "The metre bridge",
+        "Interchange X and Y",
+        "A resistor in parallel"
+      ],
+      "path": "chapters/wheatstone-bridge/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-12-03-current-electricity",
       "title": "Current Electricity",
       "subject": "physics",
@@ -720,6 +932,75 @@
       "status": "soon",
       "question": "",
       "path": null
+    },
+    {
+      "slug": "charge-in-magnetic-field",
+      "title": "A Charge in a Magnetic Field: Circles and Helices",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 4,
+        "title": "Moving Charges and Magnetism"
+      },
+      "question": "Why does a magnetic field bend a moving charge into a circle without ever speeding it up?",
+      "steps": [
+        "The magnetic force",
+        "A circle",
+        "Faster, same period",
+        "A proton instead",
+        "A helix",
+        "Along the field"
+      ],
+      "path": "chapters/charge-in-magnetic-field/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "biot-savart",
+      "title": "Biot–Savart: Fields of a Wire, a Loop and a Solenoid",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 4,
+        "title": "Moving Charges and Magnetism"
+      },
+      "question": "How does the shape of a wire decide the magnetic field its current makes?",
+      "steps": [
+        "A long straight wire",
+        "The centre of a coil",
+        "Along the axis",
+        "Far away: a magnetic dipole",
+        "Inside a solenoid",
+        "At the end of a solenoid"
+      ],
+      "path": "chapters/biot-savart/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "torque-and-galvanometer",
+      "title": "Torque on a Current Loop and the Moving Coil Galvanometer",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 4,
+        "title": "Moving Charges and Magnetism"
+      },
+      "question": "How does a magnetic field turn a coil, and how does that turning measure a current?",
+      "steps": [
+        "Force on a wire",
+        "Forces on a coil",
+        "The torque",
+        "Let it turn",
+        "The moving coil galvanometer",
+        "Sensitivity"
+      ],
+      "path": "chapters/torque-and-galvanometer/",
+      "cover": null,
+      "status": "live",
+      "engine": true
     },
     {
       "slug": "physics-12-04-moving-charges-and-magnetism",
