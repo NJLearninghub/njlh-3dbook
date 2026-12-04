@@ -1329,6 +1329,103 @@
       "path": null
     },
     {
+      "slug": "mirrors-and-lenses",
+      "title": "Mirrors and Lenses: Where the Image Forms",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 9,
+        "title": "Ray Optics and Optical Instruments"
+      },
+      "question": "Where does a mirror or a lens put the image, and why is it sometimes real and upside down, sometimes virtual and upright?",
+      "steps": [
+        "Concave mirror: a real image",
+        "Inside the focus: a virtual image",
+        "Walk the object in",
+        "Convex mirror: the rear-view mirror",
+        "Convex lens",
+        "Lens maker’s formula",
+        "Lenses in contact"
+      ],
+      "path": "chapters/mirrors-and-lenses/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "refraction-and-tir",
+      "title": "Refraction, Apparent Depth and Total Internal Reflection",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 9,
+        "title": "Ray Optics and Optical Instruments"
+      },
+      "question": "Why does light bend at a surface, and how can a glass fibre trap light so that none escapes?",
+      "steps": [
+        "Into a denser medium",
+        "Out into a rarer medium",
+        "The critical angle",
+        "Total internal reflection",
+        "Apparent depth",
+        "Seen at a slant",
+        "A lamp at the bottom",
+        "Optical fibre"
+      ],
+      "path": "chapters/refraction-and-tir/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "prism",
+      "title": "Refraction Through a Prism: Deviation and Dispersion",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 9,
+        "title": "Ray Optics and Optical Instruments"
+      },
+      "question": "How much does a prism turn a ray of light, and why does it split white light into colours?",
+      "steps": [
+        "Two bends, one deviation",
+        "The i–δ curve",
+        "Minimum deviation",
+        "Measuring n",
+        "The prism in water",
+        "A thin prism",
+        "Dispersion of white light"
+      ],
+      "path": "chapters/prism/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "microscope-and-telescope",
+      "title": "Microscopes and Telescopes: Ray Paths and Magnifying Power",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 9,
+        "title": "Ray Optics and Optical Instruments"
+      },
+      "question": "How do two lenses make tiny things and far things look big, and how much bigger?",
+      "steps": [
+        "A magnifying glass",
+        "Relaxed eye",
+        "Two lenses: the compound microscope",
+        "Compound microscope, relaxed eye",
+        "A longer tube",
+        "The astronomical telescope",
+        "Final image at 25 cm"
+      ],
+      "path": "chapters/microscope-and-telescope/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-12-09-ray-optics-and-optical-instruments",
       "title": "Ray Optics and Optical Instruments",
       "subject": "physics",
@@ -1342,6 +1439,101 @@
       "status": "soon",
       "question": "",
       "path": null
+    },
+    {
+      "slug": "huygens-wavefronts",
+      "title": "Huygens Principle: Reflection and Refraction of Wavefronts",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 10,
+        "title": "Wave Optics"
+      },
+      "question": "If light is a wave, why does it bend at a surface, and why by exactly the amount Snell’s law says?",
+      "steps": [
+        "Every point is a new source",
+        "Refraction into a denser medium",
+        "Snell’s law from wavelets",
+        "Wavelength and frequency",
+        "Into a rarer medium",
+        "No tangent: total internal reflection",
+        "Reflection"
+      ],
+      "path": "chapters/huygens-wavefronts/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "youngs-double-slit",
+      "title": "Young’s Double Slit Experiment",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 10,
+        "title": "Wave Optics"
+      },
+      "question": "Two beams of light fall on the same screen. How can adding light to light give darkness?",
+      "steps": [
+        "Two coherent sources",
+        "Path difference decides",
+        "Fringe width",
+        "Red against blue",
+        "Slit gap and screen distance",
+        "Finding λ from the fringes",
+        "The whole set-up in water",
+        "White light and one slit"
+      ],
+      "path": "chapters/youngs-double-slit/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "single-slit-diffraction",
+      "title": "Diffraction at a Single Slit",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 10,
+        "title": "Wave Optics"
+      },
+      "question": "Light goes through one narrow slit. Why is there a dark band where the slit’s own light should land?",
+      "steps": [
+        "Light bends round the edges",
+        "The first dark point",
+        "Finding the slit width",
+        "Red spreads more",
+        "The weak side bands",
+        "Two slits: fringes inside the envelope"
+      ],
+      "path": "chapters/single-slit-diffraction/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "polaroids",
+      "title": "Polaroids and Malus’s Law",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 10,
+        "title": "Wave Optics"
+      },
+      "question": "Two pieces of grey plastic let light through. Turn one, and the light goes out. What is being blocked?",
+      "steps": [
+        "One polaroid",
+        "Malus’s law",
+        "Crossed polaroids",
+        "One full turn",
+        "A third sheet brings light back",
+        "Turning the middle sheet"
+      ],
+      "path": "chapters/polaroids/",
+      "cover": null,
+      "status": "live",
+      "engine": true
     },
     {
       "slug": "physics-12-10-wave-optics",
@@ -1359,6 +1551,53 @@
       "path": null
     },
     {
+      "slug": "photoelectric-effect",
+      "title": "The Photoelectric Effect",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 11,
+        "title": "Dual Nature of Radiation and Matter"
+      },
+      "question": "Why can dim blue light knock electrons out of a metal when bright red light cannot?",
+      "steps": [
+        "Light knocks out electrons",
+        "Too low a frequency",
+        "Brighter light, more current",
+        "Stopping potential",
+        "Higher frequency, faster electrons",
+        "Different metals",
+        "One photon, one electron"
+      ],
+      "path": "chapters/photoelectric-effect/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "de-broglie-wavelength",
+      "title": "Matter Waves: the de Broglie Wavelength",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 11,
+        "title": "Dual Nature of Radiation and Matter"
+      },
+      "question": "If light can behave like particles, can an electron, or a cricket ball, behave like a wave?",
+      "steps": [
+        "An electron has a wavelength",
+        "Faster means shorter",
+        "NCERT example: a fast electron",
+        "A cricket ball",
+        "Protons and alpha particles",
+        "Same wavelength, different energy"
+      ],
+      "path": "chapters/de-broglie-wavelength/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-12-11-dual-nature-of-radiation-and-matter",
       "title": "Dual Nature of Radiation and Matter",
       "subject": "physics",
@@ -1372,6 +1611,53 @@
       "status": "soon",
       "question": "",
       "path": null
+    },
+    {
+      "slug": "rutherford-scattering",
+      "title": "Rutherford’s Alpha-Particle Scattering",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 12,
+        "title": "Atoms"
+      },
+      "question": "Fire alpha particles at gold foil. Why do a few bounce straight back, “like a shell hitting tissue paper”?",
+      "steps": [
+        "Most pass straight through",
+        "Head on: closest approach",
+        "Aim decides the angle",
+        "Faster alphas get closer",
+        "A lighter nucleus",
+        "Counting at each angle"
+      ],
+      "path": "chapters/rutherford-scattering/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "bohr-model",
+      "title": "Bohr Model of the Hydrogen Atom",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 12,
+        "title": "Atoms"
+      },
+      "question": "Why does hydrogen glow only in a few sharp colours instead of a rainbow?",
+      "steps": [
+        "Only some orbits are allowed",
+        "Energy levels",
+        "A jump down gives out light",
+        "Absorbing a photon",
+        "Excited by a 12.5 eV beam",
+        "Families of lines",
+        "Why these orbits? Electron waves"
+      ],
+      "path": "chapters/bohr-model/",
+      "cover": null,
+      "status": "live",
+      "engine": true
     },
     {
       "slug": "physics-12-12-atoms",
@@ -1389,6 +1675,54 @@
       "path": null
     },
     {
+      "slug": "binding-energy-curve",
+      "title": "Mass Defect and the Binding Energy Curve",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 13,
+        "title": "Nuclei"
+      },
+      "question": "Why does splitting uranium and joining hydrogen both give out energy?",
+      "steps": [
+        "A nucleus weighs less than its parts",
+        "Pulling a nucleus apart",
+        "Size and density",
+        "The binding energy curve",
+        "Splitting a heavy nucleus",
+        "Joining light nuclei",
+        "Why iron is the end of the road"
+      ],
+      "path": "chapters/binding-energy-curve/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "fission-fusion",
+      "title": "Nuclear Fission and Fusion",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 13,
+        "title": "Nuclei"
+      },
+      "question": "Where does the energy of a nuclear reactor, and of the Sun, come from?",
+      "steps": [
+        "A neutron splits uranium",
+        "Energy from a kilogram",
+        "Chain reaction",
+        "A controlled chain",
+        "Joining light nuclei",
+        "The repulsion barrier",
+        "Fusion in the Sun"
+      ],
+      "path": "chapters/fission-fusion/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-12-13-nuclei",
       "title": "Nuclei",
       "subject": "physics",
@@ -1402,6 +1736,75 @@
       "status": "soon",
       "question": "",
       "path": null
+    },
+    {
+      "slug": "bands-and-doping",
+      "title": "Energy Bands and Doping",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 14,
+        "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits"
+      },
+      "question": "How can adding one atom in a million make silicon conduct a million times better?",
+      "steps": [
+        "Conductor, insulator, semiconductor",
+        "Pure silicon",
+        "Heating a semiconductor",
+        "n-type: adding arsenic",
+        "p-type: adding boron",
+        "nₑnₕ = nᵢ²"
+      ],
+      "path": "chapters/bands-and-doping/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "pn-junction",
+      "title": "The p–n Junction Diode",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 14,
+        "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits"
+      },
+      "question": "Why does a diode let current through one way and almost none the other way?",
+      "steps": [
+        "The junction forms",
+        "Forward bias, small voltage",
+        "Past the knee",
+        "Reverse bias",
+        "The I–V characteristic",
+        "Dynamic resistance"
+      ],
+      "path": "chapters/pn-junction/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "rectifiers",
+      "title": "Diode Rectifiers: Half-wave and Full-wave",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 14,
+        "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits"
+      },
+      "question": "How does a phone charger turn the AC from the wall into one-way current?",
+      "steps": [
+        "Half-wave rectifier",
+        "Full-wave rectifier",
+        "Real diodes",
+        "Smoothing with a capacitor",
+        "Bigger capacitor, full-wave",
+        "The average (dc) value"
+      ],
+      "path": "chapters/rectifiers/",
+      "cover": null,
+      "status": "live",
+      "engine": true
     },
     {
       "slug": "physics-12-14-semiconductor-electronics-materials-devices-and-simple-circuits",
