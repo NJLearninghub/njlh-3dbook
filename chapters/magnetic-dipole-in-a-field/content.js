@@ -1,0 +1,58 @@
+// Content: text, guided steps, NCERT mapping, recap, quiz. Data only.
+// Section titles follow the rationalised NCERT Physics XII Part 1 (2023-24); section numbers and pages not checked, so none are given.
+const C5='NCERT Physics XII · Ch 5 Magnetism and Matter';
+const D={mode:'magnet',m:.4,B:.08,th:30,N:2000,I:4,A:1.6,J:7.5,pE:4,E:5};
+export default {
+  slug:'magnetic-dipole-in-a-field', title:'A Magnet in a Uniform Field: Torque, Energy and Oscillation', subject:'physics', class:12, stage:'paper',
+  ncert:{chapter:5,chapterTitle:'Magnetism and Matter',ref:C5+' · The dipole in a uniform magnetic field; the electrostatic analog'},
+  question:'Why does a compass needle swing round to point along a magnetic field, and how much work does it take to turn it away?',
+  steps:[
+    {id:'torque',title:'The torque on a magnet',shot:'main',set:{...D},focus:['th'],
+     predict:{q:'A short bar magnet with its axis at 30° to an 800 G (0.08 T) field feels a torque of 0.016 N m. Its magnetic moment is…',options:['0.20 A m²','0.40 A m²','0.80 A m²'],answer:1},
+     question:'How does the turning effect depend on the angle?',action:'Change θ and read τ. Try 0°, 90° and 180°.',
+     expected:'τ = mB sin θ, so m = 0.016/(0.08 × 0.5) = 0.40 A m². The forces on the two ends are equal and opposite (a couple): no net force in a uniform field, only a torque. It is largest at 90° and zero at 0° and 180°.',
+     conclusion:'$\\vec\\tau=\\vec m\\times\\vec B$, $\\tau=mB\\sin\\theta$; net force zero in a uniform field.',
+     ref:C5+' · The dipole in a uniform magnetic field (NCERT example)'},
+    {id:'stable',title:'Stable and unstable',shot:'main',set:{...D,m:.32,B:.15,th:180},focus:['th'],
+     predict:{q:'A magnet of moment 0.32 J/T points exactly opposite to a 0.15 T field. Its energy, and its equilibrium, are…',options:['−0.048 J, stable','+0.048 J, unstable','zero, stable'],answer:1},
+     question:'Both 0° and 180° give zero torque. What is the difference?',action:'Watch the dot on the energy curve. Set θ to 175° and press “Let go”.',
+     expected:'U = −mB cos θ = −0.32 × 0.15 × (−1) = +0.048 J at 180°: the top of the energy hill. The smallest nudge and it swings round to θ = 0°, the bottom of the valley, where U = −0.048 J. That is the stable position.',
+     conclusion:'$U=-\\vec m\\cdot\\vec B$: stable at $\\theta=0$ ($U=-mB$), unstable at $\\theta=180°$ ($U=+mB$).',
+     ref:C5+' · The dipole in a uniform magnetic field (NCERT exercise)'},
+    {id:'work',title:'Work to turn a magnet',shot:'main',set:{...D,m:1.5,B:.22,th:90},focus:['th'],
+     predict:{q:'A magnet of moment 1.5 J/T lies along a 0.22 T field. The work needed to turn it until it is normal to the field is…',options:['0.165 J','0.33 J','0.66 J'],answer:1},
+     question:'How much work does it take to turn a magnet away from the field?',action:'Read W (work from θ = 0). Then turn it to 180°.',
+     expected:'W = U(90°) − U(0°) = 0 − (−mB) = mB = 1.5 × 0.22 = 0.33 J. Turning it all the way round (180°) takes 2mB = 0.66 J. The torque needed is 0.33 N m at 90° and zero at 180°.',
+     conclusion:'$W=mB(\\cos\\theta_1-\\cos\\theta_2)$.',
+     ref:C5+' · The dipole in a uniform magnetic field (NCERT exercise)'},
+    {id:'solenoid',title:'A solenoid feels it too',shot:'main',set:{...D,mode:'solenoid',B:.075,th:30},focus:['I','th'],
+     predict:{q:'A solenoid of 2000 turns, area 1.6 × 10⁻⁴ m², carrying 4.0 A, has its axis at 30° to a 7.5 × 10⁻² T field. The torque is…',options:['0.024 N m','0.048 N m','0.096 N m'],answer:1},
+     question:'Does a current-carrying solenoid behave like a compass needle?',action:'Read m and τ. Reverse the current (slide I) and watch the turn.',
+     expected:'m = NIA = 2000 × 4.0 × 1.6 × 10⁻⁴ = 1.28 A m². τ = mB sin 30° = 1.28 × 0.075 × 0.5 = 0.048 N m. The force on it is zero: the field is uniform.',
+     conclusion:'A solenoid is a magnetic dipole of moment $m=NIA$.',
+     ref:C5+' · The dipole in a uniform magnetic field (NCERT exercise)'},
+    {id:'swing',title:'Let it swing',shot:'main',set:{...D,m:.067,B:.01,J:7.5,th:20},auto:'release',focus:['B'],
+     predict:{q:'A compass needle swings in a field B. B is made four times bigger. The time for one swing…',options:['doubles','halves','becomes a quarter'],answer:1},
+     question:'Can a swinging needle measure a magnetic field?',action:'Read the measured period. Make B four times bigger and press “Let go” again.',
+     expected:'For small swings T = 2π√(I/mB). This needle (m = 6.7 × 10⁻² A m², I = 7.5 × 10⁻⁶ kg m²) gives T = 0.67 s in 0.01 T: 10 swings in 6.7 s. Four times the field halves the period. Turned round, B = 4π²I/(mT²): count the swings and you have measured B. (This formula is not derived in the rationalised NCERT text, but it is used in JEE and NEET problems.)',
+     conclusion:'$T=2\\pi\\sqrt{\\dfrac{I}{mB}}$ for small swings.',
+     ref:C5+' · The dipole in a uniform magnetic field (example from the earlier NCERT edition)'},
+    {id:'electric',title:'The electric twin',shot:'main',set:{...D,mode:'electric',th:30,pE:4,E:5},focus:['th'],
+     predict:{q:'An electric dipole of moment 4 × 10⁻⁹ C m is at 30° to a uniform field of 5 × 10⁴ N/C. The torque is…',options:['10⁻⁴ N m','2 × 10⁻⁴ N m','1.7 × 10⁻⁴ N m'],answer:0},
+     question:'Is there anything new here, or have you seen these laws before?',action:'Compare the readouts with the magnet’s. Press the mode button to switch back.',
+     expected:'τ = pE sin θ = 4 × 10⁻⁹ × 5 × 10⁴ × 0.5 = 10⁻⁴ N m. Every law is the same with p for m and E for B: τ = p × E, U = −p·E, stable along the field. One difference: a magnetic dipole cannot be split into separate poles.',
+     conclusion:'$\\vec\\tau=\\vec p\\times\\vec E,\;U=-\\vec p\\cdot\\vec E$, the twin of $\\vec\\tau=\\vec m\\times\\vec B,\;U=-\\vec m\\cdot\\vec B$.',
+     ref:C5+' · The electrostatic analog; NCERT XII Ch 1 example'}],
+  recap:{
+    formulas:['\\tau=mB\\sin\\theta','U=-mB\\cos\\theta','W=mB(\\cos\\theta_1-\\cos\\theta_2)','m=NIA','T=2\\pi\\sqrt{I/mB}'],
+    points:['In a uniform field a magnet feels a torque but no net force.','The torque turns m towards B.','θ = 0 is stable (U = −mB); θ = 180° is unstable (U = +mB).','Turning a magnet from along B to opposite takes 2mB of work.','The same laws hold for an electric dipole in E.'],
+    mistakes:['Taking θ from the field to the magnet’s side instead of its axis (m).','Calling 180° stable because the torque is zero there.','Using W = mB sin θ for work instead of the change in U.','Forgetting N in m = NIA for a solenoid.','Expecting a net force on a magnet in a uniform field.'],
+    exam:['Torque and moment from given numbers.','Energy in stable and unstable positions.','Work to turn a magnet through an angle.','Solenoid as a dipole in a field.','Period of a swinging needle (JEE/NEET).']},
+  quiz:[
+    {tag:'NCERT-type',q:'A short bar magnet at 30° to a 0.25 T field feels a torque of 4.5 × 10⁻² N m. Its moment is…',options:['0.18 J/T','0.36 J/T','0.72 J/T','0.09 J/T'],answer:1,why:'$m=\\tau/(B\\sin\\theta)=0.045/0.125$.'},
+    {tag:'Board-style',q:'In which position is a bar magnet in a uniform field in unstable equilibrium?',options:['m along B','m opposite to B','m at 90° to B','m at 45° to B'],answer:1,why:'U = +mB is the maximum.'},
+    {tag:'JEE-style',q:'The work needed to turn a magnet of moment m from θ = 60° to θ = 180° in a field B is…',options:['mB/2','mB','3mB/2','2mB'],answer:2,why:'$mB(\\cos60°-\\cos180°)=mB(0.5+1)$.'},
+    {tag:'NEET-style',q:'A compass needle swings with period T in a field B. In a field 9B its period is…',options:['3T','T/3','9T','T/9'],answer:1,why:'$T\\propto1/\\sqrt B$.'},
+    {tag:'GUJCET-style',q:'The net force on a bar magnet placed in a uniform magnetic field is…',options:['mB','zero','mB sin θ','2mB'],answer:1,why:'The forces on the two poles are equal and opposite.'},
+    {tag:'Board-style',q:'The potential energy of a dipole of moment m at angle θ to B is…',options:['mB sin θ','−mB sin θ','−mB cos θ','mB cos θ'],answer:2,why:'$U=-\\vec m\\cdot\\vec B$.'}]
+};

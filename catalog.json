@@ -1018,6 +1018,75 @@
       "path": null
     },
     {
+      "slug": "bar-magnet-and-solenoid",
+      "title": "The Bar Magnet and the Solenoid",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 5,
+        "title": "Magnetism and Matter"
+      },
+      "question": "Why does the field of a bar magnet look exactly like the field of a solenoid, and why can you never get a magnet with only one pole?",
+      "steps": [
+        "Field lines of a bar magnet",
+        "A solenoid does the same",
+        "Cut it in half",
+        "Gauss’s law for magnetism",
+        "Field on the axis and the equator",
+        "A solenoid’s magnetic moment"
+      ],
+      "path": "chapters/bar-magnet-and-solenoid/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "magnetic-dipole-in-a-field",
+      "title": "A Magnet in a Uniform Field: Torque, Energy and Oscillation",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 5,
+        "title": "Magnetism and Matter"
+      },
+      "question": "Why does a compass needle swing round to point along a magnetic field, and how much work does it take to turn it away?",
+      "steps": [
+        "The torque on a magnet",
+        "Stable and unstable",
+        "Work to turn a magnet",
+        "A solenoid feels it too",
+        "Let it swing",
+        "The electric twin"
+      ],
+      "path": "chapters/magnetic-dipole-in-a-field/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "magnetic-materials",
+      "title": "Dia, Para and Ferro: How Materials Treat a Magnetic Field",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 5,
+        "title": "Magnetism and Matter"
+      },
+      "question": "Why does an iron core make a solenoid’s field hundreds of times stronger, while copper or bismuth hardly change it at all?",
+      "steps": [
+        "H, M and B in a core",
+        "Take the core out",
+        "A perfect diamagnet",
+        "Diamagnets push the field out a little",
+        "Paramagnets pull it in a little",
+        "Ferromagnets gather the field"
+      ],
+      "path": "chapters/magnetic-materials/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-12-05-magnetism-and-matter",
       "title": "Magnetism and Matter",
       "subject": "physics",
@@ -1031,6 +1100,97 @@
       "status": "soon",
       "question": "",
       "path": null
+    },
+    {
+      "slug": "faradays-law",
+      "title": "Faraday’s and Lenz’s Laws: A Magnet and a Coil",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 6,
+        "title": "Electromagnetic Induction"
+      },
+      "question": "Why does a magnet moving near a coil make a current flow, and which way does that current go?",
+      "steps": [
+        "Move the magnet",
+        "Faster",
+        "Which way? Lenz’s law",
+        "Pull it away",
+        "A field that dies away",
+        "Turn the coil"
+      ],
+      "path": "chapters/faradays-law/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "motional-emf",
+      "title": "Motional EMF: A Rod on Rails, a Loop Leaving a Field, a Spinning Rod",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 6,
+        "title": "Electromagnetic Induction"
+      },
+      "question": "Where does the emf come from when a conductor simply moves through a steady magnetic field?",
+      "steps": [
+        "A rod on rails",
+        "Why: the force on the charges",
+        "The field pushes back",
+        "A loop leaving a field",
+        "The other way round",
+        "A spinning rod"
+      ],
+      "path": "chapters/motional-emf/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "inductance",
+      "title": "Self and Mutual Inductance: Coils That Push Back",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 6,
+        "title": "Electromagnetic Induction"
+      },
+      "question": "Why does a coil resist any change in its own current, and how does one coil make an emf in another?",
+      "steps": [
+        "Self-inductance of a solenoid",
+        "The back emf",
+        "One coil, then another",
+        "Both ways the same",
+        "Two loops in one plane",
+        "Energy in a coil"
+      ],
+      "path": "chapters/inductance/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "ac-generator",
+      "title": "AC Generator: A Coil Turning in a Magnetic Field",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 6,
+        "title": "Electromagnetic Induction"
+      },
+      "question": "How does a coil turning in a magnetic field make an alternating emf?",
+      "steps": [
+        "Flux through a turning coil",
+        "The emf",
+        "Turn it faster",
+        "Slip rings and brushes",
+        "Peak, average and power"
+      ],
+      "path": "chapters/ac-generator/",
+      "cover": null,
+      "status": "live",
+      "engine": true
     },
     {
       "slug": "physics-12-06-electromagnetic-induction",
@@ -1048,6 +1208,74 @@
       "path": null
     },
     {
+      "slug": "ac-phasors",
+      "title": "AC Through R, L and C: Phasors and RMS",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 7,
+        "title": "Alternating Current"
+      },
+      "question": "How does the current follow an alternating voltage through a resistor, an inductor and a capacitor?",
+      "steps": [
+        "Peak and rms",
+        "Phasors",
+        "An inductor",
+        "Higher frequency",
+        "A capacitor",
+        "Power over a cycle"
+      ],
+      "path": "chapters/ac-phasors/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "series-lcr",
+      "title": "Series LCR Circuit: Phasors, Impedance and Resonance",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 7,
+        "title": "Alternating Current"
+      },
+      "question": "How do a resistor, an inductor and a capacitor in series share an alternating voltage, and what happens at resonance?",
+      "steps": [
+        "Voltages add as arrows",
+        "Impedance and phase",
+        "Resonance",
+        "Tuning a circuit",
+        "Power factor"
+      ],
+      "path": "chapters/series-lcr/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "transformer",
+      "title": "Transformers: Stepping Voltage Up and Down",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 7,
+        "title": "Alternating Current"
+      },
+      "question": "How does a transformer change an AC voltage, and why is power sent at very high voltage?",
+      "steps": [
+        "Step-down",
+        "Step-up",
+        "Why it needs AC",
+        "Sending power to a town",
+        "Use a higher voltage",
+        "Where the power comes from"
+      ],
+      "path": "chapters/transformer/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-12-07-alternating-current",
       "title": "Alternating Current",
       "subject": "physics",
@@ -1061,6 +1289,29 @@
       "status": "soon",
       "question": "",
       "path": null
+    },
+    {
+      "slug": "em-waves",
+      "title": "Electromagnetic Waves: E and B Travelling Together",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 8,
+        "title": "Electromagnetic Waves"
+      },
+      "question": "What is an electromagnetic wave, and how is light related to radio waves and X-rays?",
+      "steps": [
+        "E and B at right angles",
+        "How big is B?",
+        "The speed of light",
+        "Wave numbers",
+        "Displacement current",
+        "The spectrum"
+      ],
+      "path": "chapters/em-waves/",
+      "cover": null,
+      "status": "live",
+      "engine": true
     },
     {
       "slug": "physics-12-08-electromagnetic-waves",

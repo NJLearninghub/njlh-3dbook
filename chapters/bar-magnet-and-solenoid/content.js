@@ -1,0 +1,58 @@
+// Content: text, guided steps, NCERT mapping, recap, quiz. Data only.
+// Section titles follow the rationalised NCERT Physics XII Part 1 (2023-24); section numbers and pages not checked, so none are given.
+const C5='NCERT Physics XII · Ch 5 Magnetism and Matter';
+const D={view:'lines',cut:false,gx:2,gr:1.4,m:.48,r:10,N:800,I:3,A:2.5};
+export default {
+  slug:'bar-magnet-and-solenoid', title:'The Bar Magnet and the Solenoid', subject:'physics', class:12, stage:'paper',
+  ncert:{chapter:5,chapterTitle:'Magnetism and Matter',ref:C5+' · The bar magnet; bar magnet as an equivalent solenoid; magnetism and Gauss’s law'},
+  question:'Why does the field of a bar magnet look exactly like the field of a solenoid, and why can you never get a magnet with only one pole?',
+  steps:[
+    {id:'lines',title:'Field lines of a bar magnet',shot:'magnet',layers:['magnet'],set:{...D},
+     predict:{q:'Outside a bar magnet the field lines run from N to S. Inside the magnet they…',options:['run from N to S as well','run from S to N','stop at the poles'],answer:1},
+     question:'Where do the field lines of a bar magnet start and end?',action:'Turn the view. Follow one line all the way round, through the magnet.',
+     expected:'Outside, the lines leave the N end and curve round into the S end. Inside the magnet they carry on from S back to N. They never start or end anywhere: every line is a closed loop. Where the lines are crowded (near the poles) the field is strongest.',
+     conclusion:'Magnetic field lines are closed loops. They never cross, and their crowding shows the field’s strength.',
+     ref:C5+' · The magnetic field lines'},
+    {id:'compare',title:'A solenoid does the same',shot:'both',set:{...D},
+     predict:{q:'Looked at from its right end, the current in the solenoid goes anticlockwise. That end behaves as…',options:['a north pole','a south pole','neither'],answer:0},
+     question:'Is a bar magnet just a solenoid?',action:'Compare the two patterns. Look at the current arrows on the solenoid.',
+     expected:'The two patterns match line for line outside. Anticlockwise current (seen from an end) makes that end a north pole; clockwise makes it a south pole. Inside a magnet, tiny atomic currents line up and act like the turns of a solenoid. The scene draws both fields from the same set of current loops.',
+     conclusion:'A bar magnet behaves like a solenoid of the same size: both are magnetic dipoles.',
+     ref:C5+' · The bar magnet as an equivalent solenoid'},
+    {id:'cut',title:'Cut it in half',shot:'magnet',layers:['magnet'],set:{...D,cut:true},
+     predict:{q:'You cut a bar magnet across its middle. You get…',options:['one N piece and one S piece','two smaller magnets, each with N and S','two pieces that are no longer magnets'],answer:1},
+     question:'Can you separate the N pole from the S pole?',action:'Press “Cut” to cut and join the magnet again. Watch the new poles.',
+     expected:'Each piece gets its own N and S where you cut it, and the field lines are still closed loops round each piece. Cut it again and again, down to single atoms, and each bit is still a magnet. No one has ever found an isolated magnetic pole (a monopole).',
+     conclusion:'Magnetic poles always come in N–S pairs: there are no magnetic monopoles.',
+     ref:C5+' · The bar magnet'},
+    {id:'gauss',title:'Gauss’s law for magnetism',shot:'magnet',layers:['magnet'],set:{...D,view:'gauss',gx:2,gr:1.4},focus:['gx','gr'],
+     predict:{q:'A closed sphere surrounds only the N end of the magnet. The net magnetic flux out of it is…',options:['positive','negative','zero'],answer:2},
+     question:'What is the total flux out of a closed surface round one pole?',action:'Move the sphere with the sliders. Count the lines going out and coming in.',
+     expected:'Lines leave the sphere outside the magnet, but just as many enter it through the inside of the magnet. Lines out = lines in, wherever you put the sphere and however big it is. In electrostatics the flux out of a closed surface is q/ε₀; here it is always zero because there is no magnetic charge.',
+     conclusion:'$\\oint\\vec B\\cdot d\\vec S=0$ for every closed surface.',
+     ref:C5+' · Magnetism and Gauss’s law'},
+    {id:'probe',title:'Field on the axis and the equator',shot:'probe',layers:['magnet'],set:{...D,view:'probe'},focus:['r','m'],
+     predict:{q:'A short bar magnet has m = 0.48 J/T. The field on its axis 10 cm from its centre is…',options:['0.48 G','0.96 G','1.92 G'],answer:1},
+     question:'How strong is the field of a short magnet far away?',action:'Read the two fields. Double r and watch them fall.',
+     expected:'On the axis B = (μ₀/4π)·2m/r³ = 10⁻⁷ × 2 × 0.48/0.001 = 0.96 × 10⁻⁴ T = 0.96 G, along m. On the equator at the same distance it is half, 0.48 G, pointing the other way. Doubling r makes both 8 times smaller.',
+     conclusion:'Axis: $B=\\dfrac{\\mu_0}{4\\pi}\\dfrac{2m}{r^3}$; equator: $B=\\dfrac{\\mu_0}{4\\pi}\\dfrac{m}{r^3}$ (short magnet, $r\\gg$ length).',
+     ref:C5+' · The bar magnet as an equivalent solenoid (NCERT exercise)'},
+    {id:'moment',title:'A solenoid’s magnetic moment',shot:'solenoid',layers:['solenoid'],set:{...D,view:'moment'},focus:['N','I','A'],
+     predict:{q:'A closely wound solenoid has 800 turns, area 2.5 × 10⁻⁴ m² and current 3.0 A. Its magnetic moment is…',options:['0.06 J/T','0.60 J/T','6.0 J/T'],answer:1},
+     question:'How big a magnet is a solenoid?',action:'Change N, I and A and read m.',
+     expected:'m = N I A = 800 × 3.0 × 2.5 × 10⁻⁴ = 0.60 J/T (A m²), along the axis, out of the end where the current looks anticlockwise. Unlike a bar magnet, you can switch it off or turn it round by reversing the current.',
+     conclusion:'$m=NIA$, along the axis by the right-hand rule.',
+     ref:C5+' · The bar magnet as an equivalent solenoid (NCERT exercise)'}],
+  recap:{
+    formulas:['\\oint\\vec B\\cdot d\\vec S=0','B_{\\text{axis}}=\\dfrac{\\mu_0}{4\\pi}\\dfrac{2m}{r^3}','B_{\\text{equator}}=\\dfrac{\\mu_0}{4\\pi}\\dfrac{m}{r^3}','m=NIA'],
+    points:['Field lines are closed loops: N to S outside, S to N inside.','A bar magnet behaves like a solenoid of the same size.','Cutting a magnet gives two magnets: no monopoles.','The net magnetic flux through any closed surface is zero.','Far away, the axial field is twice the equatorial field and opposite in direction.'],
+    mistakes:['Saying field lines inside a magnet go from N to S.','Using r in cm in the 1/r³ formulas.','Forgetting that the equatorial field points opposite to m.','Applying the short-magnet formulas close to the magnet.','Thinking Gauss’s law for magnetism gives q/ε₀ like electrostatics.'],
+    exam:['Axial and equatorial fields of a short magnet.','Magnetic moment of a solenoid.','Gauss’s law for magnetism: why the flux is zero.','Field-line properties (assertion–reason).']},
+  quiz:[
+    {tag:'NCERT-type',q:'A short magnet of moment 0.48 J/T. The field at 10 cm on its equator is…',options:['0.96 G along m','0.48 G opposite to m','0.48 G along m','0.24 G opposite to m'],answer:1,why:'$B=10^{-7}\\times0.48/10^{-3}=0.48\\times10^{-4}$ T, opposite to m.'},
+    {tag:'Board-style',q:'The net magnetic flux through any closed surface is…',options:['μ₀ times the pole strength inside','zero','μ₀I','m/μ₀'],answer:1,why:'Field lines are closed: there are no magnetic monopoles.'},
+    {tag:'JEE-style',q:'At the same distance r from a short magnet, B(axis)/B(equator) is…',options:['1','2','1/2','4'],answer:1,why:'2m/r³ against m/r³.'},
+    {tag:'NEET-style',q:'A bar magnet is cut into two equal halves across its length. Each half has…',options:['a single pole','the same moment as before','half the moment, with both poles','no magnetism'],answer:2,why:'Each half is a magnet; its moment (pole strength × length) is halved.'},
+    {tag:'GUJCET-style',q:'The magnetic moment of a solenoid of 500 turns, area 4 × 10⁻⁴ m², carrying 2 A is…',options:['0.4 A m²','0.04 A m²','4 A m²','0.2 A m²'],answer:0,why:'$m=NIA=500\\times2\\times4\\times10^{-4}$.'},
+    {tag:'Board-style',q:'Which is true of magnetic field lines?',options:['They start at N and end at S','They can cross','They form closed loops','They are crowded where the field is weak'],answer:2,why:'They continue from S to N inside the magnet.'}]
+};
