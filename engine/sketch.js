@@ -20,7 +20,7 @@ const textW=t=>{try{mctx=mctx||document.createElement('canvas').getContext('2d')
 export function label(text,{color='#1d1b18',size=1,bg='rgba(255,255,255,.88)'}={}){
   const mk=t=>{const w=Math.max(256,Math.ceil(textW(t)+52));return canvasTex(w,96,(g,w,h)=>{g.fillStyle=bg;g.strokeStyle='#1d1b18';g.lineWidth=4;g.beginPath();g.roundRect(4,4,w-8,h-8,18);g.fill();g.stroke();g.fillStyle=color;g.font=FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,h/2+2)})};
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mk(text),depthTest:false,toneMapped:false}));s.renderOrder=10;s.userData.base=size;s.userData.k=1;
-  const fit=()=>{const a=(s.material.map.image?.width||256)/96,b=s.userData.base*s.userData.k;s.scale.set(.45*b*a,.45*b,1)};s.userData.fit=fit;
+  const fit=()=>{const a=(s.material.map.image?.width||256)/96,b=s.userData.base*s.userData.k*(s.userData.auto||1);s.scale.set(.45*b*a,.45*b,1)};s.userData.fit=fit;
   s.setText=t=>{if(t===s.userData.text)return;s.userData.text=t;s.material.map.dispose();s.material.map=mk(t);fit()};s.userData.text=text;
   s.material.visible=labelsOn;fit();LABELS.add(s);return s}
 export const LABELS=new Set();
@@ -28,6 +28,15 @@ let labelsOn=true;
 /** Master switch for on-scene text: hides every sprite label (engine labels and any lab-made ones) without touching the labs' own visibility logic. */
 export function showLabels(on,scene){labelsOn=!!on;for(const s of LABELS)s.material.visible=labelsOn;scene?.traverse(o=>{if(o.isSprite)o.material.visible=labelsOn})}
 export const labelsShown=()=>labelsOn;
+/** Keep on-scene text readable: every frame the engine calls this, and any label whose letters would be drawn smaller than
+ *  minPx CSS pixels on screen is enlarged until they are not (never shrunk below the size the lab chose, at most maxK times). */
+const _c=new THREE.Vector3(),_u=new THREE.Vector3(),_p=new THREE.Vector3(),_q=new THREE.Vector3();
+export function fitLabels(camera,H,{minPx=13,maxK=6}={}){if(!labelsOn)return;_u.setFromMatrixColumn(camera.matrixWorld,1).normalize();
+  for(const s of LABELS){if(!s.parent)continue;let vis=true;for(let o=s;o;o=o.parent)if(o.visible===false){vis=false;break}if(!vis)continue;
+    _c.setFromMatrixPosition(s.matrixWorld);const sy=_q.setFromMatrixColumn(s.matrixWorld,1).length();
+    _p.copy(_c).project(camera);if(_p.z>1||_p.z<-1)continue;const y0=_p.y;_p.copy(_c).addScaledVector(_u,sy).project(camera);
+    const font=Math.abs(_p.y-y0)/2*H*62/96;if(!(font>0))continue;const cur=s.userData.auto||1;
+    let want=Math.min(maxK,Math.max(1,cur*minPx/font));if(Math.abs(want-cur)/cur<.04)continue;s.userData.auto=want;s.userData.fit();s.updateMatrixWorld()}}
 /** Scale all labels (engine calls with ~1.35 on phones so text stays readable). */
 export function scaleLabels(k){for(const s of LABELS){s.userData.k=k;s.userData.fit()}}
 /** Polyline; line.setPts([Vector3...]). */

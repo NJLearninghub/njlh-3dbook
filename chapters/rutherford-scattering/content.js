@@ -35,9 +35,9 @@ export default {
      expected:'The push grows with Z, so d and the b for 90° grow with Z. Gold has a large Z, and it can be beaten into foil so thin that each alpha meets only one nucleus closely.',
      conclusion:'$d\\propto Z$',ref:RU},
     {id:'counts',title:'Counting at each angle',shot:'graph',set:{...B,b:40},focus:['b'],
-     predict:{q:'Compared with 10°, the number reaching a detector at 180° is about…',options:['30 000 times smaller','10 times smaller','the same'],answer:0},
+     predict:{q:'Compared with 10°, the number reaching a detector at 180° is about…',options:['17 000 times smaller','10 times smaller','the same'],answer:0},
      question:'How do the counts fall with angle?',action:'Move b and watch the red dot run along the bars.',
-     expected:'Counts fall as 1/sin⁴(θ/2): from 10° to 180° that is a factor of 3.3 × 10⁴. Geiger and Marsden’s counts followed this curve, which confirmed a point-like nucleus.',
+     expected:'Counts fall as 1/sin⁴(θ/2): from 10° to 180° that is a factor of 1/sin⁴5° ≈ 1.7 × 10⁴ (about 17 000). Geiger and Marsden’s counts followed this curve, which confirmed a point-like nucleus.',
      conclusion:'$N(\\theta)\\propto\\dfrac{1}{\\sin^4(\\theta/2)}$',ref:RU}],
   recap:{
     formulas:['K=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{2Ze^2}{d}','\\tan\\dfrac{\\theta}{2}=\\dfrac{d}{2b}','N(\\theta)\\propto\\dfrac{1}{\\sin^4(\\theta/2)}'],

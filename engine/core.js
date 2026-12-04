@@ -7,7 +7,8 @@ import {UI} from './ui.js';
 import {Inspect} from './inspect.js';
 import {Graph} from './graph.js';
 import * as view from './view.js';
-import {scaleLabels} from './sketch.js';
+import {measureBox} from './measure.js';
+import {scaleLabels,fitLabels} from './sketch.js';
 import * as progress from './progress.js';
 export {THREE};
 export async function boot({content,model,world,consoleSpec,root='../../'}){
@@ -31,6 +32,9 @@ export async function boot({content,model,world,consoleSpec,root='../../'}){
   const overlays=[lab.graph.el];let reframe=()=>{};
   const ro=typeof ResizeObserver==='function'?new ResizeObserver(()=>reframe()):null;
   lab.addOverlay=el=>{overlays.push(el);ro?.observe(el);reframe()};ro?.observe(lab.graph.el);lab.graph.onChange=()=>reframe();
+  const stageObjs=new Set(scene.children);
+  // ---- play/pause flag: defined before the world is built, because some worlds reset (and pause) while building
+  lab.setPlaying=p=>{lab.playing=p;lab.ui?.setPlaying(p)};
   // ---- world
   const W=await world.build(lab);lab.world=W;
   const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=3;controls.maxDistance=60;controls.maxPolarAngle=1.5;
@@ -45,8 +49,8 @@ export async function boot({content,model,world,consoleSpec,root='../../'}){
   function go(i,{instant=false}={}){i=Math.max(0,Math.min(steps.length-1,i));const s=steps[i];lab.step=i;
     if(s.set)Object.assign(lab.params,s.set);if(s.mode)lab.mode=s.mode;applyLayers(s);rig.go(s.shot||Object.keys(W.shots)[0],instant);
     lab.inspect?.close();W.onStep?.(s,lab);progress.markStep(content.slug,i);ui.showStep(i);
-    if(s.auto)action(s.auto);history.replaceState(null,'','#step-'+(i+1))}
-  const setPlaying=p=>{lab.playing=p;ui.setPlaying(p)};lab.setPlaying=setPlaying;
+    if(s.auto)action(s.auto);measure();reframe();history.replaceState(null,'','#step-'+(i+1))}
+  const setPlaying=lab.setPlaying;
   function param(k,v){lab.params[k]=v;W.onParam?.(k,lab);ui.sync()}
   function action(id){W.action?.(id,lab);ui.sync()}
   function mode(m){if(!model.supportsReal)return;lab.mode=m;W.onParam?.('mode',lab);ui.sync()}
@@ -65,12 +69,17 @@ export async function boot({content,model,world,consoleSpec,root='../../'}){
   // when a panel opens or closes the figure glides to its new place
   const shown=el=>el.isConnected&&!el.classList.contains('min')&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden';
   let vCur=null,vGoal=null;
-  reframe=()=>{vGoal=view.frame(innerWidth,innerHeight,overlays.filter(shown).map(el=>el.getBoundingClientRect()));if(!vCur||rig.still)vCur={...vGoal}};
+  // the screen box the figure fills in the step's shot (full-screen view), so it can be fitted beside the card
+  const mCam=new THREE.PerspectiveCamera(40,1,.1,300);let box=null;
+  function measure(){const w=innerWidth,h=innerHeight,g=rig.resolve(rig.name||Object.keys(W.shots)[0]);
+    mCam.position.copy(g.pos);mCam.up.set(0,1,0);mCam.lookAt(g.tgt);mCam.fov=g.fov;mCam.aspect=w/h;mCam.updateProjectionMatrix();box=measureBox(scene,mCam,w,h,stageObjs)}
+  const uiEl=document.getElementById('ui');ro?.observe(uiEl);
+  reframe=()=>{vGoal=view.frame(innerWidth,innerHeight,overlays.filter(shown).map(el=>el.getBoundingClientRect()),{ui:uiEl?.getBoundingClientRect(),box});if(!vCur||rig.still)vCur={...vGoal}};
   function viewStep(dt){if(!vGoal)return;const k=1-Math.exp(-dt*6);let moved=false;
     for(const q of['cx','cy','s']){const d=vGoal[q]-vCur[q];if(Math.abs(d)>(q==='s'?1e-4:.3)){vCur[q]+=d*k;moved=true}else vCur[q]=vGoal[q]}
     if(moved)view.apply(camera,innerWidth,innerHeight,vCur)}
   function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
-    vCur=null;reframe();view.apply(camera,w,h,vCur);composer?.setSize(w,h);scaleLabels(h>w?1.4:1);rig.refresh()}
+    vCur=null;measure();reframe();view.apply(camera,w,h,vCur);composer?.setSize(w,h);scaleLabels(h>w?1.4:1);rig.refresh()}
   addEventListener('resize',resize);
   // ---- initial step: #step-n or last visited
   const m=location.hash.match(/step-(\d+)/);const start=m?+m[1]-1:(progress.get(content.slug).last||0);
@@ -83,6 +92,7 @@ export async function boot({content,model,world,consoleSpec,root='../../'}){
     acc+=dt;if(acc>.125){acc=0;ui.readouts();lab.inspect?.refresh()}
     lab.inspect?.frame();
     lab.graph.draw();
+    camera.updateMatrixWorld();fitLabels(camera,innerHeight,{minPx:innerHeight>innerWidth?12:13});
     composer?composer.render():renderer.render(scene,camera)});
   function lowfps(){document.body.classList.add('lowfps');pr=1;renderer.setPixelRatio(1);renderer.shadowMap.enabled=false;if(bloomPass)bloomPass.enabled=false;resize()}
   // ---- test hook

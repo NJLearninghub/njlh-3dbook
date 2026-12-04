@@ -9,5 +9,5 @@ export default [
   {name:'… and its closest approach agrees with (d/2)(1 + √(1 + (2b/d)²)) (within 1 %)',got:()=>M.path(P({b:60})).rmin/M.rmin(P({b:60})),want:1,tol:.01},
   {name:'energy is conserved: the alpha leaves as fast as it came',got:()=>M.path(P({b:30})).v/Math.sqrt(1-M.d0(P({}))/4000),want:1,tol:1e-4},
   {name:'d ∝ 1/K: doubling the energy halves the closest approach',got:()=>M.d0(P({K:7.7}))/M.d0(P({K:15.4})),want:2,tol:1e-12},
-  {name:'Rutherford: counts at 10° are about 3.3 × 10⁴ times counts at 180°',got:()=>M.ruth(10)/M.ruth(180),want:1/Math.sin(5*Math.PI/180)**4,tol:1e-12},
+  {name:'Rutherford: counts at 10° are about 1.7 × 10⁴ times counts at 180°',got:()=>M.ruth(10)/M.ruth(180),want:1/Math.sin(5*Math.PI/180)**4,tol:1e-12},
   {name:'aluminium (Z = 13) scatters far less: b for 90° is 13/79 of gold’s',got:()=>M.bFor(P({Z:13}),90)/M.bFor(P({Z:79}),90),want:13/79,tol:1e-12}];
