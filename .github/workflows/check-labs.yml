@@ -1,0 +1,68 @@
+# Opens every lab in a headless browser before it goes live.
+# Runs on every push and pull request. On main it also publishes the site, but only after the
+# check passes, once Settings > Pages > Source is set to "GitHub Actions". While Pages still
+# publishes straight from the branch, the check reports problems but cannot stop a bad push.
+name: Check every lab
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Physics checks
+        run: node tools/check.mjs > physics.txt; s=$?; tail -n 1 physics.txt; grep '✗' physics.txt || true; exit $s
+      - name: Install headless Chromium
+        run: |
+          npm i --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Open every lab (laptop and phone sizes)
+        run: node tools/smoke.mjs
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-check-report
+          path: tools/smoke-report.json
+          if-no-files-found: ignore
+
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Is Pages set to publish from this workflow?
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t=$(gh api repos/${{ github.repository }}/pages --jq .build_type 2>/dev/null || echo unknown)
+          echo "build_type=$t" >> "$GITHUB_OUTPUT"
+          if [ "$t" != "workflow" ]; then echo "::notice::Pages still publishes straight from the branch ($t). Set Settings > Pages > Source to GitHub Actions so only checked labs go live."; fi
+      - uses: actions/checkout@v4
+        if: steps.mode.outputs.build_type == 'workflow'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.mode.outputs.build_type == 'workflow'
+        with:
+          path: .
+      - id: deploy
+        if: steps.mode.outputs.build_type == 'workflow'
+        uses: actions/deploy-pages@v4

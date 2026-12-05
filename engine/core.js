@@ -8,7 +8,7 @@ import {Inspect} from './inspect.js';
 import {Graph} from './graph.js';
 import * as view from './view.js';
 import {measureBox} from './measure.js';
-import {scaleLabels,fitLabels} from './sketch.js';
+import {scaleLabels,fitLabels,LABELS} from './sketch.js';
 import * as progress from './progress.js';
 export {THREE};
 export async function boot({content,model,world,consoleSpec,root='../../'}){
@@ -97,5 +97,6 @@ export async function boot({content,model,world,consoleSpec,root='../../'}){
   function lowfps(){document.body.classList.add('lowfps');pr=1;renderer.setPixelRatio(1);renderer.shadowMap.enabled=false;if(bloomPass)bloomPass.enabled=false;resize()}
   // ---- test hook
   window.__lab={ready:true,lab,go,param,action,mode,play,get step(){return lab.step},steps:steps.length,get fps(){return fps},lowfps,
+    labels:()=>[...LABELS].filter(s=>{if(!s.parent)return false;for(let o=s;o;o=o.parent)if(o.visible===false)return false;return true}).map(s=>s.userData.text),
     snapshot:()=>({slug:content.slug,step:lab.step,mode:lab.mode,params:{...lab.params},readouts:model.readouts?.(lab.params,lab.mode,lab.state)})};
   return lab}
