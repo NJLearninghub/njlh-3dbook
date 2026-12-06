@@ -3,6 +3,11 @@
 // `range` is the ± value that maps to the full height (a number or a function returning one); each series has its own scale,
 // so phase relations are easy to see. The legend states each scale so nothing is misleading.
 import {prefs} from './progress.js';
+import {subs} from './text.js';
+/** Plain number for students: 120, 4500, 0.05, 3.2 × 10⁻⁴ (never 1.2e+2). */
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+export function fmtNum(r){const a=Math.abs(r);if(a>=.01&&a<1e5)return(+r.toPrecision(a>=100?Math.max(3,Math.floor(Math.log10(a))+1):3)).toString();
+  const e=Math.floor(Math.log10(a)),m=+(r/10**e).toPrecision(2);return`${m} × 10${String(e).replace(/./g,c=>SUP[c])}`}
 const CSS={acc:'--acc',acc2:'--acc2',ok:'--ok',blue:'--blue',bad:'--bad',ink:'--txt'};
 export class Graph{
   constructor(){this.el=document.createElement('div');this.el.id='graph';this.el.className='glass';this.el.setAttribute('role','img');
@@ -12,9 +17,9 @@ export class Graph{
     this.cv=this.el.querySelector('canvas');this.g=this.cv.getContext('2d');this.series=[];this.win=6;this.buf=[];this.dirty=true;this.on=false;this.title=''}
   set(series,{window=6,title='',positive=false,xlabel='t'}={}){this.series=series;this.win=window;this.title=title;this.pos=positive;this.xl=xlabel;this.clear();this.legend()}
   legend(){const col=s=>this.color(s.color);this.el.querySelector('.gt').textContent=this.title;
-    this.el.querySelector('.gl').innerHTML=this.series.map(s=>`<i style="--c:${col(s)}"></i>${s.label}<small>${this.rangeText(s)}</small>`).join('');
+    this.el.querySelector('.gl').innerHTML=this.series.map(s=>`<i style="--c:${col(s)}"></i>${subs(s.label)}<small>${this.rangeText(s)}</small>`).join('');
     this.el.setAttribute('aria-label',`${this.title} graph of ${this.series.map(s=>s.label).join(', ')} against ${this.xl&&this.xl!=='t'?this.xl:'time'}`)}
-  rangeText(s){const r=typeof s.range==='function'?s.range():s.range;if(!(r>0))return'';const v=Math.abs(r)>=100||Math.abs(r)<.01?r.toPrecision(2):(+r.toPrecision(3)).toString();return` ${this.pos?'0–':'±'}${v} ${s.unit||''}`}
+  rangeText(s){const r=typeof s.range==='function'?s.range():s.range;if(!(r>0))return'';const v=fmtNum(r);return` ${this.pos?'0–':'±'}${v} ${s.unit||''}`}
   color(c){if(!c)return'#7b4dff';if(c[0]==='#')return c;const v=getComputedStyle(document.body).getPropertyValue(CSS[c]||'--acc').trim();return v||'#7b4dff'}
   fold(min,save=true){this.el.classList.toggle('min',!!min);this.bx.textContent=min?'Show graph':'Hide';this.bx.setAttribute('aria-expanded',String(!min));
     this.bx.setAttribute('aria-label',min?'Show the graph':'Hide the graph');if(save)prefs.set('graphMin',!!min);this.dirty=true;this.onChange?.()}

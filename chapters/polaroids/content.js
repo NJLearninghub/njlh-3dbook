@@ -7,6 +7,8 @@ const B={th:0,mid:0,th3:45};
 export default {
   slug:'polaroids', title:'Polaroids and Malus’s Law', subject:'physics', class:12, stage:'paper',
   ncert:{chapter:10,chapterTitle:'Wave Optics',ref:PO},
+  // Polarisation is still in the NCERT book (Ch 10) but was dropped from the CBSE board theory syllabus; JEE Main and NEET still list it.
+  scope:'JEE · NEET only (not in CBSE board theory)',
   question:'Two pieces of grey plastic let light through. Turn one, and the light goes out. What is being blocked?',
   steps:[
     {id:'p1',title:'One polaroid',shot:'main',set:{...B},focus:['th'],caption:'Unpolarised light meets P1',

@@ -27,6 +27,7 @@ a.card:hover{transform:translateY(-3px)}
 body.dark .cover.soon{background:linear-gradient(135deg,#25232d,#1b1a22);color:rgba(255,255,255,.15)}
 .badge{position:absolute;top:8px;left:8px;font-size:11px;padding:3px 9px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glassB)}
 .badge.live{background:var(--acc);color:#fff;border-color:var(--acc)}
+.badge.scope{top:auto;bottom:8px;background:var(--acc2);color:#fff;border-color:var(--acc2)}
 .prog{position:absolute;right:8px;top:8px;font-size:11px;padding:3px 9px;border-radius:999px;background:var(--ok);color:#fff}
 .body{padding:12px 14px 14px}
 .meta{font-size:12px;color:var(--acc2);font-weight:600;letter-spacing:.03em}
@@ -63,7 +64,7 @@ const ROMAN={10:'X',11:'XI',12:'XII'};
 function card(c){const live=c.status==='live',p=P[c.progress||c.slug],n=c.steps.length,seen=p?.seen?.length||0;
   const pct=n?Math.round(Math.min(seen,n)/n*100):0;const done=p&&(n?seen>=n:true);
   const sci=c.class==10;const inner=`<div class="cover ${live?'':'soon'}${live&&!c.cover?' nocover':''}" ${live&&c.cover?`style="background-image:url('${c.cover}')"`:''}>${live?(c.cover?'':c.title):c.ncertChapter.number}
-   <span class="badge ${live?'live':''}">${live?'● Live':'Coming soon'}</span>${p?`<span class="prog">${p.quiz?`Quiz ${p.quiz.score}/${p.quiz.total}`:done?'✓ Done':pct+'%'}</span>`:''}</div>
+   <span class="badge ${live?'live':''}">${live?'● Live':'Coming soon'}</span>${c.scope?`<span class="badge scope" title="Not in the CBSE board theory syllabus">${c.scope}</span>`:''}${p?`<span class="prog">${p.quiz?`Quiz ${p.quiz.score}/${p.quiz.total}`:done?'✓ Done':pct+'%'}</span>`:''}</div>
    <div class="body"><div class="meta">${sci?'SCIENCE':c.subject==='physics'?'PHYSICS':'MATHS'} ${ROMAN[c.class]} · ${c.ncertChapter.number?'CH '+c.ncertChapter.number:c.ncertChapter.title}${c.ncertChapter.section?' · §'+c.ncertChapter.section:''}</div>
    <b>${c.title}</b>${c.question?`<p>${c.question}</p>`:`<p>${c.ncertChapter.title}</p>`}${live&&n?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}</div>`;
   return live?`<a class="card glass" href="${c.path}">${inner}</a>`:`<div class="card glass soon">${inner}</div>`}

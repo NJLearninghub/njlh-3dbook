@@ -28,8 +28,8 @@ body.lab{overflow:hidden;overscroll-behavior:none}
 #cardHead .t small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
 #chev{transition:transform .3s;font-size:12px}
 #card.open #chev{transform:rotate(180deg)}
-#cardBody{max-height:0;overflow-y:auto;transition:max-height .35s ease;padding:0 16px;font-size:14.5px;line-height:1.45;-webkit-overflow-scrolling:touch}
-#card.open #cardBody{max-height:34vh;padding-bottom:12px}
+#cardBody{max-height:0;overflow:hidden;display:flex;flex-direction:column;transition:max-height .35s ease;padding:0 16px;font-size:14.5px;line-height:1.45}
+#card.open #cardBody{max-height:40vh;padding-bottom:12px}
 @media(min-width:1000px){#card.open #cardBody{max-height:calc(100vh - 190px)}}
 .sec{margin:8px 0}.sec .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);font-weight:600}
 .sec.q p{font-size:16px;font-style:italic;margin:2px 0}
@@ -140,3 +140,13 @@ body.present #fig i{font-size:17px}
 #graph.min .gh{padding-right:0;flex-wrap:nowrap;align-items:center}
 #graph.min .gx{position:static}
 @media(max-width:600px){#graph{padding:4px 8px 6px}#graph .gh{font-size:11px}#graph .gl{gap:6px}#graph canvas{height:72px}}
+
+/* ---- v5: syllabus scope tag (labs beyond the CBSE board syllabus) ---- */
+#cardHead .t small .scope{color:var(--acc2);font-weight:600}
+/* pinned row (tabs on phones, Reset, Labels) and the two panes: on phones one at a time, on laptops the step scrolls and the controls stay pinned below it */
+#cardTools{flex:none;display:flex;align-items:center;gap:6px;padding:0 0 8px}
+#cardTools .sp{flex:1}
+#cardTools button.pill{padding:5px 11px;font-size:13px}
+#stepBody,#console{min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@media(max-width:999px){#stepBody,#console{flex:1 1 auto}#card:not(.ctl) #console,#card.ctl #stepBody,#cardBody>hr.soft{display:none}}
+@media(min-width:1000px){#tabs{display:none}#stepBody{flex:1 1 auto}#console{flex:0 1 auto;max-height:46vh}#cardBody>hr.soft{flex:none}}

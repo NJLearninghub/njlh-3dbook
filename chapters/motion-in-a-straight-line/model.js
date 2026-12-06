@@ -57,7 +57,7 @@ const kmh=v=>(v*3.6).toFixed(0);
 export function readouts(p,mode,st){
   if(p.sys==='fall'){const I=fallIdeal(p);
     if(mode==='real'){const s=fallSummary(fallPath(p,'real')),vt=terminal(p);
-      return{T:s.T,Hmax:s.Hmax,vImp:s.vImp,vt,dT:(s.T/I.T-1)*100,
+      return{T:s.T,Hmax:s.Hmax,vImp:s.vImp,vt,dT:I.T>0?(s.T/I.T-1)*100:0,
         note:`Real ${OBJ[p.obj].name}: lands after ${s.T.toFixed(2)} s at ${s.vImp.toFixed(1)} m/s (no air: ${I.T.toFixed(2)} s at ${I.vImp.toFixed(1)} m/s). Terminal speed √(g/K) = ${vt.toFixed(1)} m/s.`}}
     const note=p.uy>0?`Top: v = 0 at t = u/g = ${I.tTop.toFixed(2)} s, ${(I.Hmax-p.h).toFixed(1)} m above the start, but a = −g = −${p.g} m/s² even there.`
       :p.uy===0?`Dropped from rest: in each second it falls (g/2)(2n − 1) = ${nthSecond(p.g,1).toFixed(1)}, ${nthSecond(p.g,2).toFixed(1)}, ${nthSecond(p.g,3).toFixed(1)} m… in the ratio 1 : 3 : 5.`

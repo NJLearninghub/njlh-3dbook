@@ -3,6 +3,7 @@
 // A tap is a short press that barely moves, so dragging to look around never opens a card. Key "i" cycles through
 // the bodies on screen for keyboard users; Escape closes the card.
 import * as THREE from 'three';
+import {subs,plain} from './text.js';
 const shown=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
 export class Inspect{
   constructor(lab,canvas,items){this.lab=lab;this.items=items;this.cur=null;this.ray=new THREE.Raycaster();this.v=new THREE.Vector3();
@@ -24,9 +25,9 @@ export class Inspect{
   cycle(){const v=this.visible();if(!v.length)return;const i=v.indexOf(this.cur);this.open(v[(i+1)%v.length])}
   /** Live numbers, called with the console readouts (8 times a second). */
   refresh(){const it=this.cur;if(!it)return;if(!shown(it.obj)){this.close();return}const lab=this.lab;
-    document.getElementById('peekT').textContent=typeof it.title==='function'?it.title(lab):it.title;
-    document.getElementById('peekB').innerHTML=it.read(lab).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
-    const n=it.note?.(lab)||'';const ne=document.getElementById('peekN');ne.textContent=n;ne.hidden=!n}
+    document.getElementById('peekT').innerHTML=plain(typeof it.title==='function'?it.title(lab):it.title);
+    document.getElementById('peekB').innerHTML=it.read(lab).map(([k,v])=>`<div><span>${subs(k)}</span><b>${subs(v)}</b></div>`).join('');
+    const n=it.note?.(lab)||'';const ne=document.getElementById('peekN');ne.innerHTML=plain(n);ne.hidden=!n}
   /** Keep the card beside the body as it moves (every frame). */
   frame(){const it=this.cur;if(!it)return;const b=new THREE.Box3().setFromObject(it.obj),c=b.getCenter(this.v);c.y=b.max.y;c.project(this.lab.camera);
     const W=innerWidth,H=innerHeight,x=(c.x+1)/2*W,y=(1-c.y)/2*H,el=this.el,w=el.offsetWidth||220,h=el.offsetHeight||120;

@@ -15,13 +15,18 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Physics checks
+        if: matrix.shard == 0
         run: node tools/check.mjs > physics.txt; s=$?; tail -n 1 physics.txt; grep '✗' physics.txt || true; exit $s
       - name: Install headless Chromium
         run: |
@@ -29,11 +34,13 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Open every lab (laptop and phone sizes)
         run: node tools/smoke.mjs
+        env:
+          SHARD: ${{ matrix.shard }}/4
       - name: Keep the report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lab-check-report
+          name: lab-check-report-${{ matrix.shard }}
           path: tools/smoke-report.json
           if-no-files-found: ignore
 

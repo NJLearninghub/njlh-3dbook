@@ -101,6 +101,7 @@
         "Acceleration to the centre",
         "Double the speed",
         "ω, T and ν",
+        "The pull of the string",
         "Cut the string"
       ],
       "path": "chapters/uniform-circular-motion/",
@@ -154,6 +155,32 @@
         "Two blocks in contact"
       ],
       "path": "chapters/free-body-diagrams/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "banked-road",
+      "title": "Circular Motion on a Level and a Banked Road",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 4,
+        "title": "Laws of Motion",
+        "section": "4.10"
+      },
+      "question": "What keeps a car on a curved road, and why are racetracks tilted?",
+      "steps": [
+        "Turning on a level road",
+        "Too fast on a level road",
+        "A cyclist on a sharp turn",
+        "Bank the road",
+        "Faster than v₀: friction helps",
+        "Too slow on a steep bank",
+        "A banked racetrack",
+        "A truck or a car?"
+      ],
+      "path": "chapters/banked-road/",
       "cover": null,
       "status": "live",
       "engine": true
@@ -371,14 +398,11 @@
       "question": "NCERT Fig. 9.9: why must the pressure change as fluid rises through a narrowing pipe?",
       "steps": [
         "The textbook figure (Fig. 9.9)",
-        "Equal volumes: v₁Δt and v₂Δt",
-        "Work done by the pressure forces",
+        "Equal volumes and the work done",
         "Changes in KE and PE",
         "Bernoulli’s equation",
-        "Fluid at rest",
         "Level pipe: faster means lower pressure",
-        "Application: Torricelli’s law",
-        "Closed, pressurised tank",
+        "Speed of efflux: Torricelli’s law",
         "Application: a spinning ball",
         "Lift on a wing (NCERT Ex 9.14)"
       ],
@@ -1514,6 +1538,7 @@
     },
     {
       "slug": "polaroids",
+      "scope": "JEE · NEET only",
       "title": "Polaroids and Malus’s Law",
       "subject": "physics",
       "class": 12,

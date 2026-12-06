@@ -53,10 +53,16 @@ export async function boot({content,model,world,consoleSpec,root='../../'}){
   const setPlaying=lab.setPlaying;
   function param(k,v){lab.params[k]=v;W.onParam?.(k,lab);ui.sync()}
   function action(id){W.action?.(id,lab);ui.sync()}
+  // Reset: put the current step back to how it started (defaults, then each step's settings up to this one).
+  // A lab whose world has its own 'reset' action (it lists a reset button) uses that instead.
+  function reset(){if(consoleSpec?.buttons?.some(b=>b.id==='reset')){action('reset');return}
+    const p={...model.defaults};let m='ideal';for(let j=0;j<=lab.step;j++){Object.assign(p,steps[j].set||{});if(steps[j].mode)m=steps[j].mode}
+    const changed=Object.keys(p).filter(k=>lab.params[k]!==p[k]);Object.assign(lab.params,p);for(const k of changed)W.onParam?.(k,lab);
+    if(lab.mode!==m){lab.mode=m;W.onParam?.('mode',lab)}if(lab.playing&&!steps[lab.step].auto)setPlaying(false);go(lab.step)}
   function mode(m){if(!model.supportsReal)return;lab.mode=m;W.onParam?.('mode',lab);ui.sync()}
   function play(){if(W.play)W.play(lab);else setPlaying(!lab.playing)}
   function theme(){const d=!document.body.classList.contains('dark');document.body.classList.toggle('dark',d);stage.setTheme(d);W.onTheme?.(d,lab);prefs.set('dark',d)}
-  const ui=new UI(lab,consoleSpec,{go,param,action,mode,play,theme});lab.ui=ui;
+  const ui=new UI(lab,consoleSpec,{go,param,action,mode,play,theme,reset});lab.ui=ui;
   if(document.body.classList.contains('dark'))stage.setTheme(true);
   // ---- tap-to-inspect (worlds that list inspectable bodies)
   if(W.inspect?.length){lab.inspect=new Inspect(lab,canvas,W.inspect);const h=document.getElementById('hint');if(h)h.textContent='drag to look · tap a body for its numbers'}
@@ -98,5 +104,5 @@ export async function boot({content,model,world,consoleSpec,root='../../'}){
   // ---- test hook
   window.__lab={ready:true,lab,go,param,action,mode,play,get step(){return lab.step},steps:steps.length,get fps(){return fps},lowfps,
     labels:()=>[...LABELS].filter(s=>{if(!s.parent)return false;for(let o=s;o;o=o.parent)if(o.visible===false)return false;return true}).map(s=>s.userData.text),
-    snapshot:()=>({slug:content.slug,step:lab.step,mode:lab.mode,params:{...lab.params},readouts:model.readouts?.(lab.params,lab.mode,lab.state)})};
+    reset,snapshot:()=>({slug:content.slug,step:lab.step,mode:lab.mode,params:{...lab.params},readouts:model.readouts?.(lab.params,lab.mode,lab.state)})};
   return lab}

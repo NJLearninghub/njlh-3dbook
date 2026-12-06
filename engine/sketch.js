@@ -1,5 +1,6 @@
 // Reusable sketch-style helpers: ink-outlined meshes, arrows, labels, lines, trails, axes, grid.
 import * as THREE from 'three';
+import {parts} from './text.js';
 export const COL={ink:0x1d1b18,acc:0x7b4dff,acc2:0xe0662a,ok:0x2e9b5b,blue:0x2b7de9,red:0xc8433a};
 const inkMat=new THREE.LineBasicMaterial({color:COL.ink});
 const hullMat=new THREE.MeshBasicMaterial({color:COL.ink,side:THREE.BackSide});
@@ -16,9 +17,11 @@ export function hatch(w,h,n=10,op=.45){const p=[];for(let i=0;i<n;i++){const x=-
   return new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p),new THREE.LineBasicMaterial({color:COL.ink,transparent:true,opacity:op}))}
 /** Label sprite (always faces camera, drawn on top). label.setText(t) to change. The sprite widens to fit long text. */
 const FONT='italic bold 62px Georgia, serif';let mctx=null;
-const textW=t=>{try{mctx=mctx||document.createElement('canvas').getContext('2d');mctx.font=FONT;return mctx.measureText(t).width||0}catch{return 0}};
+const SUBF='italic bold 44px Georgia, serif';
+// "v_rms" is drawn as v with a real subscript (engine/text.js parts)
+const textW=t=>{try{mctx=mctx||document.createElement('canvas').getContext('2d');let w=0;for(const p of parts(t)){mctx.font=p.sub?SUBF:FONT;w+=mctx.measureText(p.t).width||0}return w}catch{return 0}};
 export function label(text,{color='#1d1b18',size=1,bg='rgba(255,255,255,.88)'}={}){
-  const mk=t=>{const w=Math.max(256,Math.ceil(textW(t)+52));return canvasTex(w,96,(g,w,h)=>{g.fillStyle=bg;g.strokeStyle='#1d1b18';g.lineWidth=4;g.beginPath();g.roundRect(4,4,w-8,h-8,18);g.fill();g.stroke();g.fillStyle=color;g.font=FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,h/2+2)})};
+  const mk=t=>{const w=Math.max(256,Math.ceil(textW(t)+52));return canvasTex(w,96,(g,w,h)=>{g.fillStyle=bg;g.strokeStyle='#1d1b18';g.lineWidth=4;g.beginPath();g.roundRect(4,4,w-8,h-8,18);g.fill();g.stroke();g.fillStyle=color;g.textBaseline='middle';g.textAlign='left';let x=(w-textW(t))/2;for(const p of parts(t)){g.font=p.sub?SUBF:FONT;g.fillText(p.t,x,h/2+2+(p.sub?13:0));x+=g.measureText(p.t).width}})};
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mk(text),depthTest:false,toneMapped:false}));s.renderOrder=10;s.userData.base=size;s.userData.k=1;
   const fit=()=>{const a=(s.material.map.image?.width||256)/96,b=s.userData.base*s.userData.k*(s.userData.auto||1);s.scale.set(.45*b*a,.45*b,1)};s.userData.fit=fit;
   s.setText=t=>{if(t===s.userData.text)return;s.userData.text=t;s.material.map.dispose();s.material.map=mk(t);fit()};s.userData.text=text;
