@@ -135,6 +135,31 @@
       "engine": true
     },
     {
+      "slug": "relative-velocity",
+      "title": "Relative Velocity: Rain and the River",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 3,
+        "title": "Motion in a Plane"
+      },
+      "question": "Why do you tilt your umbrella forward when you walk in the rain, and why does a swimmer land downstream?",
+      "steps": [
+        "Standing in the rain",
+        "Cycling in the rain",
+        "What the cyclist sees",
+        "Wind at the bus stop",
+        "Swim straight across",
+        "A faster current",
+        "Land straight opposite"
+      ],
+      "path": "chapters/relative-velocity/",
+      "cover": null,
+      "status": "live",
+      "engine": true,
+      "scope": "JEE · NEET only"
+    },
+    {
       "slug": "newtons-laws-of-motion",
       "title": "Newton’s Laws of Motion",
       "subject": "physics",
@@ -833,6 +858,31 @@
         "High potential, zero field"
       ],
       "path": "chapters/electric-potential/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "charges-energy-and-shielding",
+      "title": "Potential Energy of Charges and Electrostatic Shielding",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 2,
+        "title": "Electrostatic Potential and Capacitance"
+      },
+      "question": "How much work does it take to build a group of charges, and why is the inside of a metal box safe from outside fields?",
+      "steps": [
+        "The first charge is free",
+        "Bring in the second charge",
+        "A third charge",
+        "Does the order matter?",
+        "NCERT example: unlike charges",
+        "Four charges on a square",
+        "A metal tube in a field",
+        "Induced charges at the surface"
+      ],
+      "path": "chapters/charges-energy-and-shielding/",
       "cover": null,
       "status": "live",
       "engine": true
