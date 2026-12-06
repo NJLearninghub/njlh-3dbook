@@ -1,0 +1,51 @@
+// Content: text, guided steps, NCERT mapping, recap, quiz. Data only.
+const REF='NCERT Physics XII · Ch 4 Moving Charges and Magnetism · The moving coil galvanometer as an ammeter and a voltmeter';
+const A0={mode:'A',G:60,Ig:1,E:3,R:3};
+export default {
+  slug:'galvanometer-conversion', title:'Galvanometer to Ammeter and Voltmeter', subject:'physics', class:12, stage:'paper',
+  ncert:{chapter:4,chapterTitle:'Moving Charges and Magnetism',ref:REF},
+  question:'A galvanometer swings full scale at just 1 mA. How do you turn it into a meter that reads amperes, or volts?',
+  steps:[
+    {id:'bare',title:'A bare galvanometer in a circuit',shot:'overview',set:{...A0,shunt:false},caption:'G = 60 Ω put straight into a 3 V, 3 Ω circuit',ref:REF,
+     predict:{q:'Without the meter, the current would be 3 V / 3 Ω = 1 A. With the 60 Ω coil in series, the current becomes…',options:['still about 1 A','about 0.048 A','about 20 A'],answer:1,why:'The total resistance is now 63 Ω, and 3/63 = 0.048 A.'},
+     question:'What happens if you use the galvanometer itself to measure the current?',action:'Read the current and look at the needle.',
+     expected:'The current falls to 0.048 A (48 mA), and that is 48 times the 1 mA the coil can take: the needle hits the stop.',
+     conclusion:'A bare galvanometer is useless as an ammeter here. Its large resistance changes the very current it is meant to measure, and the current is far beyond its range.'},
+    {id:'shunt',title:'Add a shunt',shot:'overview',set:{...A0,shunt:true,S:.02},focus:['S'],caption:'A 0.02 Ω shunt in parallel with the coil',ref:REF,
+     predict:{q:'A tiny 0.02 Ω resistor S is put in parallel with the 60 Ω coil. The current in the circuit becomes about…',options:['0.048 A, the same as before','0.99 A, almost the full 1 A','2 A'],answer:1},
+     question:'What does a small resistance in parallel with the coil do?',action:'Read the current, then compare the dots in the coil and in the shunt.',
+     expected:'The meter now has 0.02 Ω (60 Ω and 0.02 Ω in parallel), so the current is 3/3.02 = 0.99 A. Almost all of it goes round the shunt.',
+     conclusion:'The shunt S carries most of the current and the coil carries a small fixed fraction $I_g = I\\,\\dfrac{S}{G+S}$. The scale is marked in amperes: the galvanometer has become an ammeter.',math:'$$\\frac{1}{R_A}=\\frac{1}{G}+\\frac{1}{S}\;\\Rightarrow\;R_A\\approx S$$'},
+    {id:'range',title:'Choosing the range',shot:'meter',set:{...A0,shunt:true,S:.06},focus:['S'],caption:'The shunt sets the full-scale current',ref:REF,
+     predict:{q:'To make a 0–10 A ammeter from this galvanometer (G = 60 Ω, I_g = 1 mA), the shunt must be about…',options:['0.006 Ω','0.6 Ω','600 Ω'],answer:0,why:'S = I_gG/(I − I_g) = 0.001 × 60 / 9.999 ≈ 0.006 Ω.'},
+     question:'How do you pick S for a given range?',action:'S = 0.06 Ω gives a range of about 1 A. Make S smaller and watch the full-scale value on the dial.',
+     expected:'Full scale = I_g(G + S)/S: 1 A for 0.06 Ω, 3 A for 0.02 Ω, 10 A for 0.006 Ω.',
+     conclusion:'At full scale the coil carries $I_g$ and the shunt carries $I-I_g$. They have the same voltage across them, so $I_gG=(I-I_g)S$.',math:'$$S=\\frac{I_gG}{I-I_g}$$'},
+    {id:'series',title:'Why an ammeter must be small',shot:'overview',set:{...A0,shunt:true,S:.02,R:1},focus:['R'],caption:'The meter in a low-resistance circuit',ref:REF,
+     predict:{q:'An ammeter is always joined in series. Its own resistance should be…',options:['as small as possible','equal to the circuit resistance','as large as possible'],answer:0},
+     question:'How much does the ammeter disturb the circuit?',action:'Compare “meter reads” with “with an ideal ammeter”. Make R smaller.',
+     expected:'With R = 1 Ω the meter reads 2.94 A instead of 3 A, 2% low. The smaller R is, the more the 0.02 Ω of the meter matters.',
+     conclusion:'An ideal ammeter has zero resistance. A real one must have a resistance much smaller than the rest of the circuit.'},
+    {id:'volt',title:'Make a voltmeter',shot:'overview',set:{mode:'V',G:60,Ig:1,Rs:4940,E2:6,R1:1,R2:1},focus:['Rs'],caption:'G in series with a large R, joined across R₂',ref:REF,
+     predict:{q:'To read up to 5 V with this galvanometer (G = 60 Ω, I_g = 1 mA), the resistance put in series with the coil must be…',options:['4940 Ω','5000 Ω','0.005 Ω'],answer:0,why:'At full scale I_g(G + R) = 5 V, so G + R = 5000 Ω and R = 4940 Ω.'},
+     question:'How does a galvanometer become a voltmeter?',action:'Read the full-scale value, then the voltage across R₂.',
+     expected:'G + R = 5000 Ω gives a 0–5 V meter. Across R₂ it reads 2.73 V, though the voltage there is 3 V without the meter.',
+     conclusion:'A large resistance in series turns the coil current into a measure of voltage: $V=I(G+R)$. The voltmeter is joined in parallel with the part being measured.',math:'$$R=\\frac{V}{I_g}-G$$'},
+    {id:'loading',title:'Why a voltmeter must be large',shot:'overview',set:{mode:'V',G:60,Ig:1,Rs:4940,E2:6,R1:1,R2:1},focus:['Rs','R2'],caption:'The meter draws current from R₂',ref:REF,
+     predict:{q:'The 5000 Ω voltmeter reads 2.73 V instead of 3 V across the 1 kΩ resistor R₂. To make it read closer to 3 V, the series resistance should be…',options:['smaller','larger','the same: nothing helps'],answer:1},
+     question:'How much does the voltmeter disturb the circuit?',action:'Raise R to about 100 kΩ and read the error. Then raise R₂ to 100 kΩ.',
+     expected:'With 100 kΩ the meter reads 2.985 V, only 0.5% low (its range is now 100 V). With R₂ = 100 kΩ the error comes back.',
+     conclusion:'An ideal voltmeter has infinite resistance and draws no current. A real one must have a resistance much larger than the part it is joined across.'}],
+  recap:{
+    formulas:['S=\\dfrac{I_gG}{I-I_g}','R=\\dfrac{V}{I_g}-G','R_A=\\dfrac{GS}{G+S}\\approx S,\\qquad R_V=G+R'],
+    points:['A galvanometer gives full-scale deflection at a small current I_g, and its coil has resistance G.','Ammeter: a small shunt S in parallel. Most of the current bypasses the coil.','Voltmeter: a large resistance R in series with the coil.','An ammeter goes in series and needs a very small resistance.','A voltmeter goes in parallel and needs a very large resistance.','A real meter always changes the circuit a little; the ideal meter would not.'],
+    mistakes:['Putting the shunt in series, or the large resistance in parallel.','Writing S = I_gG/I when I is not much larger than I_g (use I − I_g).','Joining an ammeter in parallel: its tiny resistance shorts the part and a large current flows.','Forgetting to subtract G: R = V/I_g − G, not V/I_g.'],
+    exam:['Find the shunt for a given range.','Find the series resistance for a given voltage range.','Find the reading of a non-ideal meter in a circuit.','Why an ammeter has low and a voltmeter high resistance.']},
+  quiz:[
+    {tag:'NCERT-type',q:'A galvanometer of resistance 60 Ω is put in series with a 3 Ω resistor and a 3 V cell. The current is about…',options:['1 A','0.33 A','0.048 A','0.05 mA'],answer:2,why:'I = 3/(60 + 3) = 0.048 A.'},
+    {tag:'Board-style',q:'A galvanometer of resistance G and full-scale current I_g is to read up to I. The shunt is…',options:['I_gG/(I − I_g)','(I − I_g)G/I_g','G(I − I_g)','IG/I_g'],answer:0,why:'The coil and the shunt share the same voltage: I_gG = (I − I_g)S.'},
+    {tag:'NEET-style',q:'A 100 Ω galvanometer gives full scale at 1 mA. To make a 10 V voltmeter, connect…',options:['9900 Ω in series','10 000 Ω in series','9900 Ω in parallel','0.01 Ω in parallel'],answer:0,why:'R = V/I_g − G = 10 000 − 100 = 9900 Ω, in series.'},
+    {tag:'JEE-style',q:'The shunt is made 3 times smaller (S ≪ G). The range of the ammeter becomes about…',options:['3 times smaller','the same','3 times larger','9 times larger'],answer:2,why:'I ≈ I_gG/S, so the range goes up as 1/S.'},
+    {tag:'Board-style',q:'Which meter has the higher resistance, and how is it joined?',options:['ammeter, in series','ammeter, in parallel','voltmeter, in series','voltmeter, in parallel'],answer:3,why:'A voltmeter is joined in parallel and must have a high resistance so it draws very little current.'},
+    {tag:'GUJCET-style',q:'An ideal ammeter and an ideal voltmeter have resistances…',options:['0 and 0','0 and infinity','infinity and 0','infinity and infinity'],answer:1,why:'An ideal ammeter does not change the current; an ideal voltmeter draws no current.'}]
+};

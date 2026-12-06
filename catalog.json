@@ -20,6 +20,31 @@
       "path": null
     },
     {
+      "slug": "units-and-measurement",
+      "title": "Units and Measurement",
+      "subject": "physics",
+      "class": 11,
+      "ncertChapter": {
+        "number": 1,
+        "title": "Units and Measurement"
+      },
+      "question": "How precisely can you measure something, how many digits should you write, and what can units alone tell you?",
+      "steps": [
+        "Least count of a vernier (practical)",
+        "Read the caliper",
+        "Significant figures",
+        "Calculating with significant figures",
+        "Zero error (JEE)",
+        "The screw gauge (practical)",
+        "Dimensional analysis",
+        "Test the result"
+      ],
+      "path": "chapters/units-and-measurement/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "motion-in-a-straight-line",
       "title": "Motion in a Straight Line",
       "subject": "physics",
@@ -1027,6 +1052,53 @@
       "engine": true
     },
     {
+      "slug": "galvanometer-conversion",
+      "title": "Galvanometer to Ammeter and Voltmeter",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 4,
+        "title": "Moving Charges and Magnetism"
+      },
+      "question": "A galvanometer swings full scale at just 1 mA. How do you turn it into a meter that reads amperes, or volts?",
+      "steps": [
+        "A bare galvanometer in a circuit",
+        "Add a shunt",
+        "Choosing the range",
+        "Why an ammeter must be small",
+        "Make a voltmeter",
+        "Why a voltmeter must be large"
+      ],
+      "path": "chapters/galvanometer-conversion/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "parallel-currents",
+      "title": "Force Between Two Parallel Currents",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 4,
+        "title": "Moving Charges and Magnetism"
+      },
+      "question": "Two wires carry currents side by side. Why do they pull on each other, and which way?",
+      "steps": [
+        "The field of wire a at wire b",
+        "Currents the same way",
+        "Unequal currents",
+        "Currents the opposite way",
+        "Move them apart",
+        "An NCERT exercise",
+        "The ampere"
+      ],
+      "path": "chapters/parallel-currents/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "physics-12-04-moving-charges-and-magnetism",
       "title": "Moving Charges and Magnetism",
       "subject": "physics",
@@ -1372,6 +1444,30 @@
         "Lenses in contact"
       ],
       "path": "chapters/mirrors-and-lenses/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
+      "slug": "spherical-surface",
+      "title": "Refraction at a Single Spherical Surface",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 9,
+        "title": "Ray Optics and Optical Instruments"
+      },
+      "question": "How does one curved surface of glass form an image, and how does that lead to the lens formula?",
+      "steps": [
+        "One curved surface",
+        "The ray through C",
+        "Bring the candle closer",
+        "Two focal lengths",
+        "A concave surface",
+        "A flat surface: apparent depth",
+        "Water instead of glass"
+      ],
+      "path": "chapters/spherical-surface/",
       "cover": null,
       "status": "live",
       "engine": true

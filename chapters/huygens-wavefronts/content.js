@@ -53,6 +53,6 @@ export default {
     {tag:'Board-style',q:'On refraction, which quantity stays the same?',options:['frequency','wavelength','speed','direction'],answer:0,why:'The source sets the frequency.'},
     {tag:'JEE-style',q:'v₁/v₂ = 1.5 at a boundary. For i = 30°, sin r is…',options:['1/3','3/4','1/2','2/3'],answer:0,why:'$\\sin r=\\sin30°\\cdot v_2/v_1=0.5/1.5$.'},
     {tag:'NEET-style',q:'A wavefront is always…',options:['perpendicular to the rays','parallel to the rays','at 45° to the rays','along the surface'],answer:0,why:'Rays are normals to wavefronts.'},
-    {tag:'GUJCET-style',q:'In Huygens’ construction for refraction into a denser medium, the wavelet from A is…',options:['smaller than BC','larger than BC','equal to BC','zero'],answer:0,why:'$v_2<v_1$, so $AE<BC$.'},
+    {tag:'GUJCET-style',q:'In Huygens’ construction for refraction into a denser medium, the wavelet from A is…',options:['smaller than BC','larger than BC','equal to BC','zero'],answer:0,why:'$v_2\\lt v_1$, so $AE\\lt BC$.'},
     {tag:'Board-style',q:'The speed of yellow light in water (n = 1.33) is about…',options:['2.26 × 10⁸ m/s','3.99 × 10⁸ m/s','3 × 10⁸ m/s','1.33 × 10⁸ m/s'],answer:0,why:'$c/n$.'}]
 };

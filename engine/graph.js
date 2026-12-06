@@ -3,7 +3,7 @@
 // `range` is the ± value that maps to the full height (a number or a function returning one); each series has its own scale,
 // so phase relations are easy to see. The legend states each scale so nothing is misleading.
 import {prefs} from './progress.js';
-import {subs} from './text.js';
+import {subs,plain} from './text.js';
 /** Plain number for students: 120, 4500, 0.05, 3.2 × 10⁻⁴ (never 1.2e+2). */
 const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 export function fmtNum(r){const a=Math.abs(r);if(a>=.01&&a<1e5)return(+r.toPrecision(a>=100?Math.max(3,Math.floor(Math.log10(a))+1):3)).toString();
@@ -16,7 +16,7 @@ export class Graph{
     this.onChange=null;this.bx=this.el.querySelector('.gx');this.bx.onclick=()=>this.fold(!this.el.classList.contains('min'));this.fold(prefs.get('graphMin',false),false);
     this.cv=this.el.querySelector('canvas');this.g=this.cv.getContext('2d');this.series=[];this.win=6;this.buf=[];this.dirty=true;this.on=false;this.title=''}
   set(series,{window=6,title='',positive=false,xlabel='t'}={}){this.series=series;this.win=window;this.title=title;this.pos=positive;this.xl=xlabel;this.clear();this.legend()}
-  legend(){const col=s=>this.color(s.color);this.el.querySelector('.gt').textContent=this.title;
+  legend(){const col=s=>this.color(s.color);this.el.querySelector('.gt').innerHTML=plain(this.title);
     this.el.querySelector('.gl').innerHTML=this.series.map(s=>`<i style="--c:${col(s)}"></i>${subs(s.label)}<small>${this.rangeText(s)}</small>`).join('');
     this.el.setAttribute('aria-label',`${this.title} graph of ${this.series.map(s=>s.label).join(', ')} against ${this.xl&&this.xl!=='t'?this.xl:'time'}`)}
   rangeText(s){const r=typeof s.range==='function'?s.range():s.range;if(!(r>0))return'';const v=fmtNum(r);return` ${this.pos?'0–':'±'}${v} ${s.unit||''}`}

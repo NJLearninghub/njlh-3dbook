@@ -39,7 +39,7 @@ export default {
      predict:{q:'Tick the forces acting on the block on the table (m₁).',options:['its weight m₁g','normal force from the table','tension T, towards the pulley','friction, away from the pulley','the weight of the hanging block, m₂g'],answer:[0,1,2,3]},
      question:'Does the hanging block’s weight act on the block on the table?',action:'Press ▶ Go. Then make m₂ smaller until the blocks stay still.',
      expected:'With μk = 0.4: a = (m₂g − μk m₁g)/(m₁ + m₂) = 1.96 m/s² and T = m₂(g − a) = 11.76 N, less than m₂g = 14.7 N. If m₂ ≤ μs m₁ (1 kg here) static friction holds both blocks.',
-     conclusion:'m₂g acts on the hanging block only; the string carries its effect as tension. Block 1: $T-\\mu_km_1g=m_1a$. Block 2: $m_2g-T=m_2a$. The hanging block accelerates, so $T<m_2g$.',
+     conclusion:'m₂g acts on the hanging block only; the string carries its effect as tension. Block 1: $T-\\mu_km_1g=m_1a$. Block 2: $m_2g-T=m_2a$. The hanging block accelerates, so $T\\lt m_2g$.',
      ref:R+' · Solving problems in mechanics'},
     {id:'lift',title:'Your weight in a lift',shot:'lift',mode:'ideal',set:{sys:'lift',mp:60,al:2,iso:false},auto:'go',focus:['al'],
      predict:{q:'A 60 kg person stands on a scale in a lift that speeds up going up at 2 m/s². The scale reads…',options:['less than 60 kg','exactly 60 kg','more than 60 kg'],answer:2},

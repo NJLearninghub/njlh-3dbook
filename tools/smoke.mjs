@@ -79,7 +79,7 @@ async function runLab(browser,slug,view){
         if(!shown)once('layout','phone: the Controls tab does not show the controls');await settle(page,30);await scan();
         await page.evaluate(()=>document.querySelector('#tabs [data-tab="step"]')?.click());continue}
       // laptops: the controls stay on screen without scrolling the card
-      const off=await page.evaluate(()=>{const c=document.getElementById('console'),s=c?.querySelector('.row:not([hidden]) input,[data-b]');if(!s)return '';const r=s.getBoundingClientRect(),cr=c.getBoundingClientRect();return r.top>=cr.top-1&&r.bottom<=Math.min(cr.bottom,innerHeight)+1?'':`first control at y=${Math.round(r.top)}, card shows ${Math.round(cr.top)}–${Math.round(Math.min(cr.bottom,innerHeight))}`});
+      const off=await page.evaluate(()=>{const c=document.getElementById('console'),s=c&&[...c.querySelectorAll('.row:not([hidden]) input,[data-b]')].find(e=>e.offsetParent);if(!s)return '';const r=s.getBoundingClientRect(),cr=c.getBoundingClientRect();return r.top>=cr.top-1&&r.bottom<=Math.min(cr.bottom,innerHeight)+1?'':`first control at y=${Math.round(r.top)}, card shows ${Math.round(cr.top)}–${Math.round(Math.min(cr.bottom,innerHeight))}`});
       if(off)once('layout',`laptop: the controls are not on screen (${off})`);
       // drag each visible slider to both ends, then put it back
       // (each slider and button once per lab, at the first step that shows it, to keep the run short)

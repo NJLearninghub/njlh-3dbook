@@ -28,7 +28,7 @@ export default {
      predict:{q:'At the same temperature, hydrogen (M = 2) molecules move how much faster than oxygen (M = 32)?',options:['16 times','4 times','2 times'],answer:1},
      question:'How fast do air molecules really move?',action:'Press ▶ Go. The bars are the dots’ speeds, the curve is Maxwell’s prediction. Press Gas to cycle through gases; drag T.',
      expected:'Nitrogen at 300 K: v_rms = √(3RT/M) ≈ 517 m/s, faster than sound. Speeds spread out: a few molecules are slow, a few much faster. Since v_rms ∝ 1/√M, hydrogen is √(32/2) = 4 times faster than oxygen, which is why light gases leak out of Earth’s atmosphere.',
-     conclusion:'$v_{rms}=\\sqrt{3RT/M}$. The speeds follow the Maxwell distribution, with $v_p<\\bar v<v_{rms}$.',
+     conclusion:'$v_{rms}=\\sqrt{3RT/M}$. The speeds follow the Maxwell distribution, with $v_p<\\bar v\\lt v_{rms}$.',
      ref:R+' · rms speed; distribution of speeds'},
     {id:'mix',title:'Equipartition: collisions share the energy',shot:'box',mode:'ideal',set:{...B,sys:'mix',N:120,d:.25},auto:'go',focus:[],
      predict:{q:'Nitrogen and helium start with the same speeds, so each nitrogen molecule has 7 times the energy. After many collisions, the average energy of each…',options:['stays 7 : 1','becomes equal','helium ends with more'],answer:1},
