@@ -43,9 +43,9 @@ export default {
      expected:'A₂ = 40 × π(0.5 mm)² = 0.3142 cm², v₁ = 0.025 m/s, v₂ ≈ 0.64 m/s.',
      conclusion:'$v_2=\\dfrac{A_1v_1}{A_2}=\\dfrac{8.0\\times10^{-4}\\times0.025}{3.142\\times10^{-5}}=0.64\\ \\text{m s}^{-1}$. Watch the units: convert cm² to m², mm to m, and m min⁻¹ to m s⁻¹, and take the radius (0.5 mm) from the diameter (1.0 mm).'},
     {id:'limits',title:'When does it hold?',shot:'end',set:{r1:2,r2:.6,v1:1,bands:false,ex:null},caption:'Streamlines seen from the end of the pipe',ref:REF,
-     question:'Your thumb over a garden hose makes the jet faster. Is that continuity? When would $A_1v_1=A_2v_2$ fail?',
+     question:'Your thumb over a garden hose makes the jet faster. Is that just continuity? When would $A_1v_1=A_2v_2$ fail?',
      action:'Look down the pipe from the end and see the streamlines squeeze together.',
-     expected:'Thumb on hose: yes, a smaller exit area means a faster exit. The equation needs an incompressible fluid in steady flow.',
+     expected:'Only partly. Continuity says a smaller opening means a faster jet for the same flow rate, but the thumb does not keep the flow rate the same: less water comes out each second. The thumb narrows the way out, the pressure inside the hose rises towards the tap’s pressure, and that pressure behind the small gap pushes the water out fast. Av = constant still holds along the hose at any moment; it just cannot predict the jet alone, because Q itself changed. The equation needs an incompressible fluid in steady flow.',
      conclusion:'For gases at high speed the density changes, so use $\\rho_1A_1v_1=\\rho_2A_2v_2$. Above a critical speed the flow becomes turbulent and unsteady (NCERT §9.3), and then the simple streamline picture no longer applies. In real pipes viscosity makes the speed vary across the pipe, so $v$ means the average speed over the cross-section.'}],
   recap:{
     formulas:['A_1v_1=A_2v_2=Q','\\rho A_1v_1=\\rho A_2v_2\\ (\\text{mass in = mass out})','\\dfrac{v_2}{v_1}=\\dfrac{A_1}{A_2}=\\Big(\\dfrac{r_1}{r_2}\\Big)^2=\\Big(\\dfrac{d_1}{d_2}\\Big)^2'],

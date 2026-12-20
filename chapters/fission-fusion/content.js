@@ -42,10 +42,10 @@ export default {
     {id:'sun',title:'Fusion in the Sun',shot:'main',set:{...B,mode:'fus',rx:3,E:700},focus:['E'],
      predict:{q:'NCERT: four hydrogen nuclei end up as one helium nucleus in the Sun. The energy given out is about…',options:['26.7 MeV','17.6 MeV','200 MeV'],answer:0},
      question:'How does the Sun shine?',action:'Read Q and the energy per kg.',
-     expected:'The net result of the Sun’s reactions is 4 ¹H → ⁴He + 2e⁺ + 2ν + 26.7 MeV, at a core temperature of about 1.5 × 10⁷ K. Per kilogram, D–T fusion gives about 4 times as much as fission of ²³⁵U.',
+     expected:'The net result of the Sun’s reactions (NCERT) is 4 ¹H + 2e⁻ → ⁴He + 2ν + 6γ + 26.7 MeV, at a core temperature of about 1.5 × 10⁷ K. The two positrons made along the way meet two electrons and turn into γ-rays; that energy is part of the 26.7 MeV. Per kilogram, D–T fusion gives about 4 times as much as fission of ²³⁵U.',
      conclusion:'Stars run on fusion.',ref:FU}],
   recap:{
-    formulas:['{}^{235}\\text{U}+n\\to{}^{144}\\text{Ba}+{}^{89}\\text{Kr}+3n','Q_{\\text{fission}}\\approx200\\ \\text{MeV}','{}^2\\text{H}+{}^3\\text{H}\\to{}^4\\text{He}+n+17.6\\ \\text{MeV}','N_g=k^g','4\\,{}^1\\text{H}\\to{}^4\\text{He}+26.7\\ \\text{MeV}'],
+    formulas:['{}^{235}\\text{U}+n\\to{}^{144}\\text{Ba}+{}^{89}\\text{Kr}+3n','Q_{\\text{fission}}\\approx200\\ \\text{MeV}','{}^2\\text{H}+{}^3\\text{H}\\to{}^4\\text{He}+n+17.6\\ \\text{MeV}','N_g=k^g','4\\,{}^1\\text{H}+2e^-\\to{}^4\\text{He}+2\\nu+6\\gamma+26.7\\ \\text{MeV}'],
     points:['Fission splits a heavy nucleus; fusion joins light ones.','Both give energy because the products are more tightly bound.','Freed neutrons can cause a chain reaction.','Fusion needs the nuclei to beat their repulsion: very high temperature.','The Sun converts hydrogen into helium.'],
     mistakes:['Not balancing A and Z in a reaction.','Forgetting the incoming neutron when adding masses.','Thinking fusion gives more energy per reaction than fission (it gives more per kilogram).','Using 931.5 with masses in kg.','Saying the Sun burns hydrogen chemically.'],
     exam:['Write a fission equation and estimate its energy.','Calculate Q for a fusion reaction from masses.','Why does fusion need high temperature?','Compare fission and fusion.','Source of the Sun’s energy.']},

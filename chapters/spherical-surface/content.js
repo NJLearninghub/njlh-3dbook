@@ -40,7 +40,7 @@ export default {
      question:'What happens when R becomes infinite?',
      action:'Medium 1 is now water and medium 2 is air. Read v. Then press “Swap the two media”.',
      expected:'v = −9.0 cm: the coin seems to be only 9 cm deep. Real depth ÷ apparent depth = 12 ÷ 9 = 1.33 = n.',
-     conclusion:'With $R=\\infty$ the right side is zero: $\\dfrac{n_2}{v}=\\dfrac{n_1}{u}$, so $v=\\dfrac{n_2}{n_1}u$. From air into water this is the familiar real depth / apparent depth $=n$ (seen from directly above).'},
+     conclusion:'With $R=\\infty$ the right side is zero: $\\dfrac{n_2}{v}=\\dfrac{n_1}{u}$, so $v=\\dfrac{n_2}{n_1}u$. Here the light goes from water ($n_1=1.33$) into air ($n_2=1$), so $v=u/1.33$: the familiar real depth / apparent depth $=n$ (seen from directly above).'},
     {id:'water',title:'Water instead of glass',shot:'bench',set:{u:100,R:20,shape:'convex',n1:1,n2:1.33,h:2},focus:['n2'],caption:'Lower n₂',ref:REF,
      predict:{q:'The curved surface stays the same, but the block is water (n = 1.33) instead of glass. The image moves…',options:['farther from the surface','closer to the surface','nowhere: the shape decides v'],answer:0},
      question:'How does the refractive index change the image?',
