@@ -213,9 +213,9 @@ export function build(lab){
   function play(){const on=!lab.playing;if(on){tS=0;lab.graph.set([{key:'I',label:'I',unit:'mA',color:'acc2',range:8},{key:'phi',label:'φ',unit:'°',color:'blue',range:45}],{title:'The pointer follows the current',window:8});lab.graph.show(true)}lab.setPlaying(on)}
   const shot=(pos,target,fov,pp,pf=60)=>({pos,target,fov,drift:.015,portrait:{pos:pp,target,fov:pf}});
   return{layers:L,
-    shots:{overview:shot([6.5,8.6,10],[0,2.5,-1.6],40,[8.5,11.5,14.5]),exploded:shot([10.5,11.5,16],[0,6.4,-1.4],46,[15,17,25]),
+    shots:{overview:shot([6.5,8.6,10],[0,2.5,-1.6],40,[8.5,11.5,14.5]),exploded:shot([10.5,11.5,16],[0,6.4,-1.4],46,[20,22,33]),
       across:shot([.15,14,.6],[0,2.2,-1.8],40,[.12,11.5,.5]),gap:shot([.05,6.6,1.1],[0,2.25,0],34,[.06,8.2,1.4],44),
-      along:shot([2,4.6,9.2],[0,2.4,0],36,[2.8,6,13.5]),lamp:shot([6,11,-9],[0,4.8,4.5],44,[10,19,-17])},
+      along:shot([2,4.6,9.2],[0,2.4,0],36,[2.8,6,13.5]),lamp:shot([8.5,14,-12.5],[0,4.8,4.5],44,[13,24,-22])},
     onStep(){if(lab.playing)lab.setPlaying(false);lab.graph.show(false);psiV=0;layout();texts()},
     onParam(k){if(k==='view'&&P.view==='exploded')P.cut='none';if(k==='cut'&&P.cut!=='none')P.view='assembled';layout();texts()},
     action(id){if(id==='view'){P.view=P.view==='exploded'?'assembled':'exploded';if(P.view==='exploded')P.cut='none'}
