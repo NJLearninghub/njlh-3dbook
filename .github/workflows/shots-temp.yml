@@ -1,0 +1,24 @@
+# TEMPORARY (removed before going live): screenshots of the moving coil galvanometer lab for a visual check.
+name: Lab screenshots (temporary)
+on:
+  push:
+    branches: [claude/project-thread-3qkks4]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm i --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - run: node .github/shots-temp/shots.mjs moving-coil-galvanometer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots/

@@ -1102,6 +1102,31 @@
       "engine": true
     },
     {
+      "slug": "moving-coil-galvanometer",
+      "title": "Inside a Moving Coil Galvanometer",
+      "subject": "physics",
+      "class": 12,
+      "ncertChapter": {
+        "number": 4,
+        "title": "Moving Charges and Magnetism"
+      },
+      "question": "What is inside a moving coil galvanometer, and why does every part have the shape it has?",
+      "steps": [
+        "Look inside",
+        "Take it apart",
+        "The radial field",
+        "Mind the gap",
+        "The coil goes round the core",
+        "Deflection and the springs",
+        "Why not a plain magnet?",
+        "Pointer or suspension?"
+      ],
+      "path": "chapters/moving-coil-galvanometer/",
+      "cover": null,
+      "status": "live",
+      "engine": true
+    },
+    {
       "slug": "galvanometer-conversion",
       "title": "Galvanometer to Ammeter and Voltmeter",
       "subject": "physics",
