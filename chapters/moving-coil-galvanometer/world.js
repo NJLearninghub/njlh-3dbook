@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import {ink,fill,label,line,arrow,canvasTex,COL} from '../../engine/sketch.js';
 import {coneMarkers} from '../../engine/em.js';
 import * as M from './model.js';
-const S=.12,Y0=18,LIFT=14,YC=.5,G=M.GEO,D2R=Math.PI/180;
+const S=.12,Y0=18,LIFT=20,YC=.5,G=M.GEO,D2R=Math.PI/180;
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 // ---- 2D helpers (shape coordinates are (x, z) in mm; extruded up the y axis)
 const arcPts=(r,a0,a1,n,cx=0,cz=0)=>{const o=[];for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*D2R;o.push([cx+r*Math.cos(a),cz+r*Math.sin(a)])}return o};
@@ -43,8 +43,8 @@ export function build(lab){
   const gMag=part('magnet'),gPoleR=part('poles radial'),gPoleU=part('poles flat'),gSup=part('core support'),gCore=part('core'),
     gCoil=part('coil'),gPtr=part('pointer'),gSprT=part('top spring'),gSprB=part('bottom spring'),gBrT=part('top bridge'),gBrB=part('bottom bridge'),
     gDial=part('scale'),gSusp=part('suspension'),gField=part('field radial'),gFieldU=part('field uniform');
-  gCore.userData.out.set(0,0,26);gCoil.userData.out.set(0,24,0);gPtr.userData.out.set(0,33,0);gSprT.userData.out.set(0,30,0);gBrT.userData.out.set(0,40,0);
-  gSprB.userData.out.set(0,-9,0);gBrB.userData.out.set(0,-14,0);
+  gCore.userData.out.set(0,0,28);gCoil.userData.out.set(0,28,0);gPtr.userData.out.set(0,44,0);gSprT.userData.out.set(0,37,0);gBrT.userData.out.set(0,54,0);
+  gSprB.userData.out.set(0,-12,0);gBrB.userData.out.set(0,-20,0);
   const SEC=[];   // section outlines for the cut faces: {pts, y0, y1, col, frame:'stator'|'coil', grp, tag}
   function prism(grp,pts,y0,y1,mat,col,{tag=null,only=null,frame='stator',thr=30,edges=true}={}){const g=new THREE.ExtrudeGeometry(shapeOf(pts),{depth:y1-y0,bevelEnabled:false,curveSegments:1});
     g.rotateX(Math.PI/2);g.translate(0,y1,0);const m=ink(g,{mat,thr,edges});grp.add(m);if(col!=null)SEC.push({pts,y0,y1,col,frame,grp,tag,only});return m}
@@ -213,9 +213,9 @@ export function build(lab){
   function play(){const on=!lab.playing;if(on){tS=0;lab.graph.set([{key:'I',label:'I',unit:'mA',color:'acc2',range:8},{key:'phi',label:'φ',unit:'°',color:'blue',range:45}],{title:'The pointer follows the current',window:8});lab.graph.show(true)}lab.setPlaying(on)}
   const shot=(pos,target,fov,pp,pf=60)=>({pos,target,fov,drift:.015,portrait:{pos:pp,target,fov:pf}});
   return{layers:L,
-    shots:{overview:shot([6.5,8.6,10],[0,2.5,-1.6],40,[8.5,11.5,14.5]),exploded:shot([10,10.5,15],[0,5.6,-1.4],44,[13,14,21]),
-      across:shot([.15,14,.6],[0,2.2,-1.8],40,[.2,19,.9]),gap:shot([.05,6.6,1.1],[0,2.25,0],34,[.06,8.2,1.4],44),
-      along:shot([2,4.6,9.2],[0,2.4,0],36,[2.8,6,13.5]),lamp:shot([6,11,-9],[0,4.8,4.5],44,[8,15,-13])},
+    shots:{overview:shot([6.5,8.6,10],[0,2.5,-1.6],40,[8.5,11.5,14.5]),exploded:shot([10.5,11.5,16],[0,6.4,-1.4],46,[15,17,25]),
+      across:shot([.15,14,.6],[0,2.2,-1.8],40,[.12,11.5,.5]),gap:shot([.05,6.6,1.1],[0,2.25,0],34,[.06,8.2,1.4],44),
+      along:shot([2,4.6,9.2],[0,2.4,0],36,[2.8,6,13.5]),lamp:shot([6,11,-9],[0,4.8,4.5],44,[10,19,-17])},
     onStep(){if(lab.playing)lab.setPlaying(false);lab.graph.show(false);psiV=0;layout();texts()},
     onParam(k){if(k==='view'&&P.view==='exploded')P.cut='none';if(k==='cut'&&P.cut!=='none')P.view='assembled';layout();texts()},
     action(id){if(id==='view'){P.view=P.view==='exploded'?'assembled':'exploded';if(P.view==='exploded')P.cut='none'}
