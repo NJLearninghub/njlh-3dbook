@@ -53,8 +53,8 @@ export default {
      predict:{q:'The top of a spring (natural frequency 2.0 Hz) is shaken gently, 1 cm each way. The mass swings most when the shaking is at…',options:['1 Hz','2 Hz','4 Hz'],answer:1},
      question:'Why do small pushes at the right moments build a big swing?',action:'Press ▶ Go. Wait for the swing to settle, then drag f_drive. The board shows the swing size against the shaking frequency.',
      expected:'Each push arrives in step with the motion when f_drive matches f₀ = 2.0 Hz, so energy keeps adding until friction removes it as fast: here the 1 cm shake builds a 12.6 cm swing. Shaken slowly, the mass just follows (1 cm); shaken fast, it hardly moves.',
-     conclusion:'Forced oscillations: the steady amplitude peaks when the driving frequency equals the natural frequency (resonance). Damping limits the peak. (From memory: the rationalised NCERT may treat this only briefly; please check.)',
-     ref:R+' · Forced oscillations and resonance'}],
+     conclusion:'Forced oscillations: the steady amplitude peaks when the driving frequency matches the natural frequency (resonance). Damping limits the peak and moves it very slightly below $f_0$; with light damping like this the two are practically equal.',
+     ref:R+' · Forced oscillations and resonance (beyond the rationalised NCERT; still asked in JEE · NEET)'}],
   recap:{
     formulas:['T=2\\pi\\sqrt{m/k}=2\\pi\\sqrt{\\Delta l/g}','\\dfrac1{k_s}=\\dfrac1{k_1}+\\dfrac1{k_2},\\quad k_p=k_1+k_2','T=2\\pi\\sqrt{L/g}','g_{\\rm eff}=g+a\\ (\\text{lift accelerating up})','T\\approx2\\pi\\sqrt{L/g}\\,(1+\\theta_0^2/16)'],
     points:['Spring period depends on m and k only.','Gravity shifts a hanging spring’s resting point, not its period.','Series springs are softer; parallel springs are stiffer.','Pendulum period depends on L and g only, for small swings.','Resonance: biggest response when driven at the natural frequency.'],
