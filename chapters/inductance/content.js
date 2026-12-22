@@ -25,7 +25,7 @@ export default {
     {id:'recip',title:'Both ways the same',shot:'mutual',set:{...D,part:'mutual',N1:200,A1:3,who:'inner'},auto:'ramp',focus:['N1'],
      predict:{q:'Swap the coils: now the inner coil carries the changing current. The emf in the outer solenoid is…',options:['the same M dI/dt','bigger','smaller'],answer:0},
      question:'Does it matter which coil carries the current?',action:'Press “Swap the coils” and change the current again. Compare M.',
-     expected:'M12 = M21. The inner coil’s field lives inside it, and all of it passes through every turn of the outer solenoid along that length, giving the same flux linkage per ampere. So the same rate of change gives the same emf either way.',
+     expected:'M12 = M21. This is true for any two coils, whatever their shapes (reciprocity), not just for this pair. Here one way is easy to work out: the long outer solenoid’s uniform field threads every turn of the inner coil, so M = μ0 n2 N1 A1. The other way, the short inner coil’s field spreads out and is hard to follow, yet its flux through the outer turns comes to the same M. So the same rate of change gives the same emf either way.',
      conclusion:'$M_{12}=M_{21}=M$.',ref:C6+' · Mutual inductance'},
     {id:'loops',title:'Two loops in one plane',shot:'loops',set:{...D,part:'loops'},focus:['r1','r2'],
      predict:{q:'A small loop (radius r1) sits at the centre of a big loop (radius r2 ≫ r1). Their mutual inductance is about…',options:['μ0πr1²/2r2','μ0πr2²/2r1','μ0r1/2'],answer:0},

@@ -47,7 +47,7 @@ export function build(lab){
     else{const r=M.rx(P),d=M.contact(r),ub=M.barrier(r),pts=[];for(let k=0;k<=160;k++){const x=d+(RM-d)*k/160;pts.push(V(hx(x),hy(M.KE2*r.Z[0]*r.Z[1]/x)))}curve.setPts(pts);
       well.setPts([V(hx(d),hy(ub)),V(hx(d),GY)]);barL.setText(`barrier ${M.fmt(ub*1000)} keV at ${M.fmt(d)} fm`);barL.position.set(hx(d)+1.5,hy(ub)+.25,0);
       const E=P.E/1000,rt=M.fuses(P)?d:M.turn(r,P.E);kin.setPts([V(hx(Math.min(RM,rt)),hy(E)),V(GX+GW,hy(E))]);kinL.setText(`collision energy ${M.fmt(P.E)} keV`);kinL.position.set(GX+GW-1.3,hy(E)+.22,0);
-      eqU.setText(`${r.eq} + ${M.fmt(M.Q(r))} MeV`);sc.setText(r.id==='sun'?'shown: the first step, two protons meeting':'');
+      eqU.setText(`${r.eq} + ${M.fmt(M.Q(r))} MeV`);sc.setText(r.id==='sun'?'the Sun, overall · shown: the first step, two protons meeting':'');
       const names={H1:'¹H',H2:'²H',H3:'³H'};a1L.setText(names[r.in[0]]);a2L.setText(names[r.in[1]]);
       A1.scale.setScalar(Math.cbrt(r.A[0])/Math.cbrt(2));A2.scale.setScalar(Math.cbrt(r.A[1])/Math.cbrt(3))}
     lab.state={};move()}

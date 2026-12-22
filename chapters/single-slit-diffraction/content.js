@@ -7,7 +7,7 @@ const B={lam:500,a:.2,D:1,yp:0,two:0,d:1,span:5};
 export default {
   slug:'single-slit-diffraction', title:'Diffraction at a Single Slit', subject:'physics', class:12, stage:'paper',
   ncert:{chapter:10,chapterTitle:'Wave Optics',ref:DF},
-  question:'Light goes through one narrow slit. Why is there a dark band where the slit’s own light should land?',
+  question:'Light goes through one narrow slit. Why does the screen show a wide bright centre with dark bands on each side, instead of a sharp image of the slit?',
   steps:[
     {id:'spread',title:'Light bends round the edges',shot:'main',set:{...B,a:.4},auto:'go',focus:['a'],caption:'One slit, a plane wave, a screen',
      predict:{q:'You make the slit narrower. The bright patch on the screen gets…',options:['wider','narrower','no change'],answer:0},

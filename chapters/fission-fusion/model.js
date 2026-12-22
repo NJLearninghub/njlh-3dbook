@@ -3,7 +3,9 @@
 //   Chain reaction: if k of the neutrons from each fission go on to cause another, generation g has k^g fissions.
 //   k < 1 dies out, k = 1 is steady (a reactor), k > 1 grows fast. (Chain-reaction and reactor detail is JEE/NEET material.)
 // Fusion: Q from atomic masses (u), 1 u = 931.5 MeV:
-//   ²H + ³H → ⁴He + n (17.59 MeV), ²H + ²H → ³He + n (3.27 MeV), ²H + ²H → ³H + ¹H (4.03 MeV), overall in the Sun 4 ¹H → ⁴He (26.7 MeV).
+//   ²H + ³H → ⁴He + n (17.59 MeV), ²H + ²H → ³He + n (3.27 MeV), ²H + ²H → ³H + ¹H (4.03 MeV), overall in the Sun 4 ¹H + 2e⁻ → ⁴He + 2ν + 6γ (26.7 MeV, NCERT's form).
+//   Atomic masses already carry the electrons: 4 M(¹H) − M(⁴He) equals 4m_p + 2m_e − m_α, so they give this 26.7 MeV.
+//   Written with the 2 positrons left as products (4 ¹H → ⁴He + 2e⁺ + 2ν), the energy would be 4m_e c² ≈ 2.04 MeV less, about 24.7 MeV.
 //   The nuclei must first come close against their repulsion. Barrier at touching: U = 1.44 Z1 Z2/(R1 + R2) MeV, R = 1.2 A^(1/3) fm.
 //   Rough temperature at which the average energy (3/2)kT equals U: T = 2U/(3k). Real fusion starts far lower (Sun's core 1.5 × 10⁷ K)
 //   because of the fastest particles and quantum tunnelling.
@@ -14,7 +16,7 @@ export const RX=[
   {id:'DT',eq:'²H + ³H → ⁴He + n',in:['H2','H3'],out:['He4','n'],Z:[1,1],A:[2,3]},
   {id:'DDn',eq:'²H + ²H → ³He + n',in:['H2','H2'],out:['He3','n'],Z:[1,1],A:[2,2]},
   {id:'DDp',eq:'²H + ²H → ³H + ¹H',in:['H2','H2'],out:['H3','H1'],Z:[1,1],A:[2,2]},
-  {id:'sun',eq:'4 ¹H → ⁴He + 2e⁺ + 2ν (Sun, overall)',in:['H1','H1','H1','H1'],out:['He4'],Z:[1,1],A:[1,1]}];
+  {id:'sun',eq:'4 ¹H + 2e⁻ → ⁴He + 2ν + 6γ',in:['H1','H1','H1','H1'],out:['He4'],Z:[1,1],A:[1,1]}];
 export const QFIS=200;// MeV per fission, NCERT
 export const defaults={mode:'fis',k:2,g:10,rx:0,E:200};// E: collision energy in keV
 export const rx=p=>RX[p.rx|0];

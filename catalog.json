@@ -1693,7 +1693,7 @@
         "number": 10,
         "title": "Wave Optics"
       },
-      "question": "Light goes through one narrow slit. Why is there a dark band where the slit’s own light should land?",
+      "question": "Light goes through one narrow slit. Why does the screen show a wide bright centre with dark bands on each side, instead of a sharp image of the slit?",
       "steps": [
         "Light bends round the edges",
         "The first dark point",
@@ -2430,30 +2430,6 @@
       ],
       "path": "chapters/bayes-theorem/",
       "cover": "covers/bayes-theorem.jpg",
-      "status": "live",
-      "engine": true
-    },
-    {
-      "slug": "dc-motor",
-      "title": "The DC Motor: Why the Coil Keeps Turning",
-      "subject": "physics",
-      "class": 10,
-      "ncertChapter": {
-        "number": 12,
-        "title": "Magnetic Effects of Electric Current"
-      },
-      "question": "A current-carrying coil in a magnetic field only rocks to a stop. What turns it into a motor that spins?",
-      "steps": [
-        "A wire in a field feels a push",
-        "Two forces make a turning couple",
-        "Plain rings: it only rocks",
-        "The split ring keeps it turning",
-        "Torque that pulses, speed that settles",
-        "What makes it stronger",
-        "The dead spot, and why real motors have many coils"
-      ],
-      "path": "chapters/dc-motor/",
-      "cover": null,
       "status": "live",
       "engine": true
     }

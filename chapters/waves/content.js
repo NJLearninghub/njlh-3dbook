@@ -46,7 +46,7 @@ export default {
      predict:{q:'Open both ends of the same 0.5 m pipe. Its lowest note becomes…',options:['half (86 Hz)','the same (171 Hz)','double (343 Hz)'],answer:2},
      question:'What changes when both ends are open?',action:'Press ▶ Go. Step the mode up, then warm the air with θ.',
      expected:'Now both ends are antinodes, so half a wavelength fits: f₁ = v/2L = 343 Hz, twice the closed pipe, and every harmonic is allowed. Warmer air carries sound faster (v ≈ 331√(1 + θ/273) m/s), so a flute goes slightly sharp on a hot day.',
-     conclusion:'Open at both ends: $f_n=\\dfrac{nv}{2L}$, all harmonics. Same length: open pipe’s fundamental is twice the closed pipe’s. (From memory: 331 m/s at 0 °C; please check the value your book uses.)',
+     conclusion:'Open at both ends: $f_n=\\dfrac{nv}{2L}$, all harmonics. Same length: open pipe’s fundamental is twice the closed pipe’s. The speed of sound in dry air is about 331 m/s at 0 °C and 343 m/s at 20 °C.',
      ref:R+' · Standing waves in an open pipe; speed of sound'},
     {id:'beats',title:'Beats: two forks, one wobbling sound',shot:'beats',mode:'ideal',set:{sys:'beats',f1:256,f2:260,graph:true,slow:false},auto:'go',focus:['f2'],
      predict:{q:'Tuning forks of 256 Hz and 260 Hz sound together. The loudness rises and falls…',options:['2 times a second','4 times a second','516 times a second'],answer:1},
