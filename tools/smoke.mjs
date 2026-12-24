@@ -129,7 +129,7 @@ async function runLab(browser,slug,view){
         document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));if(shown())return'Escape did not close the pop-up';
         if(kind==='quiz'&&!Q('#quiz').classList.contains('show'))return'Escape closed the quick check as well as the pop-up';return''},t);
       if(after)once('wrong-answer pop-up',after)}
-    if(fbList.length)await page.evaluate(()=>{window.__lab.lab.ui.closeModal();localStorage.clear()});
+    if(fbList.length){await page.evaluate(()=>{window.__lab.lab.ui.closeModal();localStorage.clear()});console.log(`    ${slug} (${view.name}): tried ${fbList.length} wrong-answer pop-ups`)}
   }catch(e){once('test error',e.message)}
   finally{await ctx.close()}}
 

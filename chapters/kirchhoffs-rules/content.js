@@ -26,7 +26,7 @@ const W={
     {idea:'Took the plain average of 1.5 V and 2.0 V.',tempting:'Halfway feels fair for two cells side by side.',
       physics:'It is an average weighted by the other cell’s internal resistance: (ε₁r₂ + ε₂r₁)/(r₁ + r₂) = (0.45 + 0.40)/0.5 = 1.7 V. The plain average is right only when r₁ = r₂.'}],
   network:[{idea:'Every cell pushes current out of its + terminal.',tempting:'That is what a cell does in a simple circuit on its own.',
-      physics:'The 12 V cell holds the junction at 8 V (1.33 A × 6 Ω), more than the 6 V cell’s emf. So current flows into the 6 V cell’s + terminal: I₂ = −0.67 A, and it is being charged.'},null,
+      physics:'The junction sits at 8 V (1.33 A × 6 Ω), more than the 6 V cell’s emf of 6 V. So current flows into the 6 V cell’s + terminal: I₂ = −0.67 A, and it is being charged.'},null,
     {idea:'The weaker cell just sits idle next to the stronger one.',tempting:'It feels as if the bigger battery takes over and the small one switches off.',
       physics:'A cell carries no current only if the voltage across it equals its emf. The junction is at 8 V, not 6 V, so (8 − 6)/3 = 0.67 A flows into it. Set R = 2 Ω: only there is I₂ zero.'}]};
 const WQ=[

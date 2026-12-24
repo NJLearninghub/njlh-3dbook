@@ -42,7 +42,7 @@ const WQ=[
       physics:'The core is fixed and does not drive the coil. How far the coil turns is set by φ = (NAB/k) I. The core’s job is the field: with the concave poles it makes B radial and, being iron, stronger in the narrow gap.'},null,
     {idea:'The iron core is part of the circuit and lowers the resistance.',tempting:'Iron is a metal, and metals conduct.',
       physics:'No current goes through the core; it is not connected to the coil. The coil’s resistance comes from its copper wire. The core shapes the magnetic field, not the circuit.'},
-    {idea:'The core is what stops the coil swinging.',tempting:'Damping is real in a galvanometer, and the NCERT eddy-current section says a fixed metal core can help damp the coil.',
+    {idea:'The core is what stops the coil swinging.',tempting:'Damping is real, and NCERT’s eddy-current section mentions galvanometers whose fixed metal core damps the coil.',
       physics:'Damping helps, but it is not what this soft-iron core is for. Its main job, the board answer, is to make the field radial and strong in the gap. In this lab the damping comes from eddy currents in the aluminium former.'}],
   [{idea:'Use τ = NIAB sin θ with the deflection as θ.',tempting:'τ = NIAB sin θ is the formula for a loop in a uniform field.',
       physics:'There θ is the angle between B and the coil’s normal. In a radial field B always lies in the coil’s plane, so θ = 90° and sin θ = 1 at every deflection. With sin φ the coil could never start turning.'},
