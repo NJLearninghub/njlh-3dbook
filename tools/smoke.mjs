@@ -98,6 +98,38 @@ async function runLab(browser,slug,view){
       await page.evaluate(()=>document.getElementById('bLabels')?.click());await settle(page,30);await page.evaluate(()=>document.getElementById('bLabels')?.click())}
     where='recap';await page.evaluate(()=>window.__lab.lab.ui.openRecap());await settle(page,60);await scan();
     where='quiz';await page.evaluate(()=>window.__lab.lab.content.quiz?.length&&window.__lab.lab.ui.openQuiz());await settle(page,60);await scan();
+    // wrong-answer pop-ups (engine/feedback.js): every wrong option of every prediction and quick-check question opens its own card,
+    // the card fits on the screen, has no broken values, and closes again (Got it, “Why not that one?”, Escape)
+    const fbList=await page.evaluate(()=>{const c=window.__lab.lab.content,L=[];
+      c.steps.forEach((s,i)=>{const P=s.predict;if(!Array.isArray(P?.wrong))return;const multi=Array.isArray(P.answer);
+        P.options.forEach((_,j)=>{if(multi?!P.answer.includes(j):j!==P.answer)L.push({kind:multi?'multi':'pred',i,j})})});
+      (c.quiz||[]).forEach((q,i)=>{if(Array.isArray(q.wrong))q.options.forEach((_,j)=>{if(j!==q.answer)L.push({kind:'quiz',i,j})})});return L});
+    for(const t of fbList){where=`${t.kind==='quiz'?'quiz '+(t.i+1):'step '+(t.i+1)} wrong option ${t.j+1}`;
+      const res=await page.evaluate(({kind,i,j})=>{const lab=window.__lab.lab,c=lab.content,Q=document.querySelector.bind(document);
+        const norm=s=>String(s).replace(/<[^>]*>|\$|_|\{|\}|\\[a-z]+|\s/g,'');
+        const shown=()=>{const f=Q('#fb');return!!f&&f.classList.contains('show')};
+        if(kind==='quiz'){lab.ui.openQuiz();Q(`.qq[data-q="${i}"] [data-o="${j}"]`).click()}
+        else{const K='njlh3d:progress:v1',o=JSON.parse(localStorage.getItem(K)||'{}');if(o[c.slug]?.pred)delete o[c.slug].pred[i];localStorage.setItem(K,JSON.stringify(o));
+          lab.ui.closeModal();window.__lab.go(i);lab.ui.showStep(i);
+          if(kind==='pred')Q(`#stepBody [data-p="${j}"]`).click();else{Q(`#stepBody [data-m="${j}"]`).click();Q('#stepBody [data-check]').click()}}
+        const item=kind==='quiz'?c.quiz[i]:c.steps[i].predict,e=item.wrong[j];
+        if(!shown())return{err:'picking it did not open the pop-up'};
+        if(!norm(Q('#fb').textContent).includes(norm(e.idea).slice(0,24)))return{err:'the pop-up does not show this option’s feedback'};
+        const r=Q('#fb .box').getBoundingClientRect(),ok=Q('#fbOk').getBoundingClientRect();
+        if(r.top<-1||r.bottom>innerHeight+1||r.left<-1||r.right>innerWidth+1)return{err:`the pop-up does not fit the screen (${Math.round(r.top)}–${Math.round(r.bottom)} of ${innerHeight})`};
+        if(!ok.height)return{err:'the pop-up has no Got it button'};
+        return{ok:true}},t);
+      if(res.err){once('wrong-answer pop-up',res.err);continue}
+      await settle(page,30);await scan();
+      const after=await page.evaluate(({kind,i})=>{const Q=document.querySelector.bind(document),shown=()=>Q('#fb').classList.contains('show');
+        Q('#fbOk').click();if(shown())return'Got it did not close the pop-up';
+        if(kind==='quiz'&&!Q('#quiz').classList.contains('show'))return'closing the pop-up also closed the quick check';
+        const w=kind==='quiz'?Q(`.qq[data-q="${i}"] [data-whynot]`):Q('#stepBody [data-why]');if(!w)return'no “Why not that one?” link after a wrong pick';
+        w.click();if(!shown())return'“Why not that one?” did not reopen the pop-up';
+        document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));if(shown())return'Escape did not close the pop-up';
+        if(kind==='quiz'&&!Q('#quiz').classList.contains('show'))return'Escape closed the quick check as well as the pop-up';return''},t);
+      if(after)once('wrong-answer pop-up',after)}
+    if(fbList.length)await page.evaluate(()=>{window.__lab.lab.ui.closeModal();localStorage.clear()});
   }catch(e){once('test error',e.message)}
   finally{await ctx.close()}}
 

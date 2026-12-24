@@ -150,3 +150,16 @@ body.present #fig i{font-size:17px}
 #stepBody,#console{min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 @media(max-width:999px){#stepBody,#console{flex:1 1 auto}#card:not(.ctl) #console,#card.ctl #stepBody,#cardBody>hr.soft{display:none}}
 @media(min-width:1000px){#tabs{display:none}#stepBody{flex:1 1 auto}#console{flex:0 1 auto;max-height:46vh}#cardBody>hr.soft{flex:none}}
+
+/* ---- wrong-answer pop-up (engine/feedback.js): a centred card on laptops, a bottom sheet on phones ---- */
+#fb{position:fixed;inset:0;z-index:9;display:none;place-items:center;background:rgba(0,0,0,.3);padding:16px}
+#fb.show{display:grid}
+#fb .box{width:min(480px,100%);max-height:80vh;overflow:auto;padding:16px 18px;border-top:4px solid var(--bad)}
+#fb .fbi{margin:8px 0 10px}#fb .fbi+.fbi{border-top:1px solid var(--glassB);padding-top:10px}
+#fb .fbc{font-size:13px;color:var(--muted)}#fb .fbc b{color:var(--txt);font-weight:600}
+#fb .fbidea{font-weight:600;margin:6px 0 4px;font-size:15px}
+#fb p{margin:5px 0;font-size:14px;line-height:1.45}
+#fb .k{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+#fb .btns{justify-content:flex-end;margin-top:8px}
+button.whynot{font:inherit;font-size:12.5px;background:none;border:0;padding:0 0 0 4px;color:var(--acc);text-decoration:underline;cursor:pointer}
+@media(max-width:600px){#fb{place-items:end center;padding:0}#fb .box{width:100%;max-height:78vh;border-radius:20px 20px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}}

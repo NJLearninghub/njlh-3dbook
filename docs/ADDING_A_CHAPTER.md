@@ -22,6 +22,7 @@ Each chapter is a folder in `chapters/<slug>/` with six small files. The shared 
  focus:['u'],        // sliders to highlight
  predict:{q,options:[…],answer}}  // optional: student commits to a prediction; "What to expect" stays blurred until then
 ```
+Wrong-answer pop-ups (optional, `engine/feedback.js`): add `wrong:[…]` to a `predict` or quiz item, one entry per option in the same order, `null` on the right answer. Each entry is `{idea, tempting, physics}`: the misconception in plain words, why it feels right, and the physics that rules it out, tied to what the lab shows (limits: 110, 170 and 300 characters, for phones). On a multi-select predict an entry on a right option is optional and shows when the student leaves it out (`{idea, physics}`). Once a lab has any `wrong`, `tools/check.mjs` requires it on every predict and quiz item, and `tools/smoke.mjs` opens every pop-up in a browser.
 Also in `content.js`: `recap:{formulas:[latex…],points:[…],mistakes:[…],exam:[…]}` (shown after the last step, from the menu, or with R) and quiz `tag` (NCERT-type · Board-style · JEE-style · NEET-style · GUJCET-style; never claim a real past-paper year unless checked).
 Aim for 5–8 steps: observe → isolate a variable → predict → measure → special case → real world.
 

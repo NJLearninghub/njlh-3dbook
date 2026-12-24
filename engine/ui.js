@@ -2,6 +2,7 @@
 import * as progress from './progress.js';
 import {showLabels} from './sketch.js';
 import {subs,plain} from './text.js';
+import {cardsFor,openFeedback} from './feedback.js';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>subs(String(s??''));
 const ICON={menu:'M4 7h16M4 12h12M4 17h16',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',play:'M8 5l11 7-11 7z',pause:'M7 5h3v14H7zM14 5h3v14h-3z',
@@ -62,22 +63,23 @@ export class UI{
     const multiHTML=()=>`<div class="opts multi">${P.options.map((o,j)=>{o=subs(o);const on=mDone?mArr.includes(j):mSel.has(j),ans=P.answer.includes(j);
         const cls=!mDone?(on?' on':''):picked===-1?(ans?' ok':''):on?(ans?' ok':' no'):(ans?' miss':'');
         return`<button class="pill${cls}" data-m="${j}" aria-pressed="${on}" ${mDone?'disabled':''}>${mDone&&picked!==-1&&on?(ans?'✓ ':'✗ '):''}${o}</button>`}).join('')}</div>
-${mDone?`<p class="note">${picked===-1?'Prediction skipped. The green ones are the answer.':mRight?'✓ Exactly right. Now check it in the lab.':'Not quite. Green: right. Red: does not belong. Dashed: you missed it.'}${P.why?' '+esc(P.why):''}</p>`
+${mDone?`<p class="note">${picked===-1?'Prediction skipped. The green ones are the answer.':mRight?'✓ Exactly right. Now check it in the lab.':'Not quite. Green: right. Red: does not belong. Dashed: you missed it.'}${P.why?' '+esc(P.why):''}${cardsFor(P,picked).length?' <button class="whynot" data-why="1">Why?</button>':''}</p>`
       :`<div class="btns"><button class="pill on" data-check="1">Check</button><button class="skip" data-skip="1">show me anyway</button></div>`}`;
     $('#stepBody').innerHTML=`<div class="sec q"><div class="k">Question</div><p>${esc(s.question)}</p></div>
 ${P?`<div class="sec pred"><div class="k">${multi?'Draw it first':'Predict first'}</div>${P.q?`<p>${esc(P.q)}</p>`:''}${multi?multiHTML():`<div class="opts">${P.options.map(subs).map((o,j)=>`<button class="pill${picked===j?(j===P.answer?' ok':' no'):''}${picked!==undefined&&j===P.answer?' ok':''}" data-p="${j}" ${picked!==undefined?'disabled':''}>${o}</button>`).join('')}</div>
-${picked!==undefined?`<p class="note">${picked===-1?'Prediction skipped.':picked===P.answer?'✓ Good prediction. Now check it in the lab.':'Not quite. Watch the lab closely and see why.'}${P.why?' '+esc(P.why):''}</p>`:`<button class="skip" data-skip="1">show me anyway</button>`}`}</div>`:''}
+${picked!==undefined?`<p class="note">${picked===-1?'Prediction skipped.':picked===P.answer?'✓ Good prediction. Now check it in the lab.':'Not quite. Watch the lab closely and see why.'}${P.why?' '+esc(P.why):''}${cardsFor(P,picked).length?' <button class="whynot" data-why="1">Why not that one?</button>':''}</p>`:`<button class="skip" data-skip="1">show me anyway</button>`}`}</div>`:''}
 <div class="sec"><div class="k">Do this</div>${esc(s.action)}</div>
 <div class="reveal${locked?' locked':''}">
 ${s.expected?`<div class="sec"><div class="k">What to expect</div>${esc(s.expected)}</div>`:''}
 ${s.conclusion?`<details class="concl sec"><summary>Conclusion</summary><div>${esc(s.conclusion)}</div></details>`:''}
 ${s.math?`<div class="f">${s.math}</div>`:''}</div>${ref?`<span class="ref">📖 ${esc(ref)}</span>`:''}`;
     renderMath($('#stepBody'));
-    $('#stepBody').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{progress.markPred(c.slug,i,+b.dataset.p);this.lab.beep(+b.dataset.p===P.answer?880:300,.1);this.showStep(i)});
+    $('#stepBody').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{progress.markPred(c.slug,i,+b.dataset.p);this.lab.beep(+b.dataset.p===P.answer?880:300,.1);this.showStep(i);openFeedback(cardsFor(P,+b.dataset.p))});
+    const wy=$('#stepBody [data-why]');if(wy)wy.onclick=()=>openFeedback(cardsFor(P,progress.get(c.slug).pred?.[i]));
     const sk=$('#stepBody [data-skip]');if(sk)sk.onclick=()=>{progress.markPred(c.slug,i,-1);this.showStep(i)};
     $('#stepBody').querySelectorAll('[data-m]:not([disabled])').forEach(b=>b.onclick=()=>{const j=+b.dataset.m;if(!this.mSel||this.mSel.i!==i)this.mSel={i,set:new Set()};const S=this.mSel.set;S.has(j)?S.delete(j):S.add(j);b.classList.toggle('on',S.has(j));b.setAttribute('aria-pressed',S.has(j))});
     const ck=$('#stepBody [data-check]');if(ck)ck.onclick=()=>{const S=[...(this.mSel?.i===i?this.mSel.set:[])].sort((a,b)=>a-b);progress.markPred(c.slug,i,S);this.mSel=null;
-      const ok=S.length===P.answer.length&&P.answer.every(j=>S.includes(j));this.lab.beep(ok?880:300,.1);this.showStep(i)};
+      const ok=S.length===P.answer.length&&P.answer.every(j=>S.includes(j));this.lab.beep(ok?880:300,.1);this.showStep(i);if(!ok)openFeedback(cardsFor(P,S))};
     // let the world hide what the student is predicting (e.g. force arrows) until they commit
     this.lab.locked=!!locked;this.lab.world?.onLock?.(this.lab.locked,this.lab);
     // the student's own answer can be drawn on the figure beside the real result
@@ -133,6 +135,8 @@ ${c.ncert?.ref?`<span class="ref">📖 ${esc(c.ncert.ref)}</span>`:''}
     box.innerHTML=`<div class="mh"><b>Quick check · ${esc(c.title)}</b><button class="pill" id="qClose" aria-label="Close">✕</button></div>`+
       Q.map((q,i)=>`<div class="qq" data-q="${i}"><b>${i+1}.</b> ${q.tag?`<span class="tag">${q.tag}</span> `:''}${subs(q.q)}<div class="opts">${q.options.map((o,j)=>`<button class="pill" data-o="${j}">${subs(o)}</button>`).join('')}</div>${q.why?`<div class="why">${subs(q.why)}</div>`:''}</div>`).join('')+`<div id="qScore" style="font-weight:600;margin-top:8px"></div>`;
     renderMath(box);$('#quiz').classList.add('show');$('#qClose').onclick=()=>this.closeModal();
-    box.querySelectorAll('.qq').forEach(d=>d.onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const qi=+d.dataset.q;if(qi in ans)return;const ok=+b.dataset.o===Q[qi].answer;ans[qi]=ok;
+    const fbc={};// wrong-answer pop-up cards per question, kept for “Why not that one?”
+    box.querySelectorAll('.qq').forEach(d=>d.onclick=e=>{if(e.target.closest('[data-whynot]')){openFeedback(fbc[+d.dataset.q]);return}const b=e.target.closest('[data-o]');if(!b)return;const qi=+d.dataset.q;if(qi in ans)return;const ok=+b.dataset.o===Q[qi].answer;ans[qi]=ok;
       b.classList.add(ok?'ok':'no');if(!ok)d.querySelectorAll('[data-o]')[Q[qi].answer].classList.add('ok');d.classList.add('done');this.lab.beep(ok?880:200,.12);
+      if(!ok){const cards=cardsFor(Q[qi],+b.dataset.o);if(cards.length){fbc[qi]=cards;d.querySelector('.opts').insertAdjacentHTML('afterend','<button class="whynot" data-whynot="1">Why not that one?</button>');openFeedback(cards)}}
       const n=Object.keys(ans).length;if(n===Q.length){const s=Object.values(ans).filter(Boolean).length;$('#qScore').innerHTML=`Score: ${s} / ${Q.length} <button class="pill" id="qAgain">↺ Try again</button>`;progress.markQuiz(c.slug,s,Q.length);$('#qAgain').onclick=()=>this.openQuiz()}})}}
