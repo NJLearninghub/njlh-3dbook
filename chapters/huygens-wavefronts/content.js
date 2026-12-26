@@ -93,7 +93,7 @@ export default {
     {id:'refr',title:'Refraction into a denser medium',shot:'main',set:{...B,i:35,tau:0},auto:'go',focus:['i'],
      predict:{q:'Light goes from air into water (slower). The refracted ray bends…',options:['towards the normal','away from the normal','not at all'],answer:0,wrong:W['refr']},
      question:'Why does the wave turn?',action:'Watch the green wavefront form as the wave runs from A to C.',
-     expected:'While B covers BC = v₁τ in air, the wavelet from A grows only to AE = v₂τ in water, which is shorter. So the new wavefront tilts and the ray bends towards the normal: r = 25.6° for i = 35°.',
+     expected:'While B covers BC = v₁τ in air, the wavelet from A grows only to AE = v₂τ in water, which is shorter. So the new wavefront tilts and the ray bends towards the normal: r = 25.5° for i = 35°.',
      conclusion:'$\\dfrac{\\sin i}{\\sin r}=\\dfrac{BC}{AE}=\\dfrac{v_1}{v_2}$',ref:RR},
     {id:'snell',title:'Snell’s law from wavelets',shot:'main',set:{...B,i:35,tau:1},focus:['i','n2'],
      predict:{q:'For air to water, sin i / sin r comes out as…',options:['1.33, the same at every i','1.33 only at 45°','it changes with i'],answer:0,wrong:W['snell']},

@@ -77,7 +77,7 @@ export default {
      predict:{q:'A tiny 0.02 Ω resistor S is put in parallel with the 60 Ω coil. The current in the circuit becomes about…',options:['0.048 A, the same as before','0.99 A, almost the full 1 A','2 A'],answer:1,wrong:W['shunt']},
      question:'What does a small resistance in parallel with the coil do?',action:'Read the current, then compare the dots in the coil and in the shunt.',
      expected:'The meter now has 0.02 Ω (60 Ω and 0.02 Ω in parallel), so the current is 3/3.02 = 0.99 A. Almost all of it goes round the shunt.',
-     conclusion:'The shunt S carries most of the current and the coil carries a small fixed fraction $I_g = I\\,\\dfrac{S}{G+S}$. The scale is marked in amperes: the galvanometer has become an ammeter.',math:'$$\\frac{1}{R_A}=\\frac{1}{G}+\\frac{1}{S}\;\\Rightarrow\;R_A\\approx S$$'},
+     conclusion:'The shunt S carries most of the current and the coil carries a small fixed fraction $I_g = I\\,\\dfrac{S}{G+S}$. The scale is marked in amperes: the galvanometer has become an ammeter.',math:'$$\\frac{1}{R_A}=\\frac{1}{G}+\\frac{1}{S}\\;\\Rightarrow\\;R_A\\approx S$$'},
     {id:'range',title:'Choosing the range',shot:'meter',set:{...A0,shunt:true,S:.06},focus:['S'],caption:'The shunt sets the full-scale current',ref:REF,
      predict:{q:'To make a 0–10 A ammeter from this galvanometer (G = 60 Ω, I_g = 1 mA), the shunt must be about…',options:['0.006 Ω','0.6 Ω','600 Ω'],answer:0,why:'S = I_gG/(I − I_g) = 0.001 × 60 / 9.999 ≈ 0.006 Ω.',wrong:W['range']},
      question:'How do you pick S for a given range?',action:'S = 0.06 Ω gives a range of about 1 A. Make S smaller and watch the full-scale value on the dial.',

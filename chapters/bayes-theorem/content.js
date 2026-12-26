@@ -64,7 +64,7 @@ export default {
     {id:'bags',title:'Three bags (NCERT style)',shot:'urn',set:{urn:true,freq:false},auto:'draw',
      question:'Throw a die: 1–3 → Bag I (2 red, 3 white), 4–5 → Bag II (3 red, 2 white), 6 → Bag III (5 red). A red ball is drawn. Which bag did it most likely come from?',
      action:'Press 🎲 Draw a ball a few times. Compare the grey (prior) and purple (posterior) columns.',
-     expected:'$P(E_1\\mid R)=P(E_2\\mid R)=\\tfrac{6}{17}\\approx0.35$ and $P(E_3\\mid R)=\\tfrac{5}{17}\\approx0.29$. Bag III is all red, yet it is the least likely!',
+     expected:'$P(E_1\\mid R)=P(E_2\\mid R)=\\tfrac{6}{17}\\approx0.35$ and $P(E_3\\mid R)=\\tfrac{5}{17}\\approx0.29$. Bag III is all red, yet it is the least likely.',
      conclusion:'$P(R)=\\tfrac12\\cdot\\tfrac25+\\tfrac13\\cdot\\tfrac35+\\tfrac16\\cdot1=\\tfrac{17}{30}$. Then $P(E_3\\mid R)=\\dfrac{1/6}{17/30}=\\dfrac{5}{17}$. The small prior of Bag III outweighs its perfect likelihood.',
      math:'$$P(E_i\\mid R)=\\frac{P(E_i)P(R\\mid E_i)}{\\sum_{j=1}^{3}P(E_j)P(R\\mid E_j)}$$'},
     {id:'many',title:'Many draws',shot:'urnTop',set:{urn:true,freq:true},auto:'draw50',

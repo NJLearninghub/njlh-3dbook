@@ -4,7 +4,7 @@ export default {
   intro:'Energy bars: <b style="color:#e0662a">kinetic K</b>, <b style="color:#2b7de9">potential U</b>, <b style="color:#c8433a">heat</b>, <b style="color:#7b4dff">work done</b>, grey total.',
   sliders:[
     {key:'F',label:'F',name:'pull on the rope',min:0,max:20,step:1,unit:'N',show:is('pull')},
-    {key:'phi',label:'φ',name:'angle of the rope above the floor',min:0,max:80,step:5,unit:'°',show:is('pull')},
+    {key:'phi',label:'φ',name:'angle of the rope above the floor',min:0,max:90,step:5,unit:'°',show:is('pull')},
     {key:'d',label:'d',name:'distance moved',min:1,max:6,step:.5,unit:'m',show:is('pull')},
     {key:'m',label:'m',name:'mass of the block',min:1,max:5,step:.5,unit:'kg',show:is('pull')},
     {key:'mu',label:'μ',name:'coefficient of kinetic friction',min:0,max:.5,step:.05,unit:'',dp:2,show:is('pull')},

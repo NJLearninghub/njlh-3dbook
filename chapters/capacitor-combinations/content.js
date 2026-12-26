@@ -118,5 +118,5 @@ export default {
     {tag:'Board-style',q:'Which is the same for capacitors in series?',options:['voltage','charge','energy','capacitance'],answer:1,why:'The charge on each plate is induced by the charge on the next, so every one has the same $Q$.',wrong:WQ[2]},
     {tag:'JEE-style',q:'A 4 μF capacitor charged to 50 V is joined to an uncharged 1 μF capacitor. The common potential is…',options:['10 V','40 V','50 V','25 V'],answer:1,why:'$V=C_1V_1/(C_1+C_2)=200/5=40$ V.',wrong:WQ[3]},
     {tag:'NEET-style',q:'n equal capacitors C in parallel, compared with in series, have equivalent capacitance in the ratio…',options:['n','n²','1/n','1'],answer:1,why:'$nC\\div(C/n)=n^2$.',wrong:WQ[4]},
-    {tag:'GUJCET-style',q:'When two charged capacitors are joined, the total…',options:['charge and energy are conserved','charge is conserved, energy decreases','energy is conserved, charge decreases','both decrease'],answer:1,why:'Charge cannot vanish; energy is lost as heat while charge flows.',wrong:WQ[5]}]
+    {tag:'GUJCET-style',q:'When two capacitors charged to different voltages are joined, the total…',options:['charge and energy are conserved','charge is conserved, energy decreases','energy is conserved, charge decreases','both decrease'],answer:1,why:'Charge cannot vanish; energy is lost as heat while charge flows.',wrong:WQ[5]}]
 };

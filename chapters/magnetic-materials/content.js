@@ -77,7 +77,7 @@ export default {
      predict:{q:'A solenoid with 1000 turns per metre carries 2.0 A. Its core has μr = 400. The field B in the core is about…',options:['2.5 × 10⁻³ T','0.4 T','1.0 T'],answer:2,wrong:W['core']},
      question:'What does the core add to the field the current makes?',action:'Read H, M and B. Change μr and the current.',
      expected:'H = nI = 2 × 10³ A/m comes from the current alone. The core’s atomic dipoles line up and give a magnetisation M = (μr − 1)H = 7.98 × 10⁵ A/m. B = μ0(H + M) = μ0 μr H = 1.005 T, which NCERT rounds to 1.0 T. To get this B without the core you would need an extra “magnetising current” Im = (μr − 1)I = 798 A (NCERT works from B = 1.0 T and gets 794 A).',
-     conclusion:'$H=nI,\;M=\\chi H,\;B=\\mu_0(H+M)=\\mu_0\\mu_r H,\;\\mu_r=1+\\chi$.',
+     conclusion:'$H=nI,\\;M=\\chi H,\\;B=\\mu_0(H+M)=\\mu_0\\mu_r H,\\;\\mu_r=1+\\chi$.',
      ref:C5+' · Magnetisation and magnetic intensity (NCERT example)'},
     {id:'nocore',title:'Take the core out',shot:'core',set:{...D},focus:['mu'],
      predict:{q:'The iron core (μr = 400) is pulled out of the solenoid. The field B becomes…',options:['the same','400 times smaller','400 times bigger'],answer:1,wrong:W['nocore']},

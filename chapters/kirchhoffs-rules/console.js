@@ -22,5 +22,5 @@ export default {
     {id:'mode',label:p=>'Circuit: '+({cell:'one cell',series:'cells in series',parallel:'three branches'}[p.mode])},
     {id:'rev',label:'Cell 2 turned round',toggle:'rev',show:p=>p.mode==='series'},
     {id:'flow',label:'Current dots',toggle:'flow'}],
-  formula:'$$I=\\frac{\\varepsilon}{R+r},\\qquad V=\\varepsilon-Ir,\\qquad \\sum I=0,\;\; \\sum(\\varepsilon-IR)=0$$'
+  formula:'$$I=\\frac{\\varepsilon}{R+r},\\qquad V=\\varepsilon-Ir,\\qquad \\sum I=0,\\;\\; \\sum(\\varepsilon-IR)=0$$'
 };

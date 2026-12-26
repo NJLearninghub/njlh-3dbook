@@ -16,7 +16,9 @@ export const fmt=v=>{if(v==null)return'–';const a=Math.abs(v);return!isFinite(
 export const len=x=>{const a=Math.abs(x);return a<1e-12?'0':a<.01?fmt(x*1e3)+' mm':a<1?fmt(x*100)+' cm':a<1e3?fmt(x)+' m':fmt(x/1e3)+' km'};
 export const time=t=>t<1e-6?fmt(t*1e9)+' ns':t<1e-3?fmt(t*1e6)+' μs':fmt(t*1e3)+' ms';
 export const freq=f=>f>=1e6?fmt(f/1e6)+' MHz':f>=1e3?fmt(f/1e3)+' kHz':fmt(f)+' Hz';
-export function readouts(p){const k=motion(p),o={F:fmt(k.F)+' N',r:k.r>0?len(k.r):'straight line',T:time(k.T),f:freq(k.f),pitch:Math.abs(k.pitch)<1e-12?'0 (a circle)':len(Math.abs(k.pitch)),KE:k.KEeV>=1e3?fmt(k.KEeV/1e3)+' keV':fmt(k.KEeV)+' eV'};
+// the force on a single charge is about 10⁻¹⁵ N, far below fmt's zero cut-off, so it gets its own format (zero only when v is along B)
+const forceN=k=>k.vperp<=1e-9*(k.vperp+Math.abs(k.vpar))?'0 N':k.F.toExponential(2).replace(/e([+-])(\d+)/,(_,s,d)=>' × 10'+(s==='-'?'⁻':'')+sup(d))+' N';
+export function readouts(p){const k=motion(p),o={F:forceN(k),r:k.r>0?len(k.r):'straight line',T:time(k.T),f:freq(k.f),pitch:Math.abs(k.pitch)<1e-12?'0 (a circle)':len(Math.abs(k.pitch)),KE:k.KEeV>=1e3?fmt(k.KEeV/1e3)+' keV':fmt(k.KEeV)+' eV'};
   o.note=p.th%180===0?'v is along B, so v × B = 0: no force, and the particle goes straight on.'
     :p.th===90?`The force is always across v, so the ${PART[p.part].name} goes round a circle at a steady speed.`
     :`Only v sin θ goes round; v cos θ carries it along B, so the path is a helix.`;

@@ -122,7 +122,7 @@ export default {
   quiz:[
     {tag:'NCERT-type',q:'E0 of a wave is 30 V/m. B0 is…',options:['10⁻⁷ T','9 × 10⁹ T','3 × 10⁻⁸ T','10⁷ T'],answer:0,why:'$30/(3\\times10^8)$.',wrong:WQ[0]},
     {tag:'Board-style',q:'Which is produced by the vibration of atoms and molecules?',options:['infrared','X-rays','gamma rays','radio waves'],answer:0,why:'NCERT’s table of the spectrum.',wrong:WQ[1]},
-    {tag:'JEE-style',q:'A wave Ey = E0 sin(kx − ωt) has B along…',options:['+z','−z','+y','x'],answer:0,why:'E × B must point along +x.',wrong:WQ[2]},
+    {tag:'JEE-style',q:'A wave Ey = E0 sin(kx − ωt) travels along +x. At a point where E points along +y, B points along…',options:['+z','−z','+y','x'],answer:0,why:'E × B must point along +x.',wrong:WQ[2]},
     {tag:'NEET-style',q:'The frequency of a 3 cm microwave is…',options:['10 GHz','1 GHz','100 MHz','9 GHz'],answer:0,why:'$3\\times10^8/0.03$.',wrong:WQ[3]},
     {tag:'GUJCET-style',q:'The idea of displacement current is due to…',options:['Maxwell','Faraday','Ampere','Hertz'],answer:0,why:'Maxwell added it to Ampere’s law.',wrong:WQ[4]},
     {tag:'Board-style',q:'In vacuum, X-rays and radio waves differ in…',options:['wavelength','speed','being transverse','needing a medium'],answer:0,why:'Same speed c; different λ.',wrong:WQ[5]}]

@@ -13,7 +13,8 @@ export default {
     {key:'r',label:'C / C₀',name:'capacitance compared with no slab'},
     {key:'Q',label:'Q',unit:'C',name:'charge on the + plate'},
     {key:'V',label:'V',unit:'V',name:'voltage between the plates'},
-    {key:'E',label:'E (air)',unit:'V/m',name:'field in the air gap away from the slab'},
+    {key:'E',label:'E (air)',unit:'V/m',name:'field in the air gap away from the slab',show:p=>!(p.ins>=.995&&p.t>0&&p.K>1)},
+    {key:'Ea',label:'E (air layer)',unit:'V/m',name:'field in the air between the slab and a plate',show:p=>p.ins>.001&&p.t>0&&p.K>1&&p.t<p.d},
     {key:'Ek',label:'E (slab)',unit:'V/m',name:'field inside the slab'},
     {key:'U',label:'U',unit:'J',name:'energy stored'}],
   buttons:[

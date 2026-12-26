@@ -18,4 +18,4 @@ export const fmt=x=>{if(x==null||!isFinite(x))return'–';const a=Math.abs(x);re
 export function readouts(p){const L=lam(p),P=PART[p.part];
   return{K:fmt(P.q*p.V)+' eV',v:fmt(speed(p))+' m/s',p:fmt(mom(p))+' kg m/s',lam:fmt(L*1e9)+' nm',lb:fmt(lamBall(p))+' m',
     ratio:fmt(L/lamBall(p)),
-    note:`λ = h/p = 6.63 × 10⁻³⁴ / ${fmt(mom(p))} = ${fmt(L*1e9)} nm`+(L<1e-9&&L>2e-11?', about the spacing of atoms in a crystal, so a crystal can diffract these '+P.name+'s.':'.')+` The ball’s λ is ${fmt(lamBall(p))} m: nothing could ever measure it.`}}
+    note:`λ = h/p = 6.63 × 10⁻³⁴ / ${fmt(mom(p))} = ${fmt(L*1e9)} nm`+(L<=6e-10&&L>=5e-11?', about the spacing of atoms in a crystal, so a crystal can diffract these '+P.name+'s.':'.')+` The ball’s λ is ${fmt(lamBall(p))} m: nothing could ever measure it.`}}

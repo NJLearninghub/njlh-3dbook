@@ -123,7 +123,7 @@ export default {
      conclusion:'Friction is <b>non-conservative</b>: its work depends on the path and turns mechanical energy into heat. Mechanical energy is not conserved then, but the total energy is. The μ and damping values here are illustrative.',
      ref:R+' · The conservation of mechanical energy'}],
   recap:{
-    formulas:['W=\\vec F\\cdot\\vec d=Fd\\cos\\theta','W_{net}=\\Delta K','W=\\int F\\,dx\;(\\text{area under }F\\text{–}x)','U_{spring}=\\tfrac12kx^2,\\quad U_g=mgh','P=\\dfrac{dW}{dt}=\\vec F\\cdot\\vec v','m_1u_1+m_2u_2=m_1v_1+m_2v_2'],
+    formulas:['W=\\vec F\\cdot\\vec d=Fd\\cos\\theta','W_{net}=\\Delta K','W=\\int F\\,dx\\;(\\text{area under }F\\text{–}x)','U_{spring}=\\tfrac12kx^2,\\quad U_g=mgh','P=\\dfrac{dW}{dt}=\\vec F\\cdot\\vec v','m_1u_1+m_2u_2=m_1v_1+m_2v_2'],
     points:['Only the component of force along the displacement does work.','The net work on a body equals its change in kinetic energy.','With only conservative forces working, K + U stays constant.','Power is how fast work is done: P = Fv.','Momentum is conserved in every collision; kinetic energy only in elastic ones.'],
     mistakes:['Using F × d when the force is at an angle to the motion.','Forgetting that friction’s work is negative.','Thinking a steeper path gives a bigger speed at the bottom of a smooth track.','Assuming kinetic energy is conserved in every collision.'],
     exam:['Work–energy theorem with friction.','Spring compression and speed of a block.','Minimum power of a motor at constant speed.','Elastic collisions in one dimension; neutron moderation.']},

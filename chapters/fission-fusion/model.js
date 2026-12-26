@@ -42,7 +42,7 @@ export function state(k){return k<1?'dies out':k===1?'steady: a controlled react
 export function readouts(p){const r=rx(p);
   if(p.mode==='fis')return{eq:'²³⁵U + n → ¹⁴⁴Ba + ⁸⁹Kr + 3n',Q:'≈ 200 MeV per fission',kg:fmt(perKgFis())+' J per kg of ²³⁵U',ng:fmtN(gen(p.k,p.g)),tot:fmtN(total(p.k,p.g)),
     Et:fmt(total(p.k,p.g)*QFIS*MEV)+' J',st:state(p.k),
-    note:`Each fission frees 3 neutrons. If ${fmt(p.k)} of them cause another fission, generation ${p.g} has ${fmtN(gen(p.k,p.g))} fissions: the chain ${state(p.k)}.`};
+    note:(()=>{const n=gen(p.k,p.g);return`Each fission frees 3 neutrons. If ${fmt(p.k)} of them ${p.k===1?'causes':'cause'} another fission, generation ${p.g} has${n<1?" on average":""} ${fmtN(n)} ${n===1?'fission':'fissions'}: the chain ${p.k===1?'stays steady, as in a controlled reactor':p.k<1?'dies out':'grows very fast, out of control'}.`})()};
   const ok=fuses(p);
   return{eq:r.eq,Q:fmt(Q(r))+' MeV',bar:fmt(barrier(r)*1000)+' keV',T:fmt(Tneed(r))+' K',kg:fmt(perKgFus(r))+' J per kg of fuel',ratio:fmt(perKgFus(r)/perKgFis())+' times',
     res:ok?'they touch and fuse':`they turn back at ${fmt(turn(r,p.E))} fm`,

@@ -105,7 +105,7 @@ export default {
      conclusion:'Current sensitivity $\\dfrac{\\phi}{I}=\\dfrac{NAB}{k}$; voltage sensitivity $\\dfrac{\\phi}{V}=\\dfrac{NAB}{kR}$.',
      ref:C4+' · The moving coil galvanometer (NCERT exercise)'}],
   recap:{
-    formulas:['\\vec F=I\\,\\vec L\\times\\vec B','\\tau=NIAB\\sin\\theta','\\vec\\tau=\\vec m\\times\\vec B,\;m=NIA','U=-mB\\cos\\theta','\\phi=\\dfrac{NAB}{k}I'],
+    formulas:['\\vec F=I\\,\\vec L\\times\\vec B','\\tau=NIAB\\sin\\theta','\\vec\\tau=\\vec m\\times\\vec B,\\;m=NIA','U=-mB\\cos\\theta','\\phi=\\dfrac{NAB}{k}I'],
     points:['A wire across a field feels a force at right angles to both.','In a uniform field a loop feels no net force, only a torque.','The torque turns m towards B.','A radial field makes the galvanometer’s torque independent of angle.','More turns, more area or a stronger field make a galvanometer more sensitive.'],
     mistakes:['Taking θ as the angle between B and the plane of the coil instead of its normal.','Forgetting N in τ = NIAB sin θ.','Thinking more current sensitivity always means more voltage sensitivity.','Using cm² in A without converting to m².','Forgetting that a uniform field gives no net force on a loop.'],
     exam:['Field needed to float a wire.','Torque on a coil at an angle.','Stable and unstable positions of a coil in a field.','Current and voltage sensitivity of two meters.']},

@@ -5,6 +5,8 @@ import {subs,plain} from './text.js';
 import {cardsFor,openFeedback} from './feedback.js';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>subs(String(s??''));
+// readouts and live notes: a hyphen in front of a number becomes a true minus sign (−)
+const minus=t=>String(t).replace(/(^|[\s(=:,])-(?=\.?\d)/g,'$1−');
 const ICON={menu:'M4 7h16M4 12h12M4 17h16',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',play:'M8 5l11 7-11 7z',pause:'M7 5h3v14H7zM14 5h3v14h-3z',
   snd:'M4 9h4l5-4v14l-5-4H4z',sndX:'M16 9l5 6M21 9l-5 6',theme:'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z',quiz:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',home:'M3 11l9-7 9 7M5 10v10h14V10'};
 const btn=(id,ic,lab)=>`<button id="${id}" aria-label="${lab}" title="${lab}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[ic]}"${ic==='play'?' fill="currentColor"':''}/>${id==='bSnd'?`<path id="sndX" d="${ICON.sndX}"/>`:''}</svg></button>`;
@@ -118,8 +120,8 @@ ${s.math?`<div class="f">${s.math}</div>`:''}</div>${ref?`<span class="ref">📖
     const mn=$('#modeNote');if(mn)mn.textContent=lab.mode==='real'?(lab.model.realNote||'real-world effects on'):'textbook assumptions';
     this.readouts()}
   readouts(){const sp=this.spec,lab=this.lab;if(!lab.model.readouts)return;const r=lab.model.readouts(lab.params,lab.mode,lab.state);
-    for(const o of sp.readouts||[]){const e=document.querySelector(`[data-r="${o.key}"]`);if(!e)continue;const v=r[o.key];e.textContent=v==null||(typeof v==='number'&&!isFinite(v))?'–':(typeof v==='number'?v.toFixed(o.dp??1):v)+(o.unit?' '+o.unit:'')}
-    const ln=$('#liveNote');if(ln&&ln.dataset.raw!==(r.note||'')){ln.dataset.raw=r.note||'';ln.innerHTML=plain(r.note||'')}}
+    for(const o of sp.readouts||[]){const e=document.querySelector(`[data-r="${o.key}"]`);if(!e)continue;const v=r[o.key];e.textContent=v==null||(typeof v==='number'&&!isFinite(v))?'–':minus(typeof v==='number'?v.toFixed(o.dp??1):v)+(o.unit?' '+o.unit:'')}
+    const ln=$('#liveNote');if(ln&&ln.dataset.raw!==(r.note||'')){ln.dataset.raw=r.note||'';ln.innerHTML=plain(minus(r.note||''))}}
   /** End-of-lab summary: key formulas, points to remember, common mistakes. */
   openRecap(){const c=this.lab.content,R=c.recap;if(!R)return;const box=$('#quiz .box');
     const list=(k,arr)=>arr?.length?`<div class="sec"><div class="k">${k}</div><ul>${arr.map(x=>`<li>${subs(x)}</li>`).join('')}</ul></div>`:'';

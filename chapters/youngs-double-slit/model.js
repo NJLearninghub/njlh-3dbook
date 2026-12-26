@@ -31,7 +31,7 @@ export function order(p){if(p.one)return'no fringes (one slit covered)';if(p.whi
   const m=Math.floor(Math.abs(q)),g=Math.abs(Math.abs(q)-m-.5);if(g<.03)return`dark fringe (Δ = ${m?2*m+1+'λ/2':'λ/2'})`;return'between a bright and a dark fringe'}
 export function readouts(p){const b=beta(p);
   return{beta:fmt(b)+' mm',theta:fmt(thetaDeg(p))+'°',lamE:fmt(lamE(p))+' nm',dp:fmt(path(p))+' nm',dpl:p.white?'–':fmt(inL(p))+' λ',
-    ip:p.white?'–':fmt(I(p))+' I₀',ord:order(p),n:Math.round(2*p.span/b)+'',
+    ip:p.white?'–':fmt(I(p)<1e-9?0:I(p))+' I₀',ord:order(p),n:Math.round(2*p.span/b)+'',
     note:p.one?'With one slit covered the two waves no longer overlap, so there is no interference: the screen is evenly lit by one slit (I₀, against 4I₀ at a bright fringe).':
       p.white?'White light: every colour makes its own fringes. All are bright at the centre, so it is white; just off it blue is dark first, so the edges look reddish. After a few fringes the colours mix back to white.':
       `β = λ′D/d = ${fmt(lamE(p))} nm × ${fmt(p.D)} m ÷ ${fmt(p.d)} mm = ${fmt(b)} mm.`+(p.med==='water'?' In water λ′ = λ/n, so the fringes are closer by 4/3.':'')}}

@@ -9,7 +9,7 @@ export default [
   {name:'… VR and VC add as phasors to 220 V, not as numbers',got:()=>Math.hypot(M.VR(rc),M.VC(rc)),want:220,tol:1e-12},
   {name:'NCERT example: 283 V peak, 50 Hz, R = 3 Ω, L = 25.48 mH, C = 796 μF → Z = 5 Ω',got:()=>M.Z(lcr),want:5,tol:.002},
   {name:'… phase φ = −53.1° (the current lags; −53.17° from the exact reactances)',got:()=>M.phi(lcr)*180/Math.PI,want:-53.1,tol:.002},
-  {name:'… power 4800 W (unrounded 4805 W)',got:()=>M.P(lcr),want:4800,tol:.002},
+  {name:'… power 4800 W (the lab gives 4796 W from the exact reactances)',got:()=>M.P(lcr),want:4800,tol:.002},
   {name:'… power factor 0.6',got:()=>Math.cos(M.phi(lcr)),want:.6,tol:.002},
   {name:'… resonance at 35.4 Hz (unrounded 35.34 Hz)',got:()=>M.f0(lcr),want:35.4,tol:.003},
   {name:'… at resonance I = 66.7 A',got:()=>M.I(at(lcr,M.f0(lcr))),want:66.7,tol:.001},

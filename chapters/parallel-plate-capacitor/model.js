@@ -23,8 +23,9 @@ const sup=d=>[...d].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
 const e3=v=>{const a=Math.abs(v);return!isFinite(v)?'∞':a<1e-300?'0':a>=1e4||a<.01?v.toExponential(2).replace(/e([+-])(\d+)/,(_,s,d)=>' × 10'+(s==='-'?'⁻':'')+sup(d)):v.toFixed(a>=100?0:a>=10?1:2)};
 export const fmt=e3;
 export function readouts(p){const s=state(p),f=fields(p),c0=C0(p),cov=p.ins>.001&&p.t>0&&p.K>1;
-  const r={C:e3(s.C*1e12),r:(s.C/c0).toFixed(2),Q:e3(s.Q),V:e3(s.V),E:e3(f.Eout),Ek:cov?e3(f.Eslab):null,U:e3(U(p))};
+  const layer=cov&&p.t<p.d;// an air layer between the slab and a plate exists only when the slab is thinner than the gap
+  const r={C:e3(s.C*1e12),r:(s.C/c0).toFixed(2),Q:e3(s.Q),V:e3(s.V),E:e3(f.Eout),Ea:layer?e3(f.Eair):null,Ek:cov?e3(f.Eslab):null,U:e3(U(p))};
   r.note=(p.batt?`Battery connected: V stays ${e3(p.V0)} V, so Q = CV = ${e3(s.Q)} C changes with C.`
     :`Battery disconnected: the charge cannot leave, Q = ${e3(s.Q)} C, so V = Q/C = ${e3(s.V)} V changes with C.`)
-    +(cov?` Inside the slab E is ${e3(f.Eslab)} V/m, K times smaller than in the air beside it.`:'');
+    +(layer?` Inside the slab E is ${e3(f.Eslab)} V/m, K times smaller than in the air layer next to it (${e3(f.Eair)} V/m).`:cov?` The slab fills the gap, so inside it E = V/d = ${e3(f.Eslab)} V/m.`:'');
   return r}

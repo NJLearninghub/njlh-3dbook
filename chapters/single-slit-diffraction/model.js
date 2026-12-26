@@ -28,7 +28,7 @@ export function order(p){const q=edge(p),n=Math.round(q);
   if(n!==0&&Math.abs(q-n)<.03)return`minimum, n = ${Math.abs(n)} (a·y/D = ${Math.abs(n)}λ)`;
   if(Math.abs(q)<1)return'inside the central maximum';return'in a secondary maximum region'}
 export function readouts(p){
-  return{y1:fmt(y1(p))+' mm',w:fmt(width(p))+' mm',t1:fmt(theta1(p))+'°',edge:fmt(edge(p))+' λ',ip:fmt(I(p)),ord:order(p),
+  return{y1:fmt(y1(p))+' mm',w:fmt(width(p))+' mm',t1:fmt(theta1(p))+'°',edge:fmt(edge(p))+' λ',ip:fmt(I(p)<1e-9?0:I(p)),ord:order(p),
     nIn:p.two?fmt(2*p.d/p.a)+' fringe widths':'–',
     note:p.two?`Two slits of width a, distance d apart: Young’s fringes (β = λD/d = ${fmt(p.lam*p.D/p.d*1e-3)} mm) sit inside the single-slit envelope. The central maximum is 2d/a = ${fmt(2*p.d/p.a)} fringe widths wide.`:
       `First minimum where the edges differ by one wavelength: y₁ = λD/a = ${fmt(y1(p))} mm. The central maximum is twice that, ${fmt(width(p))} mm wide.`}}

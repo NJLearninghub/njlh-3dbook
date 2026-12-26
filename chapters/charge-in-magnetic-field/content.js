@@ -79,7 +79,7 @@ export default {
      predict:{q:'An electron at 3 × 10⁷ m/s moves across a field of 6 × 10⁻⁴ T. The radius of its circle is about…',options:['2.8 mm','28 cm','2.8 m'],answer:1,wrong:W['circle']},
      question:'How big is the circle?',action:'Look along the field. Read r, T and f.',
      expected:'The force gives the centripetal force: qvB = mv²/r, so r = mv/qB ≈ 28 cm (NCERT uses m = 9 × 10⁻³¹ kg; the lab uses 9.1 × 10⁻³¹ kg, so it shows 28.4 cm and 16.8 MHz instead of 17 MHz). The energy is about 2.5 keV.',
-     conclusion:'$r=\\dfrac{mv}{qB}$, $\;\\nu=\\dfrac{qB}{2\\pi m}$.',
+     conclusion:'$r=\\dfrac{mv}{qB}$, $\\;\\nu=\\dfrac{qB}{2\\pi m}$.',
      ref:C4+' · Motion in a magnetic field (NCERT example)'},
     {id:'speed',title:'Faster, same period',shot:'end',layers:['main'],set:{...D},focus:['v'],
      predict:{q:'The electron’s speed is doubled. The time for one round…',options:['doubles','stays the same','halves'],answer:1,wrong:W['speed']},
@@ -106,7 +106,7 @@ export default {
      conclusion:'No force when $\\vec v\\parallel\\vec B$ or $v=0$.',
      ref:C4+' · Magnetic force'}],
   recap:{
-    formulas:['\\vec F=q\\,\\vec v\\times\\vec B','r=\\dfrac{mv\\sin\\theta}{qB}','T=\\dfrac{2\\pi m}{qB},\;\\nu=\\dfrac{qB}{2\\pi m}','p=v\\cos\\theta\\,T'],
+    formulas:['\\vec F=q\\,\\vec v\\times\\vec B','r=\\dfrac{mv\\sin\\theta}{qB}','T=\\dfrac{2\\pi m}{qB},\\;\\nu=\\dfrac{qB}{2\\pi m}','p=v\\cos\\theta\\,T'],
     points:['The magnetic force is always perpendicular to v, so it does no work.','Across the field the path is a circle; at an angle it is a helix.','The period does not depend on the speed.','Opposite charges turn opposite ways.','Along the field there is no force.'],
     mistakes:['Saying the magnetic field speeds the charge up.','Using v instead of v sin θ for the radius of a helix.','Using v instead of v cos θ for the pitch.','Forgetting that an electron turns the opposite way to a proton.','Mixing up gauss and tesla (1 G = 10⁻⁴ T).'],
     exam:['Radius, frequency and energy of a particle in a field.','Path when v makes an angle with B: radius and pitch.','Comparing paths of an electron, proton and alpha particle.','Why the magnetic force does no work.']},

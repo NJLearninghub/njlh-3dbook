@@ -19,4 +19,6 @@ export default [
   {name:'bound charge on the slab’s faces σb = σ (1 − 1/K)',got:()=>{const f=M.fields(P({ins:1}));return f.sigB/f.sigIn},want:5/6,tol:1e-12},
   {name:'energy density: ½ ε0 E² × (A d) = ½ CV²',got:()=>{const p=P({}),f=M.fields(p);return .5*M.EPS0*f.Eout**2*60e-4*3e-3/M.U(p)},want:1,tol:1e-12},
   {name:'battery connected: slab in → U becomes K times larger',got:()=>M.U(P({ins:1}))/M.U(P({})),want:6,tol:1e-12},
-  {name:'battery disconnected: slab in → U becomes K times smaller',got:()=>{const q=M.C(P({}))*100*1e12;return M.U(P({ins:1,batt:false,Qlock:q}))/M.U(P({batt:false,Qlock:q}))},want:1/6,tol:1e-12}];
+  {name:'battery disconnected: slab in → U becomes K times smaller',got:()=>{const q=M.C(P({}))*100*1e12;return M.U(P({ins:1,batt:false,Qlock:q}))/M.U(P({batt:false,Qlock:q}))},want:1/6,tol:1e-12},
+  {name:'readout: thin slab (d = 4 mm, t = 3 mm, K = 6, 100 V) shows E in the air layer = 6.67 × 10⁴ V/m, K times E in the slab',got:()=>{const r=M.readouts(P({d:4,t:3,ins:1}));return +(r.Ea.replace(' × 10⁴','e4'))/ +(r.Ek.replace(' × 10⁴','e4'))},want:6,tol:.01},
+  {name:'readout: slab filling the gap has no air layer, and E in the slab = V/d',got:()=>{const r=M.readouts(P({ins:1}));return r.Ea===null?M.fields(P({ins:1})).Eslab*3e-3/100:0},want:1,tol:1e-12}];

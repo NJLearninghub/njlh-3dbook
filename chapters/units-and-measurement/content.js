@@ -111,7 +111,7 @@ export default {
      predict:{q:'Suppose T = k l^a m^b g^c. Matching dimensions, the power b of the mass is…',options:['1','½','0'],answer:2,why:'[T] = [L]^a [M]^b [LT⁻²]^c. There is no M on the left, so b = 0.',wrong:W['dims']},
      question:'What does matching units tell you about the period?',action:'Watch the pendulum swing and read T.',
      expected:'M: b = 0. T: −2c = 1, so c = −½. L: a + c = 0, so a = ½. Hence T = k√(l/g).',
-     conclusion:'Dimensions give the form $T=k\\sqrt{l/g}$ but not the number $k$. Experiment (or theory) gives $k=2\\pi$.',math:'$$[T]=[L]^a[M]^b[LT^{-2}]^c\;\\Rightarrow\;T=k\\sqrt{l/g}$$'},
+     conclusion:'Dimensions give the form $T=k\\sqrt{l/g}$ but not the number $k$. Experiment (or theory) gives $k=2\\pi$.',math:'$$[T]=[L]^a[M]^b[LT^{-2}]^c\\;\\Rightarrow\\;T=k\\sqrt{l/g}$$'},
     {id:'test',title:'Test the result',shot:'pend',set:{mode:'pendulum',l:1,m:.2,g:9.8},focus:['l','m'],caption:'Change l, then m',ref:DA,
      predict:{q:'Make the pendulum 4 times longer. The period becomes…',options:['4 times longer','2 times longer','the same'],answer:1,wrong:W['test']},
      question:'Does the swing agree with T = k√(l/g)?',action:'Set l = 0.25 m, then l = 1 m. Then change m.',

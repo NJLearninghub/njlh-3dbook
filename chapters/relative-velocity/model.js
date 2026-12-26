@@ -24,7 +24,7 @@ export function readouts(p){
     return{rel:`${ff(relSpeed(p))} m/s`,th:`${ff(th)}°`,dir:th<.05?'straight up':`${ff(th)}° from the vertical, towards the ${sg>0?'east':'west'}`,
       note:th<.05?'The rain falls straight down relative to the person, so the umbrella is held upright.':`The person sees the rain coming at ${ff(th)}° from the vertical: v(rain relative to person) = v(rain) − v(person). Hold the umbrella against it.`}}
   const b=boat(p),pz=phiZero(p),cross=isFinite(b.t);
-  return{tc:cross?`${ff(b.t*60)} min`:'never',drift:cross?`${ff(Math.abs(b.drift),0)} m ${b.drift>=0?'downstream':'upstream'}`:'–',vg:`${ff(b.v,2)} km/h`,
+  return{tc:cross?`${ff(b.t*60)} min`:'never',drift:cross?(Math.abs(b.drift)<.5?'straight across':`${ff(Math.abs(b.drift),0)} m ${b.drift>=0?'downstream':'upstream'}`):'–',vg:`${ff(b.v,2)} km/h`,
     pz:pz==null?'impossible (boat slower than river)':`${ff(pz)}° upstream`,tmin:`${ff(tMin(p)*60)} min`,
     note:!cross?'The boat points too far upstream and never reaches the other bank.':p.phi===0?`Heading straight across gives the shortest time, W/v_b, whatever the current. The current only carries the boat downstream.`
       :`Only the across part of the boat's velocity, v_b cos φ = ${ff(p.vb*Math.cos(p.phi*D),2)} km/h, gets it over the river.`}}

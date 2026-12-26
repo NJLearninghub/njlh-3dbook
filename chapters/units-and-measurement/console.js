@@ -5,7 +5,7 @@ export default {
   sliders:[
     {key:'D',label:'D',name:'true diameter of the cylinder',min:5,max:30,step:.1,unit:'mm',dp:1,show:Vn},
     {key:'zero',label:'zero error',name:'reading with the jaws closed',min:-.5,max:.5,step:.1,unit:'mm',dp:1,show:Vn},
-    {key:'h',label:'h',name:'height of the cylinder',min:1,max:12,step:.1,unit:'cm',dp:1,show:Vn},
+    {key:'h',label:'h',name:'height of the cylinder',min:1,max:15,step:.1,unit:'cm',dp:1,show:Vn},
     {key:'d',label:'d',name:'true diameter of the wire',min:.05,max:4.9,step:.01,unit:'mm',dp:2,show:Sc},
     {key:'l',label:'l',name:'length of the pendulum',min:.25,max:2,step:.05,unit:'m',dp:2,show:Pd},
     {key:'m',label:'m',name:'mass of the bob',min:.05,max:1,step:.05,unit:'kg',dp:2,show:Pd},

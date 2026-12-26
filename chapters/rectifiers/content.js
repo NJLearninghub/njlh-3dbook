@@ -102,7 +102,7 @@ export default {
     {id:'filter',title:'Smoothing with a capacitor',shot:'graphs',set:{...B,type:'full',C:100},focus:['C'],
      predict:{q:'A capacitor across R makes the output…',options:['nearly steady, with a small ripple','zero','twice as high'],answer:0,wrong:W['filter']},
      question:'How do we get steady dc?',action:'Read the ripple; compare with no capacitor.',
-     expected:'The capacitor charges to the peak (10 V) when the diode conducts, and between peaks it slowly discharges through R, keeping the voltage up. With 100 µF and 1 kΩ the output dips only about 0.8 V (the estimate Vp/(f R C) gives 1 V). The diode now conducts only briefly near each peak.',
+     expected:'The capacitor charges to the peak (10 V) when the diode conducts, and between peaks it slowly discharges through R, keeping the voltage up. With 100 µF and 1 kΩ the output dips only about 0.8 V (the estimate Vp/(f R C), with f = 100 Hz, the ripple frequency of a full-wave output, gives 1 V). The diode now conducts only briefly near each peak.',
      conclusion:'Filter: large $RC$ → small ripple',ref:RE},
     {id:'bigC',title:'Bigger capacitor, full-wave',shot:'graphs',set:{...B,type:'full',C:470},focus:['C','R'],
      predict:{q:'Same capacitor and load: compared with half-wave, the full-wave ripple is about…',options:['half','the same','double'],answer:0,wrong:W['bigC']},

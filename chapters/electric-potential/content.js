@@ -86,7 +86,7 @@ export default {
      ref:C2+' · Potential due to a point charge'},
     {id:'dipole',title:'A dipole: a hill beside a well',shot:'main',layers:['main'],set:{...D,cfg:'dipole',q1:.05,d:16,px:0,py:10},focus:['d'],
      predict:{q:'Halfway between +q and −q, and anywhere on the line through that point perpendicular to the dipole, V is…',options:['positive','zero','negative'],answer:1,wrong:W['dipole']},
-     question:'Where is the potential of a dipole zero?',action:'Drag P along the white line midway between the charges. Then drag it toward each charge.',
+     question:'Where is the potential of a dipole zero?',action:'Drag P along the green line midway between the charges. Then drag it toward each charge.',
      expected:'On the bisector V = 0 everywhere, though E is not zero there (at the midpoint E = 1.4 × 10⁵ N/C). The V = 0 contour is that straight line.',
      conclusion:'Dipole: $V=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{p\\cos\\theta}{r^2}$ far away ($r\\gg a$); $V=0$ on the equatorial plane. $V=0$ does not mean $E=0$.',
      ref:C2+' · Potential due to an electric dipole'},

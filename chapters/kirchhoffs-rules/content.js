@@ -108,7 +108,7 @@ export default {
      conclusion:'Junction rule (charge is conserved): currents in = currents out. Loop rule (energy is conserved): the sum of emfs and IR drops round any closed loop is zero.',
      ref:C3+' · Kirchhoff’s rules'}],
   recap:{
-    formulas:['I=\\dfrac{\\varepsilon}{R+r}','V=\\varepsilon-Ir','\\varepsilon_{eq}=\\varepsilon_1+\\varepsilon_2,\;r_{eq}=r_1+r_2','\\varepsilon_{eq}=\\dfrac{\\varepsilon_1r_2+\\varepsilon_2r_1}{r_1+r_2}','\\sum I=0,\;\\sum(\\varepsilon-IR)=0'],
+    formulas:['I=\\dfrac{\\varepsilon}{R+r}','V=\\varepsilon-Ir','\\varepsilon_{eq}=\\varepsilon_1+\\varepsilon_2,\\;r_{eq}=r_1+r_2','\\varepsilon_{eq}=\\dfrac{\\varepsilon_1r_2+\\varepsilon_2r_1}{r_1+r_2}','\\sum I=0,\\;\\sum(\\varepsilon-IR)=0'],
     points:['Terminal voltage is less than the emf while the cell gives current.','A short circuit gives the largest current, ε/r.','A battery being charged has terminal voltage ε + Ir.','Cells in parallel: the weaker one can be charged by the stronger.','Kirchhoff’s rules come from conservation of charge and of energy.'],
     mistakes:['Using V = ε when current flows.','Adding internal resistances of cells in parallel.','Choosing a current direction and then distrusting a negative answer (it just means the other way).','Getting signs wrong when going round a loop through a cell.','Forgetting the internal resistance in the loop.'],
     exam:['Terminal voltage and maximum current of a cell.','Equivalent emf and internal resistance of cells in series and parallel.','Charging a battery through a resistor.','Branch currents in a two-loop network using Kirchhoff’s rules.']},

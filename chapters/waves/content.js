@@ -136,6 +136,6 @@ export default {
     {tag:'Board-style',q:'The tension in a string is made 4 times. The speed of transverse waves on it…',options:['doubles','becomes 4 times','halves','is unchanged'],answer:0,why:'$v\\propto\\sqrt T$, so $\\sqrt4=2$.',wrong:WQ[1]},
     {tag:'NCERT-type',q:'A pipe 20 cm long is closed at one end. With v = 340 m/s its fundamental is…',options:['850 Hz','425 Hz','212.5 Hz','1700 Hz'],answer:1,why:'$f=v/4L=340/0.8=425$ Hz.',wrong:WQ[2]},
     {tag:'JEE-style',q:'An open pipe has the same fundamental as a closed pipe of length L. The open pipe’s length is…',options:['L/2','L','2L','4L'],answer:2,why:'$v/2L\\prime=v/4L\\Rightarrow L\\prime=2L$.',wrong:WQ[3]},
-    {tag:'NEET-style',q:'Fork A (256 Hz) gives 4 beats/s with fork B. Waxing B makes 6 beats/s. B’s frequency was…',options:['260 Hz','252 Hz','250 Hz','262 Hz'],answer:1,why:'Wax lowers B. Beats grow only if B was below A: 252 → about 250 Hz gives 6.',wrong:WQ[4]},
+    {tag:'NEET-style',q:'Fork A (256 Hz) gives 4 beats/s with fork B. Waxing B lowers its frequency a little and makes 6 beats/s. B’s frequency was…',options:['260 Hz','252 Hz','250 Hz','262 Hz'],answer:1,why:'Wax lowers B. Beats grow only if B was below A: 252 → about 250 Hz gives 6.',wrong:WQ[4]},
     {tag:'Board-style',q:'A wave reflects from a rigid wall. The phase change on reflection is…',options:['0','π/2','π','2π'],answer:2,why:'A rigid end inverts the wave: phase change $\\pi$.',wrong:WQ[5]}]
 };

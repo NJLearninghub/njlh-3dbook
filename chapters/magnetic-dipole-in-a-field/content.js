@@ -108,7 +108,7 @@ export default {
      predict:{q:'An electric dipole of moment 4 × 10⁻⁹ C m is at 30° to a uniform field of 5 × 10⁴ N/C. The torque is…',options:['10⁻⁴ N m','2 × 10⁻⁴ N m','1.7 × 10⁻⁴ N m'],answer:0,wrong:W['electric']},
      question:'Is there anything new here, or have you seen these laws before?',action:'Compare the readouts with the magnet’s. Press the mode button to switch back.',
      expected:'τ = pE sin θ = 4 × 10⁻⁹ × 5 × 10⁴ × 0.5 = 10⁻⁴ N m. Every law is the same with p for m and E for B: τ = p × E, U = −p·E, stable along the field. One difference: a magnetic dipole cannot be split into separate poles.',
-     conclusion:'$\\vec\\tau=\\vec p\\times\\vec E,\;U=-\\vec p\\cdot\\vec E$, the twin of $\\vec\\tau=\\vec m\\times\\vec B,\;U=-\\vec m\\cdot\\vec B$.',
+     conclusion:'$\\vec\\tau=\\vec p\\times\\vec E,\\;U=-\\vec p\\cdot\\vec E$, the twin of $\\vec\\tau=\\vec m\\times\\vec B,\\;U=-\\vec m\\cdot\\vec B$.',
      ref:C5+' · The electrostatic analog; NCERT XII Ch 1 example'}],
   recap:{
     formulas:['\\tau=mB\\sin\\theta','U=-mB\\cos\\theta','W=mB(\\cos\\theta_1-\\cos\\theta_2)','m=NIA','T=2\\pi\\sqrt{I/mB}'],

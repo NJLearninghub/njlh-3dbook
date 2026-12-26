@@ -82,6 +82,9 @@ export function collidePath(p){const dt=5e-4,out=[];let t=0,x1=X1,x2=X2,v1=p.u1,
 const f1=v=>(+v).toFixed(1),f2=v=>(+v).toFixed(2);
 export function readouts(p,mode,st){const real=mode==='real';st=st||{};
   if(p.sys==='pull'){const r=pull(p),s=st.s??0,q=pullAt(p,st.t??0);
+    const up=p.F*Math.sin(rad(p.phi)),lift=up>p.m*G+1e-9;
+    if(lift)return{WF:q.WF,Wf:q.Wf,Kp:q.K,s,N:r.N,note:`F sin φ = ${f1(up)} N is more than the weight mg = ${f1(p.m*G)} N, so a real block would lift off the floor. This lab keeps it on the floor: lower F or φ.`};
+    if(Math.abs(r.Fx)<1e-9)return{WF:q.WF,Wf:q.Wf,Kp:q.K,s,N:r.N,note:'At 90° the pull is straight up: F cos φ = 0, so nothing pulls the block along the floor and the pull does no work.'};
     return{WF:q.WF,Wf:q.Wf,Kp:q.K,s,N:r.N,note:!r.moves?`F cos φ = ${f1(r.Fx)} N is not more than friction μN = ${f1(r.f)} N, so the block does not move and no work is done.`
       :`Only F cos φ = ${f1(r.Fx)} N acts along the motion. Over ${p.d} m: W_F = ${f1(r.WF)} J`+(p.mu?`, W_friction = ${f1(r.Wf)} J`:'')+`; gravity and N do no work (they are at 90° to the motion). Net work = ΔK = ${f1(r.K)} J.`}}
   if(p.sys==='spring'){const W=springWork(p),q=st.U!==undefined?st:spring(p,0,mode);

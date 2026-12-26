@@ -19,7 +19,7 @@ export const fmt=x=>{if(x==null||!isFinite(x))return'–';const a=Math.abs(x);re
 export const amps=i=>{const a=Math.abs(i);return a<1e-18?'0':a>=1e-3?fmt(i*1e3)+' mA':a>=1e-6?fmt(i*1e6)+' µA':fmt(i)+' A'};
 export const ohms=r=>r>=1e9?fmt(r)+' Ω':r>=1e6?fmt(r/1e6)+' MΩ':r>=1e3?fmt(r/1e3)+' kΩ':fmt(r)+' Ω';
 export function readouts(p){const V=p.V,b=bias(V);
-  return{bias:b==='none'?'no bias':b+' bias',bar:barrier(V)<.05?'nearly gone':fmt(barrier(V))+' V',w:fmt(width(V))+' × its width at zero bias',I:amps(I(V)),r:ohms(rdyn(V)),
+  return{bias:b==='none'?'no bias':b+' bias',bar:barrier(V)<.05?'nearly gone':fmt(barrier(V))+' V',w:fmt(width(V))+' × its width at zero bias',I:amps(I(V)),r:!(rdyn(V)<=1e15)?'more than 10¹⁵ Ω':ohms(rdyn(V)),
     note:b==='none'?'No battery: the depletion layer’s field balances diffusion, so no net current flows.':
       b==='forward'?(V<.55?'The barrier is lower but still high: only a trickle of current. Keep increasing V.':'Past about 0.6 to 0.7 V the barrier is small and the current shoots up: every extra 60 mV multiplies it about 10 times.'):
       'The battery pulls holes and electrons away from the junction: the depletion layer widens and only a tiny reverse current of minority carriers flows.'}}

@@ -37,5 +37,5 @@ export function readouts(p){const near=p.fin==='near',where=near?'at D = 25 cm':
     note:near?'With the image at the near point the eye strains a little but gets the most magnification, 1 + D/f.':'With the image at infinity the eye is relaxed; the magnification is D/f, one less.'};
   if(p.part==='compound'){const u=uo(p);return{uo:u==null?'–':sgn(u)+' cm',vo:fmt(vo(p))+' cm',ue:sgn(ue(p))+' cm',mo:u==null?'–':fmt(mo(p))+'×',me:fmt(me(p))+'×',m:u==null?'–':fmt(mc(p))+'×',L:fmt(tubeL(p))+' cm',img:where,
     note:u==null?'The eyepiece’s object point is closer than fo to the objective: no real intermediate image. Move the lenses apart.':'The objective makes a real, inverted, magnified image; the eyepiece magnifies that image again like a simple microscope.'}}
-  return{m:fmt(mt(p))+'×',len:fmt(lenT(p))+' cm',be:fmt(beta(p))+'°',img:where,moon:fmt(moonImage(p.Fo))+' cm',
+  return{m:fmt(mt(p))+'×',len:(+lenT(p).toFixed(1)).toString()+' cm',be:fmt(beta(p))+'°',img:where,moon:fmt(moonImage(p.Fo))+' cm',
     note:near?'Final image at the near point: a little more magnification, a slightly shorter tube.':'Normal adjustment: the two focal points meet, the rays leave parallel, and m = fo/fe.'}}

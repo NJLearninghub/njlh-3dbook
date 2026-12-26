@@ -103,7 +103,7 @@ export default {
     {id:'size',title:'Size and density',shot:'nucleus',set:{...B,k:25},focus:['k'],
      predict:{q:'NCERT example: an iron nucleus has density about…',options:['2.3 × 10¹⁷ kg/m³','7.9 × 10³ kg/m³','2.3 × 10⁸ kg/m³'],answer:0,wrong:W['size']},
      question:'How big is a nucleus, and how dense?',action:'Move the slider from ²H to ²³⁸U and read R and ρ.',
-     expected:'R = 1.2 A^(1/3) fm, so the volume goes as A: uranium is only 6.2 times wider than hydrogen. Every nucleus has the same density, about 2.3 × 10¹⁷ kg/m³, some 10¹⁴ times solid iron.',
+     expected:'R = 1.2 A^(1/3) fm, so the volume goes as A: uranium is only 4.9 times wider than ²H, since ∛(238/2) = 4.9. Every nucleus has the same density, about 2.3 × 10¹⁷ kg/m³, about 3 × 10¹³ times that of solid iron.',
      conclusion:'$R=R_0A^{1/3}$, $\\rho$ the same for all nuclei',ref:SZ+' (NCERT example)'},
     {id:'curve',title:'The binding energy curve',shot:'graph',set:{...B,k:16},focus:['k'],
      predict:{q:'Which nuclei hold each nucleon most tightly?',options:['middle ones, near iron','the lightest','the heaviest'],answer:0,wrong:W['curve']},

@@ -92,7 +92,7 @@ export default {
     {id:'gauss',title:'Gauss’s law for magnetism',shot:'magnet',layers:['magnet'],set:{...D,view:'gauss',gx:2,gr:1.4},focus:['gx','gr'],
      predict:{q:'A closed sphere surrounds only the N end of the magnet. The net magnetic flux out of it is…',options:['positive','negative','zero'],answer:2,wrong:W['gauss']},
      question:'What is the total flux out of a closed surface round one pole?',action:'Move the sphere with the sliders. Count the lines going out and coming in.',
-     expected:'Lines leave the sphere outside the magnet, but just as many enter it through the inside of the magnet. Lines out = lines in, wherever you put the sphere and however big it is. In electrostatics the flux out of a closed surface is q/ε₀; here it is always zero because there is no magnetic charge.',
+     expected:'Lines leave the sphere outside the magnet, but just as many enter it through the inside of the magnet. Lines out = lines in, wherever you put the sphere and however big it is (the count on screen holds while the sphere stays inside the drawn lines). In electrostatics the flux out of a closed surface is q/ε₀; here it is always zero because there is no magnetic charge.',
      conclusion:'$\\oint\\vec B\\cdot d\\vec S=0$ for every closed surface.',
      ref:C5+' · Magnetism and Gauss’s law'},
     {id:'probe',title:'Field on the axis and the equator',shot:'probe',layers:['magnet'],set:{...D,view:'probe'},focus:['r','m'],

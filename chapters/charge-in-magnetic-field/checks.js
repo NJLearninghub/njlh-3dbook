@@ -16,4 +16,6 @@ export default [
   {name:'…but the radius doubles',got:()=>M.motion(P({v:60})).r/M.motion(ex).r,want:2,tol:1e-12},
   {name:'proton at the same speed: radius larger by the mass ratio 1835',got:()=>M.motion(P({part:'p'})).r/M.motion(ex).r,want:1.67e-27/9.1e-31,tol:1e-12},
   {name:'limiting case: v along B → no force, no circle',got:()=>M.motion(P({th:0})).F+M.motion(P({th:0})).r,want:0,tol:1e-12,abs:true},
-  {name:'r = mv/qB is the same as F = mv²/r (force supplies the centripetal force)',got:()=>{const k=M.motion(ex);return k.F*k.r/(9.1e-31*(30e6)**2)},want:1,tol:1e-12}];
+  {name:'r = mv/qB is the same as F = mv²/r (force supplies the centripetal force)',got:()=>{const k=M.motion(ex);return k.F*k.r/(9.1e-31*(30e6)**2)},want:1,tol:1e-12},
+  {name:'readout: the force shows its real size (about 2.9 × 10⁻¹⁵ N for the electron), not 0',got:()=>+M.readouts(P({})).F.startsWith('0')?0:1,want:1,tol:1e-12},
+  {name:'readout: v along B shows F = 0 N',got:()=>M.readouts(P({th:0})).F==='0 N'?1:0,want:1,tol:1e-12}];

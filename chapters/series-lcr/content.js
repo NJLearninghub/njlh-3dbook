@@ -76,7 +76,7 @@ export default {
     {id:'rc',title:'Voltages add as arrows',shot:'main',set:{...D},focus:['R','C'],
      predict:{q:'200 Ω and 15.0 μF in series on 220 V, 50 Hz. The voltage across the resistor is 151 V. Across the capacitor it is about…',options:['160 V','69 V','220 V'],answer:0,wrong:W['rc']},
      question:'Why don’t VR and VC add up to 220 V?',action:'Look at the phasor diagram: VR along the current, VC at right angles.',
-     expected:'XC = 212 Ω, Z = √(200² + 212²) = 292 Ω, I = 0.755 A, VR = 151 V, VC = 160 V (NCERT prints 160.3 V from the rounded current). 151 + 160 is more than 220, but they peak at different moments: as arrows at 90°, √(151² + 160²) = 220 V.',
+     expected:'XC = 212 Ω, Z = √(200² + 212²) = 292 Ω, I = 0.754 A (NCERT rounds it to 0.755 A), VR = 151 V, VC = 160 V (NCERT prints 160.3 V from the rounded current). 151 + 160 is more than 220, but they peak at different moments: as arrows at 90°, √(151² + 160²) = 220 V.',
      conclusion:'$V=\\sqrt{V_R^2+(V_L-V_C)^2}$',ref:C7+' · Series LCR: phasor-diagram solution (NCERT example)'},
     {id:'lcr',title:'Impedance and phase',shot:'main',set:{...E8},auto:'go',focus:['L','C'],
      predict:{q:'R = 3 Ω, XL = 8 Ω, XC = 4 Ω. The impedance Z is…',options:['5 Ω','15 Ω','7 Ω'],answer:0,wrong:W['lcr']},

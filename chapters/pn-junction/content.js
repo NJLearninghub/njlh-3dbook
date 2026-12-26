@@ -91,7 +91,7 @@ export default {
      conclusion:'Forward: barrier $V_0-V$, layer narrower',ref:FB},
     {id:'knee',title:'Past the knee',shot:'graph',set:{V:.7},focus:['V'],
      predict:{q:'Going from 0.70 V to 0.76 V forward, the current…',options:['rises about 10 times','rises about 9%','stays the same'],answer:0,wrong:W['knee']},
-     question:'Why does the current suddenly shoot up?',action:'Move V between 0.6 and 0.75 V.',
+     question:'Why does the current suddenly shoot up?',action:'Move V between 0.6 and 0.76 V.',
      expected:'Near 0.7 V the barrier is small and carriers flood across: the current rises exponentially, about 10 times for every 60 mV. This knee (threshold) voltage is about 0.7 V for silicon (about 0.2 V for germanium).',
      conclusion:'Knee ≈ 0.7 V (Si)',ref:FB},
     {id:'reverse',title:'Reverse bias',shot:'main',set:{V:-2.1},focus:['V'],
