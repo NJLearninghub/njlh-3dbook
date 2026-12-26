@@ -1,5 +1,39 @@
 // Content: text, guided steps, NCERT mapping, quiz. Data only.
 const R='NCERT Maths XII Part II · Ch 13 Probability · §13.5 Bayes’ Theorem';
+// Wrong-answer pop-ups (engine/feedback.js): one entry per option, null on the right answer.
+// This lab has no step predicts, so W is empty.
+const W={};
+const WQ=[
+  [{idea:'P(+|D) and P(D|+) are the same thing.',tempting:'The test catches 90% of cases, so a positive feels 90% sure.',
+      physics:'90% is P(+|D): of the 10 ill people, 9 test positive. But 89 of the 990 healthy also test positive. Of the 98 positives only 9 are ill: P(D|+) = 0.009/0.0981 ≈ 9.2%. Read the bar at the front.'},
+    {idea:'A positive leaves it a toss-up between ill and healthy.',tempting:'There are two possibilities, ill or not, so 50% sounds fair.',
+      physics:'Two outcomes need not be equally likely. Counting the crowd: 9 true positives against 89 false positives, so 9/98 ≈ 9%. The lab reaches about 50% only after a second positive test.'},null,
+    {idea:'The test result changes nothing, so it stays at the prior.',tempting:'1% is the only number given about who is ill.',
+      physics:'A positive is evidence. The ill are 1% of the crowd but 9 of the 98 positives, so the chance rises from 1% to about 9.2%. Watch the bar: red is true +, orange is false +.'}],
+  [null,{idea:'Found the chance for Bag I instead of Bag II.',tempting:'The two answers sit side by side, and both come from the same working.',
+      physics:'P(Bag I | red) = (½ × 3/7)/(68/154) = 33/68. The question asks for Bag II: (½ × 5/11)/(½ × 3/7 + ½ × 5/11) = 35/68. Check: 33/68 + 35/68 = 1.'},
+    {idea:'Used P(red | Bag II) for P(Bag II | red).',tempting:'5/11 is the share of red balls in Bag II, and it reads like “Bag II and red”.',
+      physics:'5/11 is the chance of red given Bag II. The question turns it round. Weigh each bag by ½ and share out the red: (35/154)/(68/154) = 35/68.'},
+    {idea:'Drawing a red ball tells us nothing about the bag.',tempting:'The bag was picked at random, so ½ feels settled.',
+      physics:'½ is the prior. Red is a bigger share of Bag II (5/11 ≈ 0.45) than of Bag I (3/7 ≈ 0.43), so a red ball tilts the odds slightly to Bag II: 35/68 ≈ 0.51.'}],
+  [{idea:'The causes must be independent of each other.',tempting:'Independence is the other big idea of the chapter, and the word sounds right.',
+      physics:'Two mutually exclusive events with P > 0 are never independent: P(E₁ ∩ E₂) = 0, not P(E₁)P(E₂). Bayes needs a partition, so that P(A) = Σ P(E_j)P(A|E_j). D and D′ in the lab are exclusive, not independent.'},null,
+    {idea:'The causes must be equally likely.',tempting:'Many textbook problems pick a bag at random, so the priors come out equal.',
+      physics:'Bayes works with any priors. In the bags step the die gives 1/2, 1/3, 1/6, and in the disease case P(D) = 0.01 against 0.99. Weighing unequal priors is exactly what the theorem does.'},
+    {idea:'The causes must sit inside the evidence A.',tempting:'A appears in every term of the formula, so the E’s seem to belong to it.',
+      physics:'The E’s split the whole sample space, not A. A is any event with P(A) > 0 that can happen with the E’s. In the lab, D and D′ split all 1000 people, and the positives come from both.'}],
+  [{idea:'With an even prior, the test changes nothing.',tempting:'0.5 is the given prior, and it looks like a tie that nothing breaks.',
+      physics:'The positive breaks the tie. P(D)P(+|D) = 0.45 and P(D′)P(+|D′) = 0.05, so P(D|+) = 0.45/0.5 = 0.9. Set P(D) = 50%, P(+|D) = 90%, P(+|D′) = 10% and read P(D|+).'},
+    {idea:'Forgot to multiply the false-positive rate by P(D′).',tempting:'P(+|D′) = 0.1 is given ready, and it is easy to drop it in as it is.',
+      physics:'0.45/(0.45 + 0.1) = 0.82 skips the weight. Each term needs its prior: P(D′)P(+|D′) = 0.5 × 0.1 = 0.05, so P(D|+) = 0.45/(0.45 + 0.05) = 0.9.'},null,
+    {idea:'Took 1 − P(D′)P(+|D′) = 1 − 0.05.',tempting:'0.05 is the false-positive share, so taking it from 1 feels like what is left.',
+      physics:'1 − 0.05 counts everyone who is not a false positive, including all who tested negative. Bayes keeps only the positives: 0.45 out of 0.45 + 0.05 = 0.5, so P(D|+) = 0.9.'}],
+  [null,{idea:'Found the share for B or C instead of A.',tempting:'B and C both give 0.006, the biggest shares, so 6/17 stands out.',
+      physics:'B and C each give 0.006 of the 0.017 defective share, so 6/17 is P(B|def) or P(C|def). A gives 0.5 × 0.01 = 0.005: P(A|def) = 0.005/0.017 = 5/17.'},
+    {idea:'Three machines, so each is equally likely.',tempting:'With three causes, a third each sounds fair.',
+      physics:'The machines make different shares and have different defect rates. Weigh each: 0.005, 0.006, 0.006, total 0.017. P(A|def) = 0.005/0.017 = 5/17 ≈ 0.29.'},
+    {idea:'Used A’s share of all bolts, the prior.',tempting:'A makes half the bolts, so half the defective ones seem to be A’s.',
+      physics:'A has the lowest defect rate, 1%, so it makes fewer than half the defective bolts: 0.5 × 0.01 = 0.005 of 0.017. P(A|def) = 5/17 ≈ 0.29.'}]];
 export default {
   slug:'bayes-theorem', title:'Bayes’ Theorem', subject:'maths', class:12, stage:'paper',
   ncert:{chapter:13,chapterTitle:'Probability',section:'13.5',ref:R},
@@ -38,9 +72,9 @@ export default {
      expected:'With a few hundred draws the orange bars settle near 0.35, 0.35, 0.29.',
      conclusion:'Posterior probability = long-run share of the evidence explained by each cause. This is the frequency meaning of Bayes’ theorem.'}],
   quiz:[
-    {q:'1% have a disease; a test detects 90% of cases and gives 9% false positives. P(disease | positive) is about…',options:['90%','50%','9%','1%'],answer:2,why:'$\\dfrac{0.01\\times0.9}{0.01\\times0.9+0.99\\times0.09}=\\dfrac{0.009}{0.0981}\\approx0.092$.'},
-    {q:'Bag I has 3 red, 4 black balls; Bag II has 5 red, 6 black. A bag is chosen at random and a red ball is drawn. P(it came from Bag II) = ?',options:['$\\frac{35}{68}$','$\\frac{33}{68}$','$\\frac{5}{11}$','$\\frac12$'],answer:0,why:'$\\dfrac{\\frac12\\cdot\\frac5{11}}{\\frac12\\cdot\\frac37+\\frac12\\cdot\\frac5{11}}=\\dfrac{35}{68}$.'},
-    {q:'In Bayes’ theorem the events $E_1,\\dots,E_n$ must be…',options:['independent','a partition: mutually exclusive, exhaustive, each with P > 0','equally likely','subsets of A'],answer:1,why:'They must partition the sample space (NCERT §13.5), so that $P(A)=\\sum P(E_j)P(A\\mid E_j)$.'},
-    {q:'Prior P(D) = 0.5, P(+|D) = 0.9, P(+|D′) = 0.1. After one positive test, P(D|+) = ?',options:['0.5','0.82','0.9','0.95'],answer:2,why:'$\\dfrac{0.45}{0.45+0.05}=0.9$.'},
-    {q:'(JEE) Machines A, B, C make 50%, 30%, 20% of bolts; 1%, 2%, 3% of their bolts are defective. A bolt is defective. P(made by A) = ?',options:['$\\frac{5}{17}$','$\\frac{6}{17}$','$\\frac13$','$\\frac12$'],answer:0,why:'$P(\\text{def})=0.005+0.006+0.006=0.017$, so $P(A\\mid\\text{def})=\\dfrac{0.005}{0.017}=\\dfrac5{17}$.'}]
+    {q:'1% have a disease; a test detects 90% of cases and gives 9% false positives. P(disease | positive) is about…',options:['90%','50%','9%','1%'],answer:2,why:'$\\dfrac{0.01\\times0.9}{0.01\\times0.9+0.99\\times0.09}=\\dfrac{0.009}{0.0981}\\approx0.092$.',wrong:WQ[0]},
+    {q:'Bag I has 3 red, 4 black balls; Bag II has 5 red, 6 black. A bag is chosen at random and a red ball is drawn. P(it came from Bag II) = ?',options:['$\\frac{35}{68}$','$\\frac{33}{68}$','$\\frac{5}{11}$','$\\frac12$'],answer:0,why:'$\\dfrac{\\frac12\\cdot\\frac5{11}}{\\frac12\\cdot\\frac37+\\frac12\\cdot\\frac5{11}}=\\dfrac{35}{68}$.',wrong:WQ[1]},
+    {q:'In Bayes’ theorem the events $E_1,\\dots,E_n$ must be…',options:['independent','a partition: mutually exclusive, exhaustive, each with P > 0','equally likely','subsets of A'],answer:1,why:'They must partition the sample space (NCERT §13.5), so that $P(A)=\\sum P(E_j)P(A\\mid E_j)$.',wrong:WQ[2]},
+    {q:'Prior P(D) = 0.5, P(+|D) = 0.9, P(+|D′) = 0.1. After one positive test, P(D|+) = ?',options:['0.5','0.82','0.9','0.95'],answer:2,why:'$\\dfrac{0.45}{0.45+0.05}=0.9$.',wrong:WQ[3]},
+    {q:'(JEE) Machines A, B, C make 50%, 30%, 20% of bolts; 1%, 2%, 3% of their bolts are defective. A bolt is defective. P(made by A) = ?',options:['$\\frac{5}{17}$','$\\frac{6}{17}$','$\\frac13$','$\\frac12$'],answer:0,why:'$P(\\text{def})=0.005+0.006+0.006=0.017$, so $P(A\\mid\\text{def})=\\dfrac{0.005}{0.017}=\\dfrac5{17}$.',wrong:WQ[4]}]
 };
