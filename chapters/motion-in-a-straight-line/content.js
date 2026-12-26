@@ -47,7 +47,7 @@ const WQ=[
   [{idea:'The area under v–t gives the acceleration.',tempting:'The v–t graph is where you find acceleration, so it is easy to mix up slope and area.',
       physics:'Acceleration is the slope of the v–t line. The area is v × t, with units m/s × s = m: a displacement. In the lab at 5 s the green area, 25 m, matches x.'},null,
     {idea:'The area of a velocity graph is a speed.',tempting:'The whole graph is about speed.',
-      physics:'Speed is the height of the graph at an instant. The area multiplies v by t: m/s × s = m, a displacement. In the lab the green area at 5 s reads 25 m, the same as x.'},
+      physics:'The height of the graph at an instant is the velocity; its size is the speed. The area multiplies v by t: m/s × s = m, a displacement. In the lab the green area at 5 s reads 25 m, the same as x.'},
     {idea:'An unusual word may be the trick answer.',tempting:'Jerk does belong to the same family as velocity and acceleration.',
       physics:'Jerk is how fast acceleration changes, the slope of an a–t graph. The area under a v–t graph has units m/s × s = m, so it is the displacement.'}],
   [{idea:'Took the time to reach the top, u/g.',tempting:'2 s is the first time the working gives.',

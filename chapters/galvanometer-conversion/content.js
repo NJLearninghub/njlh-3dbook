@@ -6,10 +6,10 @@ const GC_IDEAL={idea:'A meter just reads the current; it does not change it.',te
   physics:'This coil has 60 Ω, twenty times the 3 Ω in the circuit. In series it raises the total to 63 Ω, so I = 3/63 = 0.048 A. Read “current in circuit”: 47.6 mA, not 1 A.'};
 const W={
   bare:[GC_IDEAL,null,
-    {idea:'Divided the wrong way round: 60/3 = 20.',tempting:'60 and 3 are the two numbers that stand out.',
-      physics:'60/3 has units of Ω per V, not amperes. A resistor in series can only lower the current: I = E/(R + G) = 3/63 = 0.048 A.'}],
+    {idea:'Divided 60 by 3, which is not a current.',tempting:'60 and 3 are the two numbers that stand out.',
+      physics:'60 Ω/3 Ω = 20 is only a ratio of resistances, with no unit. Adding a resistor in series can only lower the current: I = E/(R + G) = 3/63 = 0.048 A, less than the 1 A without the coil.'}],
   shunt:[{idea:'All the current still has to pass through the 60 Ω coil.',tempting:'The coil is still in the circuit, so its 60 Ω seems to still limit the current.',
-      physics:'In parallel the current can go round the coil through S. 60 Ω and 0.02 Ω in parallel is 0.02 Ω, so I = 3/3.02 = 0.99 A. Watch the dots: almost all of them flow through the shunt.'},null,
+      physics:'In parallel the current can go round the coil through S. 60 Ω and 0.02 Ω in parallel is 0.02 Ω, so I = 3/3.02 = 0.99 A. Watch the dots: they race through the shunt and only creep through the coil.'},null,
     {idea:'A second path adds extra current, so it can go above 1 A.',tempting:'More paths often do mean more current.',
       physics:'More paths lower the meter’s resistance, but the 3 Ω resistor is still there. The current can never be more than 3/3 = 1 A. With the meter it is 3/3.02 = 0.99 A.'}],
   range:[null,{idea:'A slip by a factor of 100.',tempting:'0.6 Ω is still small, so it looks like a shunt.',

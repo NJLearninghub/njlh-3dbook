@@ -6,14 +6,14 @@ const D={mode:'cell',E1:10,r1:3,E2:2,r2:.3,R:17,rev:false,flow:true};
 const CHARGE='Charging: current is pushed into the + terminal, against the emf, so the supply must give ε and also the drop Ir across r: V = ε + Ir.';
 const W={
   terminal:[{idea:'A cell always gives its full emf, whatever the current.',tempting:'The label says 10 V, and with no current a voltmeter does read 10 V.',
-      physics:'With 0.5 A flowing, the cell’s own 3 Ω uses Ir = 1.5 V inside it, leaving 8.5 V for the resistor. A cell keeps a fixed emf, not a fixed voltage or current: change R and both I and V change.'},null,
+      physics:'With 0.5 A flowing, the cell’s own 3 Ω uses Ir = 1.5 V inside it, leaving 8.5 V for the resistor. A cell keeps a fixed emf, not a fixed terminal voltage or current: change R and both I and V change.'},null,
     {idea:'Ir is the voltage across the resistor.',tempting:'Ir is the product you just worked out, so it looks like the answer.',
       physics:'Ir = 1.5 V is used up inside the cell, across its own 3 Ω. The resistor gets the rest: 10 − 1.5 = 8.5 V. Check: 0.5 A × 17 Ω = 8.5 V.'}],
   short:[{idea:'The current comes out as the same number as the emf.',tempting:'12 is the only number written on the battery.',
       physics:'With R = 0 the only resistance left in the loop is the battery’s own: I = ε/r = 12/0.4 = 30 A. Turn R down to 0 and read I.'},null,
     {idea:'A short circuit has zero resistance, so the current is infinite.',tempting:'I = V/R with R = 0 looks like dividing by zero.',
       physics:'The battery’s internal resistance is still in the loop: I = ε/(R + r) = 12/(0 + 0.4) = 30 A, and the terminal voltage falls to 0.'}],
-  series:[{idea:'Only one cell’s emf was counted (1.5 V).',tempting:'It can feel as if the current is set by one cell, the weaker one.',
+  series:[{idea:'Only one cell’s emf was counted: 1.5 V over 3 Ω gives 0.5 A.',tempting:'It can feel as if the current is set by one cell, the weaker one.',
       physics:'In series both emfs push the same way: ε = 1.5 + 2.0 = 3.5 V. The internal resistances add too, r = 0.5 Ω, so I = 3.5/(3 + 0.5) = 1.0 A.'},null,
     {idea:'The internal resistances were left out.',tempting:'The cells’ resistances are small, so they seem not to matter.',
       physics:'The same current flows through both cells, so their r = 0.2 + 0.3 = 0.5 Ω is part of the loop: I = 3.5/(3 + 0.5) = 1.0 A. 3.5/3 = 1.17 A leaves r out.'}],
@@ -26,7 +26,7 @@ const W={
     {idea:'Took the plain average of 1.5 V and 2.0 V.',tempting:'Halfway feels fair for two cells side by side.',
       physics:'It is an average weighted by the other cell’s internal resistance: (ε₁r₂ + ε₂r₁)/(r₁ + r₂) = (0.45 + 0.40)/0.5 = 1.7 V. The plain average is right only when r₁ = r₂.'}],
   network:[{idea:'Every cell pushes current out of its + terminal.',tempting:'That is what a cell does in a simple circuit on its own.',
-      physics:'The junction sits at 8 V (1.33 A × 6 Ω), more than the 6 V cell’s emf of 6 V. So current flows into the 6 V cell’s + terminal: I₂ = −0.67 A, and it is being charged.'},null,
+      physics:'The junction sits at 8 V (1.33 A × 6 Ω), more than the 6 V cell’s emf. So current flows into the 6 V cell’s + terminal: I₂ = −0.67 A, and it is being charged.'},null,
     {idea:'The weaker cell just sits idle next to the stronger one.',tempting:'It feels as if the bigger battery takes over and the small one switches off.',
       physics:'A cell carries no current only if the voltage across it equals its emf. The junction is at 8 V, not 6 V, so (8 − 6)/3 = 0.67 A flows into it. Set R = 2 Ω: only there is I₂ zero.'}]};
 const WQ=[

@@ -32,7 +32,7 @@ const W={
     {idea:'Ending on the lowest level means low energy and long waves.',tempting:'n = 1 is the “lowest” level, and low sounds like low energy.',
       physics:'What counts is the size of the drop. Landing on n = 1 means crossing the widest gap, at least 10.2 eV, so the light is ultraviolet. Infrared comes from small drops, like those ending on n = 3.'}],
   wave:[null,{idea:'The electron wave need not fit the orbit exactly.',tempting:'A wave on a loop seems free to have any length.',
-      physics:'Bohr’s orbits are those where the wave joins up smoothly with itself, a standing wave: 2πrₙ = nλ, a whole number. On n = 3 that is exactly 3. Press “Show the electron wave” and count.'},
+      physics:'Bohr’s orbits are those where the wave joins up smoothly with itself, a standing wave: 2πrₙ = nλ, a whole number. On n = 3 that is exactly 3. Count the waves drawn round the n = 3 orbit.'},
     {idea:'The count goes as n², like the radius.',tempting:'The radius goes as n², so the distance round seems to as well.',
       physics:'The orbit length does grow as n², but λ = h/(mv) grows too, because v = v₁/n, so λ ∝ n. The count 2πrₙ/λ goes as n²/n = n: exactly 3 on n = 3.'}]};
 const WQ=[

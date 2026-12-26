@@ -40,9 +40,9 @@ const W={
       physics:'The two ²H nuclei were already bound by 4 × 1.11 = 4.4 MeV. Only the increase comes out: 28.3 − 4.4 ≈ 24 MeV (23.8 MeV in the lab).'}],
   iron:[null,
     {idea:'Any nuclear change of a big nucleus gives out energy.',tempting:'Both fission and fusion give out energy, so it feels as if every reaction does.',
-      physics:'Energy comes out only when nucleons end up more tightly bound. ⁵⁶Fe is at the top, 8.79 MeV. Pieces near A = 28 (8.45 MeV) or a nucleus near A = 120 (8.51 MeV) are less bound, so energy must go in.'},
+      physics:'Energy comes out only when nucleons end up more tightly bound. ⁵⁶Fe, 8.79 MeV, is at the top with nickel. Pieces near A = 28 (8.45 MeV) or a nucleus near A = 120 (8.51 MeV) are less bound, so energy must go in.'},
     {idea:'Iron is heavy, so splitting it works like uranium.',tempting:'Iron feels like a heavy metal, and splitting heavy nuclei gives energy.',
-      physics:'Splitting pays only on the right of the peak, where pieces climb the curve. Iron is at the peak: pieces near A = 28 hold 8.45 MeV per nucleon, less than iron’s 8.79 MeV.'}]};
+      physics:'Splitting pays only on the right of the peak, where pieces climb the curve. Iron sits at the peak with nickel: pieces near A = 28 hold 8.45 MeV per nucleon, less than iron’s 8.79 MeV.'}]};
 const WQ=[
   [null,
     {idea:'Used 1 gram in E = mc².',tempting:'9 × 10¹³ J is a number that appears with E = mc² in many books.',

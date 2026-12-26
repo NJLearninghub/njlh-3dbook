@@ -21,7 +21,7 @@ const W={
     {idea:'The image moves in step with the object, closer and smaller.',tempting:'Things that come closer usually look as if everything moves with them.',
       physics:'For a real image the object and image move opposite ways. Object at 60 cm: image at 20 cm, m = −1/3. At 30 cm (C): image at 30 cm, m = −1. At 20 cm: image at 60 cm, m = −3. Watch the red candle run away and grow.'},
     {idea:'The image stays at the focus.',tempting:'Light “focuses” at F, so the image seems tied to it.',
-      physics:'Only an object far away gives an image at F. As the object comes in, v changes: 20 cm, then 30 cm at C, then 60 cm at 20 cm. Pause and drag the object to see v move.'}],
+      physics:'Only an object far away gives an image at F. As the object comes in, v changes: 20 cm, then 30 cm with the object at C, then 60 cm with the object at 20 cm. Pause and drag the object to see v move.'}],
   vm:[null,
     {idea:'A convex mirror can give a real, inverted image, like a concave one.',tempting:'Both are curved mirrors, so they seem to work the same way.',
       physics:ML_VM+' Here v = +10 cm, m = +1/3. Drag the object from far to near: the image never comes out in front.'},

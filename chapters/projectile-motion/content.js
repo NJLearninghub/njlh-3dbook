@@ -7,7 +7,7 @@ const PJ_VERT={idea:'At the top the ball is turning from up to down, so its velo
   physics:'Velocity points along the path. At the top the path is flat, so v is horizontal: v_y = 0 and only v_x = u cos θ is left. Pause near H: only the blue arrow remains.'};
 const PJ_30={idea:'A flatter throw goes farther.',tempting:'A low throw puts more of the speed into going forward: 17.3 m/s at 30° against 14.1 m/s at 45°.',
   physics:'But it lands sooner: 2.04 s against 2.89 s. R = u² sin 2θ/g gives 35.4 m at 30° and 40.8 m at 45° (u = 20 m/s). Drag θ and watch R peak at 45°.'};
-const PJ_60={idea:'A higher throw stays up longer, so it goes farther.',tempting:'At 60° the ball does stay up longest of these, 3.54 s.',
+const PJ_60={idea:'A higher throw stays up longer, so it goes farther.',tempting:'At 60° the ball does stay up longest of these, 3.53 s.',
   physics:'But it moves forward at only 10.0 m/s. R = u² sin 2θ/g gives 35.4 m at 60°, the same as 30° and less than 40.8 m at 45° (u = 20 m/s).'};
 const PJ_STEEP={idea:'The steepest throw goes farthest.',tempting:'The time of flight keeps growing as θ grows.',
   physics:'Steeper throws move forward more and more slowly. Straight up, v_x = 0 and the ball lands back at the cannon: R = 0. At 20 m/s, R is 40.8 m at 45° but only 20.4 m at 75°.'};
@@ -24,8 +24,8 @@ const W={
   top:[PJ_ZERO,null,PJ_VERT],
   range45:[PJ_30,null,PJ_60,PJ_STEEP],
   complement:[null,
-    {idea:'The higher throw stays up longer, so it lands farther.',tempting:'The 60° ball does stay up much longer: 3.54 s against 2.04 s.',
-      physics:'But it moves forward more slowly: 10.0 m/s against 17.3 m/s. 10.0 × 3.54 and 17.3 × 2.04 both give 35.4 m. In the formula, sin 120° = sin 60°. Fire with “θ vs 90°−θ” on.'},
+    {idea:'The higher throw stays up longer, so it lands farther.',tempting:'The 60° ball does stay up much longer: 3.53 s against 2.04 s.',
+      physics:'But it moves forward more slowly: 10.0 m/s against 17.3 m/s. 10.0 × 3.53 and 17.3 × 2.04 both give about 35.4 m. In the formula, sin 120° = sin 60°. Fire with “θ vs 90°−θ” on.'},
     {idea:'The faster forward throw lands farther.',tempting:'The 30° ball does move forward faster: 17.3 m/s against 10.0 m/s.',
       physics:'But it comes down sooner: 2.04 s against 3.54 s. Both give R = 35.4 m, because sin 60° = sin 120°. Fire with “θ vs 90°−θ” on: the two land at the same point.'}],
   height:[{idea:'45° is always the best angle.',tempting:'R = u² sin 2θ/g peaks at 45°, the best-known result of the chapter.',

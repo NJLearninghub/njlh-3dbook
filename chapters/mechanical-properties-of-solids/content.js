@@ -30,7 +30,7 @@ const W={
   shear:[{idea:'A slip in the working.',tempting:'Shear has three lengths (50 cm, 50 cm, 10 cm), and it is easy to use the wrong one.',
       physics:'The force acts on the top face, 0.5 m × 0.1 m = 0.05 m², so the shear stress is 9 × 10⁴/0.05 = 1.8 MPa. θ = 1.8 MPa ÷ 5.6 GPa = 3.2 × 10⁻⁴ rad. The top is 0.5 m up, so it slides 0.5 × 3.2 × 10⁻⁴ m = 0.16 mm.'},null,
     {idea:'Lead is soft, so it must slide a lot.',tempting:'Lead feels soft and is easy to dent, so a big shift seems right.',
-      physics:'Lead is soft for a metal, but G is still 5.6 GPa. Stress 1.8 MPa ÷ 5.6 GPa = 3.2 × 10⁻⁴ rad, and 0.5 m × 3.2 × 10⁻⁴ = 0.16 mm. Press Slab: steel (84 GPa) slides 15 times less.'}],
+      physics:'Lead is soft for a metal, but G is still 5.6 GPa. Stress 1.8 MPa ÷ 5.6 GPa = 3.2 × 10⁻⁴ rad, and 0.5 m × 3.2 × 10⁻⁴ = 0.16 mm. Press Slab until it reads steel (84 GPa): it slides 15 times less.'}],
   bulk:[{idea:'Water is almost incompressible, so the squeeze must be tiny.',tempting:'We are often told that liquids hardly compress.',
       physics:'Water is hard to squeeze, but 3000 m of it presses with p = hρg = 2.94 × 10⁷ Pa, about 290 atmospheres. ΔV/V = p/B = 2.94 × 10⁷ ÷ 2.2 × 10⁹ = 1.34%.'},null,
     {idea:'A liquid squeezes easily, a bit like a gas.',tempting:'About 290 atmospheres is an enormous pressure.',

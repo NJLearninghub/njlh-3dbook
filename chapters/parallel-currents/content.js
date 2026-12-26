@@ -20,7 +20,7 @@ const W={
   oppose:[{idea:'Reversing a current makes the pull stronger.',tempting:'Changing the current feels as if it should change how hard they pull.',
       physics:'Reversing I_b reverses I_b L × B_a, so the force flips direction and keeps its size: still 2 × 10⁻⁴ N per metre, now away from a. Press the button and watch the red arrows turn round.'},null,
     {idea:'Opposite currents cancel, so there is no force.',tempting:'Equal currents in opposite directions sound as if they should undo each other.',
-      physics:'The fields add or cancel in places, but each wire still sits in the other’s field at right angles to its current. The force on b is I_b L B_a = 2 × 10⁻⁴ N per metre, now pushing the wires apart.'}],
+      physics:'The fields add or cancel in places, but each wire still sits in the other’s field at right angles to its current. The force on b is F/L = I_b B_a = 2 × 10⁻⁴ N per metre, now pushing the wires apart.'}],
   distance:[{idea:'The force falls as 1/d², like the force between charges.',tempting:'Coulomb’s law and gravity both go as 1/d², so the inverse square is the pattern that comes to mind.',
       physics:'The field of a long straight wire falls as 1/d, not 1/d², so the force does too. Doubling d from 5 cm to 10 cm halves 4 × 10⁻⁴ N to 2 × 10⁻⁴ N. Set d = 10 cm and read the force per metre.'},null,
     {idea:'The distance does not change the force.',tempting:'The currents stay the same, and they seem to be what sets the force.',
@@ -67,7 +67,7 @@ const WQ=[
       physics:'9 × 10⁹ N m²/C² is 1/4πε₀, from Coulomb’s law between charges. The force between currents uses μ₀/2π = 2 × 10⁻⁷ N/A², giving 2 × 10⁻⁷ N per metre.'}],
   [null,{idea:'The power of A was turned upside down.',tempting:'Both N and A appear, so the sign of the power is easy to miss.',
       physics:'From F/L = μ₀I²/2πd, μ₀ = 2πd(F/L)/I². The current is squared on the bottom, so the unit is N/A² = N A⁻².'},
-    {idea:'The whole unit was turned upside down.',tempting:'Rearranging the formula can flip it by mistake.',
+    {idea:'The unit was turned upside down and the square on A was lost.',tempting:'Rearranging the formula can flip it by mistake.',
       physics:'μ₀ = 2πd(F/L)/I². Force per metre times metre gives N, divided by A²: N A⁻². Check with the ampere: μ₀/2π = 2 × 10⁻⁷ N/A².'},
     {idea:'A slip in rearranging the formula.',tempting:'N, m and A all appear somewhere in the formula, so each seems to belong.',
       physics:'μ₀ = 2πd(F/L)/I². The d in metres cancels the “per metre” of F/L, leaving N, and the current is squared on the bottom: N/A² = N A⁻².'}]];

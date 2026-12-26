@@ -5,7 +5,7 @@ const C4='NCERT Physics XII · Ch 4 Moving Charges and Magnetism';
 const D={I:2,N:30,B:.25,k:2.7,Rg:10,type:'pivot',field:'radial',view:'assembled',cut:'none',forces:true};
 // Wrong-answer pop-ups (engine/feedback.js): one entry per option, null on the right answer.
 const CORE_FIXED={idea:'The iron core turns with the coil.',tempting:'The core sits right inside the coil, so it looks like part of the moving piece.',
-  physics:'The core is held still by a brass bracket through the gap between the pole tips, with 1 mm of air between it and the coil. It is a round cylinder in the middle of the field, so the field gives it no turn. Watch it stay put as I changes.'};
+  physics:'The core is held still by a brass bracket through the gap between the pole tips, with 1 mm of air between it and the coil. It only shapes the field. Watch it stay put as I changes.'};
 const BEAM_RULE='Turning the mirror by φ turns its normal by φ. The incoming beam stays put, so the angle of incidence changes by φ and so does the angle of reflection: the beam swings by 2φ.';
 const W={
   look:[{idea:'The magnet swings, like a compass needle.',tempting:'In a compass it is the magnet that turns, and the magnet is the biggest part here.',
@@ -14,14 +14,14 @@ const W={
     {idea:'The curved pole pieces swing round to follow the coil.',tempting:'They wrap round the coil, so they look as if they move with it.',
       physics:'They are soft iron fixed to the magnet’s ends and never move. Their curved faces and the core keep the gap the same width all round, so the field is radial wherever the coil turns.'}],
   exploded:[{idea:'Core and coil are one piece that turns together.',tempting:'The coil is wound on a frame that seems to hug the core.',
-      physics:'The core hangs from a brass bracket that reaches it through the gap between the pole tips; the coil turns round it with 1 mm of air each side. Press “Explode”: the core slides out through the open face of the coil.'},null],
+      physics:'The core is held by a brass bracket that reaches it through the gap between the pole tips; the coil turns round it with 1 mm of air each side. Press “Assemble”, then “Explode”: the core slides out through the open face of the coil.'},null],
   radial:[{idea:'The iron is there only to make the field stronger.',tempting:'Iron does make the field stronger in the narrow gap, so it is half true.',
       physics:'Strength alone would not give an even scale. What matters is direction: B points along the radius, so it always lies in the coil’s plane and τ = NIAB at every angle. Flat poles, even strong ones, give τ = NIAB cos φ (step 7).'},null,
     {idea:'The iron keeps the coil cool.',tempting:'Big metal parts often act as heat sinks in electronics.',
       physics:'The coil carries only a few milliamperes, so it hardly heats at all. The shape of the iron is about the field: the gap is the same width all round, so B crosses it along the radius.'}],
   gap:[null,{idea:'A few millimetres of air, to give the coil room.',tempting:'More room looks safer, so the coil can never rub.',
       physics:'Air carries the field far worse than iron, so every extra millimetre of air weakens B in the gap. Read the orange marks: 1 mm of air, the 1 mm coil, 1 mm of air. Just enough to turn freely.'},
-    {idea:'The gap is about a centimetre, as wide as it looks in the book.',tempting:'Textbook figures are not to scale and draw a wide gap so the coil shows clearly.',
+    {idea:'The gap is about a centimetre, as wide as it looks in the book.',tempting:'Many textbook figures are not to scale and draw the gap wide so the coil shows clearly.',
       physics:'The core here is only 15 mm across, and the whole gap is 3 mm, with the 1 mm coil in the middle. A 1 cm air gap would make the field in it much weaker.'}],
   along:[{idea:'All four sides carry current, so all four give torque.',tempting:'All four sides do carry the same current.',
       physics:'A force also needs a field. The top and bottom sides pass above and below the core, outside the gap, where the field is weak. Nearly all the torque comes from the two long sides: τ = 2(NIlB)(b/2) = NIAB.'},null,
@@ -32,18 +32,18 @@ const W={
     {idea:'The coil turns away from the field, so its torque weakens as it turns.',tempting:'That is exactly what happens in a uniform field (step 7), so it is a good instinct.',
       physics:'Here the field is radial: wherever the coil turns, B still lies in its plane, so τ = NIAB at every angle and φ ∝ I. Try I = 2 mA, then 4 mA: 11.5°, then 22.9°.'}],
   uniform:[{idea:'Every galvanometer is linear: double I, double φ.',tempting:'The radial-field meter (step 6) is, and φ = (NAB/k) I is the formula everyone learns.',
-      physics:'That formula needs B in the coil’s plane at every angle. With flat poles the plane turns away from B, each side’s arm shrinks, and kφ = NIAB cos φ. Each extra mA adds less deflection: watch the graph bend.'},null,
+      physics:'That formula needs B in the coil’s plane at every angle. With flat poles the plane turns away from B, each side’s arm shrinks, and kφ = NIAB cos φ. Read the note: 3 mA gives 16.5°, but 6 mA gives only 29.8°, less than double.'},null,
     {idea:'Once the coil starts turning it gets easier, so it turns more.',tempting:'Things often seem to get easier once they get going.',
-      physics:'Both effects work the other way: the springs push back harder as φ grows (kφ), and the turning torque NIAB cos φ gets smaller as the coil turns away from B. So doubling I gives less than double.'}],
+      physics:'Nothing gets easier. The springs push back in step with φ, as in the radial meter, but the turning torque NIAB cos φ shrinks as the coil turns away from B. So doubling I gives less than double.'}],
   susp:[{idea:'The beam turns by half the mirror’s angle.',tempting:'You may remember a factor of 2 and put it the wrong way round.',physics:BEAM_RULE+' 10° gives 20°.'},
-    {idea:'The beam just turns with the mirror, by the same angle.',tempting:'The mirror and the beam look locked together.',physics:BEAM_RULE+' That doubling is what makes the lamp-and-scale meter so sensitive.'},null]};
+    {idea:'The beam just turns with the mirror, by the same angle.',tempting:'The mirror and the beam look locked together.',physics:BEAM_RULE+' That doubling helps the lamp-and-scale meter show very small turns.'},null]};
 const WQ=[
   [{idea:'The core makes the coil turn faster.',tempting:'It sits at the centre of the moving part, like an axle.',
       physics:'The core is fixed and does not drive the coil. How far the coil turns is set by φ = (NAB/k) I. The core’s job is the field: with the concave poles it makes B radial and, being iron, stronger in the narrow gap.'},null,
     {idea:'The iron core is part of the circuit and lowers the resistance.',tempting:'Iron is a metal, and metals conduct.',
       physics:'No current goes through the core; it is not connected to the coil. The coil’s resistance comes from its copper wire. The core shapes the magnetic field, not the circuit.'},
-    {idea:'The core is what stops the coil swinging.',tempting:'Damping is real, and NCERT’s eddy-current section mentions galvanometers whose fixed metal core damps the coil.',
-      physics:'Damping helps, but it is not what this soft-iron core is for. Its main job, the board answer, is to make the field radial and strong in the gap. In this lab the damping comes from eddy currents in the aluminium former.'}],
+    {idea:'The core is what stops the coil swinging.',tempting:'Damping is real: eddy currents in metal near a moving coil do oppose its swing.',
+      physics:'Damping helps, but it is not what this soft-iron core is for. Its job, the board answer, is to make the field radial and strong in the gap. In this lab’s meter the swing is damped by eddy currents in the aluminium former (step 5).'}],
   [{idea:'Use τ = NIAB sin θ with the deflection as θ.',tempting:'τ = NIAB sin θ is the formula for a loop in a uniform field.',
       physics:'There θ is the angle between B and the coil’s normal. In a radial field B always lies in the coil’s plane, so θ = 90° and sin θ = 1 at every deflection. With sin φ the coil could never start turning.'},
     {idea:'The torque falls as cos φ as the coil turns.',tempting:'That is right for flat poles with no core (step 7).',
@@ -58,11 +58,11 @@ const WQ=[
       physics:'N, A and B all change: N goes up 1.4 times, A halves and B doubles. 1.4 × 0.5 × 2 = 1.4.'}],
   [{idea:'The radial-field result holds for any magnet.',tempting:'kφ = NIAB is the formula everyone learns for a galvanometer.',
       physics:'In a uniform field the coil’s plane turns away from B by φ. Each side’s force keeps its size, but its arm shrinks to (b/2) cos φ, so τ = NIAB cos φ.'},null,
-    {idea:'Use τ = NIAB sin, with φ as the angle.',tempting:'τ = NIAB sin θ is the loop formula.',
+    {idea:'Use τ = NIAB sin φ, with the deflection φ as the angle.',tempting:'τ = NIAB sin θ is the loop formula.',
       physics:'There θ is between B and the coil’s normal. The coil starts with its plane along B (θ = 90°); after turning φ, θ = 90° − φ, so sin θ = cos φ. With sin φ there would be no torque at the start.'},
     {idea:'tan comes in because a tangent is involved somewhere.',tempting:'tan shows up in the tangent galvanometer and in the light-spot formula D tan 2φ.',
       physics:'Torque is force × arm. The force on each side stays NIlB and its arm is (b/2) cos φ, so τ = NIAB cos φ. Nothing here gives a tan.'}],
-  [{idea:'A power of ten slipped, usually in cm² to m².',tempting:'cm² to m² is 10⁻⁴, not 10⁻², which is an easy slip.',
+  [{idea:'A slip in the working.',tempting:'With 10⁻⁴, 10⁻⁵ and 10⁻³ all in one line, a power of ten is easy to drop.',
       physics:'3.6 cm² = 3.6 × 10⁻⁴ m². NAB/k = (30 × 3.6 × 10⁻⁴ × 0.25)/(2.7 × 10⁻⁵) = 100 rad per A, and 100 × 0.002 A = 0.2 rad.'},null,
     {idea:'A power of ten slipped in mA to A.',tempting:'The numbers look neat, so a slip in the units is easy to miss.',
       physics:'2 mA = 2 × 10⁻³ A, so φ = 100 rad/A × 0.002 A = 0.2 rad (11.5°). A check: 2 rad is about 115°, far past the 45° stop.'},

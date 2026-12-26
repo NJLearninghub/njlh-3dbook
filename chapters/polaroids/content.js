@@ -56,7 +56,7 @@ const WQ=[
     {idea:'Polarisation shows that light is a stream of particles.',tempting:'Light does come in photons (photoelectric effect), so particle ideas feel modern.',
       physics:'Polarisation is explained by a field that vibrates across the direction of travel. That is what it shows: light’s wave is transverse. The photon picture is real, but polarisation is not the evidence for it.'},
     {idea:'Light is a pressure wave, like sound.',tempting:'Sound is the wave we know best from daily life.',
-      physics:'Sound in air is longitudinal: the air moves back and forth along the direction of travel, so it cannot be polarised. Light can be cut off by turning a polaroid, so it must vibrate across the beam.'}],
+      physics:'Sound in air is longitudinal: the air moves back and forth along the direction of travel, so it cannot be polarised. Light leaving one polaroid can be cut off by turning a second, so it must vibrate across the beam.'}],
   [null,PO_ONCE,PO_FOUR,
     {idea:'Turning a polaroid only dims the light; it never cuts it off.',tempting:'Real light rarely goes completely black, so “dimmer” sounds safer.',
       physics:'At 90° and 270°, cos θ = 0, so I = I₁cos²θ = 0 for ideal sheets. With P3 out, press “Cross P1 and P2”: the after P2 readout shows 0.'}],

@@ -55,7 +55,7 @@ const WQ=[
       physics:'Well inside a long solenoid the field is uniform: B = μ₀nI. It changes only near the ends. Move the probe between −30 and 30 cm: the ratio stays about 1.'}],
   [BS_UNIFORM,{idea:'The field crowds together at the end and doubles.',tempting:'Field lines bunch near the ends of a bar magnet.',
       physics:'At the end only the turns on one side contribute, so B is half the inside value: μ₀nI/2. Field lines spread out as they leave the end; they do not crowd.'},null,BS_ZERO],
-  [{idea:'A current loop is an electric dipole.',tempting:'Loops and dipoles both appear in electrostatics, and the far field falls as 1/x³ in both.',
+  [{idea:'A current loop is an electric dipole.',tempting:'Dipoles are met first in electrostatics, and both far fields fall as 1/x³.',
       physics:'A steady current loop has no net charge and makes a magnetic field. Its far field matches a magnetic dipole of moment m = NIA, like a small bar magnet.'},null,
     {idea:'A loop acts as a single magnetic pole.',tempting:'One face of a loop acts like a north pole.',
       physics:'Each loop has a north face and a south face together, like a bar magnet. No single magnetic pole has ever been found. Far away the loop’s field is a dipole field, falling as 1/x³.'},

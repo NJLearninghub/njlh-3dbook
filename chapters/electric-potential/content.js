@@ -18,7 +18,7 @@ const W={
   dipole:[{idea:'The + charge wins, so V is positive in the middle.',tempting:'+q is often drawn first, so it can feel like the main charge.',
       physics:'+q and −q have the same size. '+EP_DIP_ZERO+' V is positive only on the +q side: 7490 V at 4 cm from the middle toward +q.'},null,
     {idea:'The − charge wins, so V is negative in the middle.',tempting:'Field lines end on −q, so it can seem to pull the potential down.',
-      physics:'+q and −q have the same size. '+EP_DIP_ZERO+' V is negative only on the −q side: −7490 V at 4 cm from the middle toward +q.'}],
+      physics:'+q and −q have the same size. '+EP_DIP_ZERO+' V is negative only on the −q side: −7490 V at 4 cm from the middle toward −q.'}],
   zero:[{idea:'V can be zero at only one point on the line.',tempting:'Most problems ask for just the point between the charges.',
       physics:'Beyond the smaller charge its nearness can make up for its size. Set 5/x = 3/(x − 16): x = 40 cm from the + charge, 24 cm past the − charge. Press “Zero points” to see both.'},null,
     {idea:'V can also be zero beyond the bigger charge.',tempting:'There are two sides to check, so either seems possible.',

@@ -36,7 +36,7 @@ const W={
     {idea:'At large angles the ray bends towards the normal.',tempting:'Towards the normal is the answer met most often.',
       physics:'Water to air is into a faster medium, so any refracted ray bends away: at 35°, r = 49.7°. Above 48.8° there is no refracted ray at all.'}],
   refl:[null,
-    {idea:'Reflection works like going into a faster medium, so r > i.',tempting:'In the step before, water to air, r came out larger than i.',
+    {idea:'Reflection works like going into a faster medium, so r > i.',tempting:'Two steps back, water to air, r came out larger than i.',
       physics:'The reflected wavelets grow in the same medium, at the same speed v₁, so AE = BC. The two triangles are congruent, so r = i = 35°.'},
     {idea:'Reflection works like going into a slower medium, so r < i.',tempting:'Air to water gave r smaller than i.',
       physics:'The reflected wave never enters the water. Its wavelets grow at v₁, the same speed as the incoming wave, so AE = BC and r = i = 35°.'}]};

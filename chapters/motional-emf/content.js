@@ -24,7 +24,7 @@ const W={
     {idea:'The speed was used in cm/s (1) instead of m/s.',tempting:'1 cm/s looks like a plain 1 to multiply by.',
       physics:'In SI, v = 1 cm/s = 0.01 m/s, so ε = 0.3 × 0.08 × 0.01 = 2.4 × 10⁻⁴ V. Using v = 1 gives 2.4 × 10⁻², 100 times too big.'}],
   leave2:[null,
-    {idea:'The emf is set by the side that runs along the motion.',tempting:'Both side lengths appear in the working, and it is easy to use the wrong one.',
+    {idea:'Mixed up which side cuts the field lines now.',tempting:'Both side lengths appear in the working, and it is easy to use the wrong one.',
       physics:'Only the side along the edge cuts lines, now 2 cm: ε = 0.3 × 0.02 × 0.01 = 6 × 10⁻⁵ V, four times smaller. The loop must travel 8 cm at 1 cm/s, so it lasts 8 s. Press “Move it out” and watch the clock.'},
     {idea:'Same loop, field and speed, so the same emf.',tempting:'The loop loses the same flux either way, so it feels as if nothing changes.',
       physics:'The total is the same, 4.8 × 10⁻⁴ Wb, but it is lost at a different rate. ε = 6 × 10⁻⁵ V for 8 s instead of 2.4 × 10⁻⁴ V for 2 s: ε × t = 4.8 × 10⁻⁴ Wb both times.'}],

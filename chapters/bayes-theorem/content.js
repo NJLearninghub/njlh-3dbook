@@ -21,7 +21,7 @@ const WQ=[
     {idea:'The causes must be equally likely.',tempting:'Many textbook problems pick a bag at random, so the priors come out equal.',
       physics:'Bayes works with any priors. In the bags step the die gives 1/2, 1/3, 1/6, and in the disease case P(D) = 0.01 against 0.99. Weighing unequal priors is exactly what the theorem does.'},
     {idea:'The causes must sit inside the evidence A.',tempting:'A appears in every term of the formula, so the E’s seem to belong to it.',
-      physics:'The E’s split the whole sample space, not A. A is any event with P(A) > 0 that can happen with the E’s. In the lab, D and D′ split all 1000 people, and the positives come from both.'}],
+      physics:'The E’s split the whole sample space, not A. A is any event with P(A) > 0, and it can overlap several of the E’s. In the lab, D and D′ split all 1000 people, and the positives come from both.'}],
   [{idea:'With an even prior, the test changes nothing.',tempting:'0.5 is the given prior, and it looks like a tie that nothing breaks.',
       physics:'The positive breaks the tie. P(D)P(+|D) = 0.45 and P(D′)P(+|D′) = 0.05, so P(D|+) = 0.45/0.5 = 0.9. Set P(D) = 50%, P(+|D) = 90%, P(+|D′) = 10% and read P(D|+).'},
     {idea:'Forgot to multiply the false-positive rate by P(D′).',tempting:'P(+|D′) = 0.1 is given ready, and it is easy to drop it in as it is.',

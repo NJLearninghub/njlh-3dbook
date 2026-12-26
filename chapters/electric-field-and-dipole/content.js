@@ -52,7 +52,7 @@ const WQ=[
       physics:'+qE and −qE do cancel, but they act along different lines unless p is along or against E. So they form a couple, τ = pE sin θ.'},null,
     {idea:'A field pushes a dipole along without turning it.',tempting:'A field pushes a single charge along, so a dipole seems to go the same way.',
       physics:'In a uniform field the forces on +q and −q are equal and opposite, so there is no net force. Being on different lines, they turn the dipole: τ = pE sin θ.'},
-    {idea:'A dipole always feels both a force and a torque.',tempting:'In a non-uniform field a dipole does feel both, so this is half right.',
+    {idea:'A dipole always feels both a force and a torque.',tempting:'In a non-uniform field a dipole generally feels both, so this is half right.',
       physics:'That is for a non-uniform field. In a uniform field +qE and −qE are exactly equal and opposite: no net force, only the couple pE sin θ.'}],
   [{idea:'The torque is zero at both ends, so no work is done.',tempting:'At 0° and at 180° the dipole feels no torque.',
       physics:'Work depends on the change in U, not on the torque at the ends. In between, the field resists all the way. U = −pE cos θ goes from −pE to +pE, so W = 2pE.'},

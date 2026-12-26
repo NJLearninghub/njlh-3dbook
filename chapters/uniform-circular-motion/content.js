@@ -10,7 +10,7 @@ const UC_OUT={idea:'The stone is flung outwards, so its acceleration points out.
 const UC_FLYOUT={idea:'Once free, the stone flies straight outwards.',tempting:'While whirling you feel the stone tugging outwards on the string.',
   physics:'That tug is the stone pulling on the string, the partner of the string’s inward pull on the stone. Cut the string and nothing pulls sideways, so the stone keeps the velocity it had: along the tangent. Press ✂ Cut.'};
 const UC_SPIRAL={idea:'The stone keeps curving after it is let go.',tempting:'It has been going round, so it seems to carry the curve with it.',
-  physics:'The curve came from the string’s pull. With the string cut nothing pulls sideways, so the path cannot bend: the stone goes straight along the tangent (first law). Press ✂ Cut and follow the dashed tangent.'};
+  physics:'The curve came from the string’s pull. With the string cut nothing pulls sideways, so seen from above the path cannot bend: the stone goes straight along the tangent (first law). Press ✂ Cut and follow the dashed tangent.'};
 const UC_SLIP={idea:'A slip in the working.',tempting:'It is easy to slip with these numbers.'};
 const W={
   whirl:[UC_CONST,null,

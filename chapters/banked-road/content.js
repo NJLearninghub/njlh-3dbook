@@ -22,7 +22,7 @@ const W={
   faster:[null,{idea:'Friction on a slope always points up the slope.',tempting:'A block resting on a ramp has friction up the slope, and that is the case we meet first.',
       physics:'Friction opposes the way the car tends to slide. Above v₀ the bank cannot turn it enough, so it tends to slide up and out. Friction points down the slope: 4.42 kN at 12 m/s.'},
     {idea:'A banked road needs no friction.',tempting:'At the optimum speed that is true.',
-      physics:'Only at v₀ = 7.2 m/s. At 12 m/s the car needs mv²/R = 7.2 kN, more than N alone gives, so friction adds 4.42 kN down the slope. Read f in the lab.'}],
+      physics:'Only at v₀ = 7.2 m/s. At 12 m/s the car needs mv²/R = 7.2 kN, but the level part of N gives only 2.9 kN, so friction adds 4.42 kN down the slope. Read f in the lab.'}],
   slower:[null,{idea:'Any trouble on a bend means slipping outward.',tempting:'Going too fast and sliding out is the danger we hear about.',
       physics:'Outward slipping comes above v_max, 13.1 m/s here. At 4 m/s the bank leans in more than the turn needs, so the car tends to slide down. Friction must hold 4.2 kN up the slope, but μN is only 1.8 kN.'},
     {idea:'Going slowly is always safe.',tempting:'On a level road slower always means safer.',

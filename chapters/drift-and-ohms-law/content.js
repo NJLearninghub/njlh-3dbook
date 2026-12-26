@@ -49,7 +49,7 @@ const WQ=[
     {idea:'Drift speed goes as V², like power.',tempting:'Power does go up four times when V doubles.',
       physics:'v_d = eEτ/m has E to the first power: double V, double v_d. In the lab 0.5 V gives 2.16 mm/s, 1 V gives 4.32 mm/s.'}],
   [null,{idea:'Same material, same drift speed.',tempting:'At the same voltage, v_d really is the same for a thick and a thin wire.',
-      physics:'Here the current is fixed, not the voltage. I = neAv_d, so with I the same, doubling A halves v_d. The lab gives 1.5 A at 1.10 mm/s for 0.1 mm²; 1.5 A in 0.2 mm² drifts at 0.55 mm/s.'},
+      physics:'Here the current is fixed, not the voltage. I = neAv_d, so with I the same, doubling A halves v_d. In the lab 1.5 A in 0.1 mm² drifts at 1.10 mm/s. Set A = 0.2 mm² and V = 0.13 V to keep I near 1.5 A: v_d falls to about 0.56 mm/s.'},
     {idea:'A thicker wire carries charge faster.',tempting:'Thick wires carry large currents, so their electrons seem faster.',
       physics:'Thick wires carry more current because they have more electrons, not faster ones. With the same I, v_d = I/(neA) halves when A doubles.'},
     {idea:'v_d goes as A², or doubled twice.',tempting:'Area involves a square of the width, so a square seems likely.',

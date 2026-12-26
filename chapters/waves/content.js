@@ -27,7 +27,7 @@ const W={
   closed:[{idea:'A closed pipe has all harmonics, like a string.',tempting:'Strings and open pipes go 1, 2, 3 times, and that pattern is learned first.',
       physics:'The closed end must be a displacement node and the open end an antinode, so only odd numbers of quarter-wavelengths fit. '+WV_ODD+' Here 171, 514, 857 Hz. Step the mode up: 343 Hz never appears.'},null,
     {idea:'A slip in which harmonics a closed pipe keeps.',tempting:'A closed pipe is known to skip some notes, and 686 Hz looks like a skip.',
-      physics:WV_ODD+' 686 Hz is 4 × 171 Hz, an even multiple, so it never fits. The next note is 3 × 171 = 514 Hz.'}],
+      physics:WV_ODD+' 686 Hz is 4f₁, an even multiple, so it never fits. The next note is 3f₁ = 514 Hz.'}],
   open:[{idea:'Opening the second end halves the note.',tempting:'There is a factor of 2 between closed and open pipes, and it is easy to put it the wrong way round.',
       physics:'With both ends open, both are antinodes, so half a wavelength fits instead of a quarter: λ = 2L = 1 m and f₁ = v/2L = 343 Hz, twice the closed pipe’s 171 Hz.'},
     {idea:'The note depends only on the length.',tempting:'The pipe is still 0.5 m long, and length sounds like what sets the note.',

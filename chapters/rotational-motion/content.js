@@ -30,7 +30,7 @@ const W={
   stool:[{idea:'Pulling the weights in uses energy, so the spin slows.',tempting:'Pulling in does take effort, and effort sounds like a loss.',
       physics:'No external torque acts, so L = Iω stays 10.1 kg m²/s. I falls from 5.05 to 1.45 kg m², so ω rises from 2 to 6.97 rad/s. The arms’ work raises K, from 10.1 J to 35.2 J.'},
     {idea:'Nothing pushes the stool round, so the spin stays the same.',tempting:'No torque means nothing changes, which sounds right.',
-      physics:'No torque keeps L = Iω fixed, not ω. When I falls from 5.05 to 1.45 kg m², ω must rise from 2 to 6.97 rad/s. Watch ω jump on the graph while L stays flat.'},null]};
+      physics:'No torque keeps L = Iω fixed, not ω. When I falls from 5.05 to 1.45 kg m², ω must rise from 2 to 6.97 rad/s. Watch ω jump on the graph while the purple L arrow keeps its length.'},null]};
 const WQ=[
   [{idea:'Used I = MR², the ring’s value.',tempting:'MR² is the first moment of inertia most people learn.',
       physics:'For a uniform disc I = ½MR² = ½ × 20 × 0.2² = 0.4 kg m². τ = FR = 5 N m, so α = 5/0.4 = 12.5 rad/s². 6.25 rad/s² is the ring.'},null,

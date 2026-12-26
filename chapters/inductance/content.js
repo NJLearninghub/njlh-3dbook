@@ -25,13 +25,13 @@ const W={
       physics:'Its field is harder to follow, but the flux it sends through all the outer turns comes to the same M (reciprocity). Press “Swap the coils”: M stays 1.13 × 10⁻⁴ H.'}],
   loops:[null,
     {idea:'The small loop’s field was spread over the big loop’s area.',tempting:'M is the same both ways, so it seems either loop’s centre field will do.',
-      physics:'M is the same both ways, but the small loop’s field is μ0I/2r1 only at its centre; outside the small loop it weakens and even reverses. The big loop’s field is nearly even over the small loop: M ≈ μ0πr1²/2r2.'},
-    {idea:'The area was left out of the flux.',tempting:'μ0/2r appears in the loop’s field, so a μ0 r/2 looks familiar.',
+      physics:'M is the same both ways, but the small loop’s field is μ0I/2r1 only at its centre; in its plane outside the small loop it points the other way and fades. The big loop’s field is nearly even over the small loop: M ≈ μ0πr1²/2r2.'},
+    {idea:'A slip in the working: the result has no r2 in it.',tempting:'μ0/2r appears in the loop’s field, so a μ0 r/2 looks familiar.',
       physics:'M = flux/I = (field at the centre) × (small loop’s area)/I = (μ0/2r2) × πr1². μ0r1/2 has no r2, yet a bigger outer loop gives a weaker field. In the lab: 9.88 × 10⁻¹⁰ H.'}],
   energy:[{idea:'Stored energy goes up in step with the current.',tempting:'Doubling the cause often doubles the effect.',
       physics:'U = ½LI², with I squared. In the lab, 2 A stores 1.58 × 10⁻³ J and 4 A stores 6.32 × 10⁻³ J: four times. The field B doubles, and the energy density B²/2μ0 goes up four times.'},null,
     {idea:'The energy depends only on L, which does not change.',tempting:'L really is fixed by the coil.',
-      physics:'L is fixed, but the energy also depends on how much current is built up: U = ½LI². Set “I to” at 2 A, then 4 A, and watch ½LI² go up four times.'}]};
+      physics:'L is fixed, but the energy also depends on how much current is built up: U = ½LI². Set “I to” at 2 A, then 4 A, press “Change the current” each time, and watch ½LI² go up four times.'}]};
 const WQ=[
   [{idea:'A slip in the powers of ten.',tempting:'0.4 has the right digit, 4.',
       physics:'L = ε Δt/ΔI = 200 × 0.1/5.0 = 4 H.'},null,

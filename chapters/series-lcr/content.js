@@ -12,7 +12,7 @@ const W={
     {idea:'The two voltages add as plain numbers to 220 V.',tempting:'In a DC series circuit the voltages across the parts do add up to the supply.',
       physics:SL_PLAIN+' Here √(151² + 160²) = 220 V. Look at the phasor diagram: VR along I, VC straight down.'},
     {idea:'Each part in series gets the full supply voltage.',tempting:'That is true for parts in parallel, and 220 V is the only given voltage.',
-      physics:'In series the current is shared, not the voltage: VC = I XC = 0.754 A × 212 Ω = 160 V. VR and VC are at 90°, so √(151² + 160²) = 220 V.'}],
+      physics:'In series the same current flows through each part and the voltage is split: VC = I XC = 0.754 A × 212 Ω = 160 V. VR and VC are at 90°, so √(151² + 160²) = 220 V.'}],
   lcr:[null,
     {idea:'All three were added as plain numbers: 3 + 8 + 4.',tempting:'In DC, resistances in series simply add.',
       physics:'R is in phase with the current, while XL and XC act at 90° to it in opposite directions. So XL and XC subtract, and that difference adds to R at right angles: Z = √(3² + (8 − 4)²) = 5 Ω.'},

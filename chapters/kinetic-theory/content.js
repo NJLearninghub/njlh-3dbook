@@ -55,7 +55,7 @@ const WQ=[
       physics:'P = ⅓ρv_rms², so v_rms = √(3P/ρ) = √(3 × 10⁵/1.25) = √(2.4 × 10⁵) ≈ 490 m/s.'},null,
     {idea:'A slip in the working.',tempting:'600 m/s is a believable speed for a gas molecule.',
       physics:'From P = ⅓ρv_rms²: v_rms = √(3P/ρ) = √(3 × 10⁵/1.25) = √(2.4 × 10⁵) ≈ 490 m/s.'},
-    {idea:'A slip in the working.',tempting:'Putting the 3 under ρ, √(P/3ρ) ≈ 163 m/s, gives a value close to this.',
+    {idea:'Left the 3 under ρ: v = √(P/3ρ) ≈ 163 m/s.',tempting:'In P = ⅓ρv_rms² the 3 sits beside ρ, so it is easy to keep it there.',
       physics:'P = ⅓ρv_rms² puts the 3 on top once you solve for v: v_rms = √(3P/ρ) = √(2.4 × 10⁵) ≈ 490 m/s.'}],
   [{idea:'Used f = 3, as for a monatomic gas.',tempting:'1.67 is the γ everyone remembers first.',
       physics:'A diatomic molecule moves in 3 directions and also spins about 2 axes: f = 5. γ = 1 + 2/f = 1 + 2/5 = 1.40.'},null,

@@ -8,7 +8,7 @@ const W={
   series:[{idea:'Capacitances in series add, like resistors in series.',tempting:'R adds in series, and the two sets of rules look alike.',
       physics:'For capacitors it is the other way round: 1/C = 1/9 + 1/9 + 1/9, so C = 3 pF. A chain acts like one capacitor with a wider gap. 27 pF is what they give in parallel; press “Joined” to see it.'},
     {idea:'Identical capacitors in a chain act like just one of them.',tempting:'Nothing seems to change when you repeat the same part.',
-      physics:'Each capacitor takes only part of the 120 V, here 40 V, so the chain stores less charge for the same voltage: 360 pC in all. C = Q/V = 360/120 = 3 pF, a third of one.'},null],
+      physics:'Each capacitor takes only part of the 120 V, here 40 V, so the chain stores less charge for the same voltage: 360 pC drawn from the battery. C = Q/V = 360/120 = 3 pF, a third of one.'},null],
   unequal:[null,{idea:'The middle-sized one takes the most.',tempting:'The middle value can feel like a fair, balanced choice.',
       physics:CC_SERIES_Q+' Here Q = 120 pC, so V = Q/C: 120/2 = 60 V, 120/3 = 40 V, 120/6 = 20 V. The smallest C takes the most.'},
     {idea:'The biggest capacitor takes the biggest voltage.',tempting:'For resistors in series the biggest R takes the most voltage.',

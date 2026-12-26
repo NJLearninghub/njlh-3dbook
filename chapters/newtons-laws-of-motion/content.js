@@ -31,9 +31,9 @@ const W={
     {idea:'A bounces back off B as if B were a wall.',tempting:'A ball does bounce back off a wall at the same speed.',
       physics:'Total momentum must stay 1.5 kg m/s. If A came back at 1.5 m/s, B would need 3 m/s, and the kinetic energy would grow from 1.1 J to 5.6 J. B is free to move, so it takes the speed.'}],
   real:[{idea:'The push gave the puck a store of force that runs out.',tempting:'It feels as if the push is “in” the puck and gets used up.',
-      physics:'Once the stick lets go, no push acts at all. Ideal ice shows it: the puck keeps 2 m/s for ever. On real ice friction gives a retardation μg = 0.196 m/s² and stops it after about 10 m.'},null,
+      physics:'Once the stick lets go, no push acts at all. Ideal ice shows it: the puck keeps 2 m/s for ever. On real ice friction gives a retardation μg = 0.02 × 9.8 ≈ 0.20 m/s² and stops it after about 10 m.'},null,
     {idea:'Moving things naturally come to rest.',tempting:'That is what we see every day, and it was Aristotle’s view too.',
-      physics:'They come to rest only because a force like friction acts. Switch Real off: with no friction the puck never slows. Switch it on: μ = 0.02 and the puck stops after about 10 m.'}]};
+      physics:'They come to rest only because a force like friction acts. Press Ideal: with no friction the puck never slows. Press Real: μ = 0.02 and the puck stops after about 10 m.'}]};
 const WQ=[
   [null,{idea:'A power of ten slipped in the working.',tempting:'The digits 1 and 6 are right, so a misplaced decimal is easy to miss.',
       physics:'MV = mv, so V = mv/M = (0.020 × 80)/100 = 1.6/100 = 0.016 m/s. Check: a 100 kg gun should recoil slowly.'},

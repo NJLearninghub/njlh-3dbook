@@ -10,7 +10,7 @@ const TG_MAX={idea:'The sin θ was left out.',tempting:'NIAB is the torque formu
 const TG_HALF={idea:'A factor of 2 slipped.',tempting:'0.48 is exactly half the right answer, so it looks close.',
   physics:'A = 0.10 × 0.10 = 0.01 m². τ = NIAB sin θ = 20 × 12 × 0.01 × 0.8 × 0.5 = 0.96 N m.'};
 const W={
-  wire:[{idea:'A factor of 2 slipped.',tempting:'0.33 T is exactly half the right value, so it looks close.',
+  wire:[{idea:'A factor of 2 slipped.',tempting:'0.33 T is about half the right value, so it looks close.',
       physics:'Float when ILB = mg: B = 0.2 × 9.8/(2 × 1.5) = 1.96/3 = 0.65 T. Set B = 0.33 T: F = 0.99 N, only half the 1.96 N weight, so the wire stays down.'},null,
     {idea:'The current was left out: B = mg/L.',tempting:'Weight and length are the two numbers that come first.',
       physics:'The force is F = ILB, so the 2 A must be in it: B = mg/(IL) = 1.96/(2 × 1.5) = 0.65 T. At 1.3 T the force would be 3.9 N, twice the weight.'}],

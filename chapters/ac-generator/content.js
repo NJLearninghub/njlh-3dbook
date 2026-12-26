@@ -54,7 +54,7 @@ const WQ=[
       physics:'ε0 = NBAω has both N and ω. Doubling each gives 2 × 2 = 4 times the peak emf.'},null,
     {idea:'The two changes cancel each other.',tempting:'When two things change at once, it is easy to think they balance.',
       physics:'N and ω are both on top in ε0 = NBAω, so their effects multiply: 2 × 2 = 4 times.'},
-    {idea:'A slip that puts one change on the bottom.',tempting:'Many formulas have quantities on the bottom, so it is easy to flip one.',
+    {idea:'A slip in the working.',tempting:'With two changes at once, it is easy to lose track of which way each one acts.',
       physics:'ε0 = NBAω: more turns and faster turning both raise the emf. 2 × 2 = 4 times.'}],
   [null,{idea:'The armature can be wired straight to the circuit.',tempting:'The armature is the coil itself, so it seems to need nothing else.',
       physics:'A coil wired straight to fixed wires would twist them round as it turns. Slip rings turn with the coil, and fixed brushes press on them.'},
@@ -66,7 +66,7 @@ const WQ=[
     {idea:'The average over a full turn is 2ε0/π.',tempting:'2ε0/π is a real average, and easy to quote for a full turn.',
       physics:'2ε0/π is the average over half a turn. Over a full turn the negative half cancels the positive half, so the average is zero.'},null,
     {idea:'The average is ε0/√2.',tempting:'ε0/√2 is the most quoted “typical” value of an AC emf.',
-      physics:'ε0/√2 is the rms value, from averaging ε². A plain average of ε adds equal positive and negative halves and gives zero.'}]];
+      physics:'ε0/√2 is the rms value, the square root of the average of ε². A plain average of ε adds equal positive and negative halves and gives zero.'}]];
 export default {
   slug:'ac-generator', title:'AC Generator: A Coil Turning in a Magnetic Field', subject:'physics', class:12, stage:'paper',
   ncert:{chapter:6,chapterTitle:'Electromagnetic Induction',ref:C6+' · AC generator'},

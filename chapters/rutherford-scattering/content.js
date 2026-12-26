@@ -34,7 +34,7 @@ const W={
       physics:'Only alphas aimed within 14.8 fm of the nucleus turn past 90°; most pass far away and turn a little. So small angles get many alphas and 180° very few. Watch the red dot as you move b.'}]};
 const WQ=[
   [null,{idea:'The closest approach is the size of the whole atom.',tempting:'10⁻¹⁰ m is the atomic size everyone remembers.',
-      physics:'The alpha gets deep inside the atom: '+RS_D+' That is about 10 000 times smaller than the atom.'},
+      physics:'The alpha gets deep inside the atom: '+RS_D+' That is a few thousand times smaller than the atom.'},
     {idea:'A slip in the powers of ten.',tempting:'With fm, MeV and 10⁻¹⁵ in play, an exponent is easy to lose.',
       physics:RS_D+' 3 × 10⁻¹⁸ m would be far smaller than a proton.'},
     {idea:'A slip in the powers of ten.',tempting:'With fm, MeV and 10⁻¹⁵ in play, an exponent is easy to lose.',

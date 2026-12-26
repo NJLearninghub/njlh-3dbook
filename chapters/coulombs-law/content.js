@@ -51,7 +51,7 @@ const WQ=[
     {idea:'The two pushes add as plain numbers.',tempting:'Two equal forces of kq²/a² look like 2kq²/a² in total.',
       physics:'They are 60° apart, so only their parts along the bisector add: 2(kq²/a²) cos 30° = √3 kq²/a². In the lab, 1.56 N net against a plain sum of 1.80 N.'},null,
     {idea:'Symmetry makes the forces cancel.',tempting:'Equal charges on a triangle do give zero force on a charge at the centre.',
-      physics:'That is for a charge at the centroid, pushed from three sides 120° apart. A corner charge has only two neighbours, both pushing it away from the opposite side, 60° apart: √3 kq²/a².'}],
+      physics:'That is for a charge at the centroid, pushed from three sides 120° apart. A corner charge has only two neighbours, each pushing it straight away along a side, 60° apart: √3 kq²/a².'}],
   [{idea:'A bigger K makes the force bigger.',tempting:'K is in the formula, and a bigger constant usually means a bigger answer.',
       physics:'K is under the line: F = q₁q₂/(4πε₀K r²). The liquid partly screens each charge, so the force drops K times: F/4.'},
     {idea:'The force depends only on the charges and the distance.',tempting:'The vacuum formula has only q₁, q₂ and r in it.',

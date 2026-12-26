@@ -58,7 +58,7 @@ const WQ=[
     {idea:'A slip in the working.',tempting:'60° is a familiar angle.',
       physics:'sin 60° = 0.87 would need n = 1/0.87 = 1.15. For n = 1.5, sin ic = 1/1.5 = 0.667, so ic = 41.8°.'}],
   [null,
-    {idea:'Gave the apparent depth instead of the rise.',tempting:'15 cm is the right apparent depth, and the step before asks for it.',
+    {idea:'Gave the apparent depth instead of the rise.',tempting:'15 cm is the right apparent depth, so it is the first number that comes out.',
       physics:'The coin seems to be at 20/(4/3) = 15 cm, so it is raised by 20 − 15 = 5 cm. Read the question once more: it asks how much it rises.'},
     {idea:'Used h(n − 1) for the rise.',tempting:'n − 1 shows up in many optics formulas.',
       physics:'20 × (4/3 − 1) = 6.7 cm is h(n − 1). The rise is h − h/n = h(1 − 1/n) = 20 × 1/4 = 5 cm.'},

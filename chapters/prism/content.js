@@ -7,7 +7,7 @@ const B={white:false,nm:1};
 // Wrong-answer pop-ups (engine/feedback.js): one entry per option, null on the right answer.
 const PR_N='In glass n is larger for shorter wavelengths: about 1.515 for red and 1.533 for violet in this lab.';
 const PR_RED={idea:'Red light is bent the most.',tempting:'Red and violet sit at the two ends of the spectrum, and it is easy to mix up which end is which.',
-  physics:PR_N+' A larger n means a bigger bend, so violet is deviated most. Press “Use white light”: δ violet = 40.05°, δ red = 38.43°.'};
+  physics:PR_N+' A larger n means a bigger bend, so violet is deviated most. With white light at i = 49.35° the lab shows δ violet = 40.05°, δ red = 38.43°.'};
 const PR_SAME={idea:'Glass has one refractive index for every colour.',tempting:'Problems give glass a single n, such as 1.5.',
   physics:PR_N+' If n were the same for all colours there would be no spectrum. With white light the lab shows a spread of 1.62° between violet and red.'};
 const W={
@@ -33,9 +33,9 @@ const W={
       physics:'With Dm = 40°: n = sin 50°/sin 30° = 0.766/0.5 = 1.532. √2 = sin 45°/sin 30° belongs to Dm = 30°. A larger Dm means a larger n.'}],
   water:[null,
     {idea:'The bending is fixed by the glass alone.',tempting:'It is the same prism, with the same n = 1.532.',
-      physics:'Bending depends on n of the glass relative to its surroundings: 1.532/1.33 = 1.152. Then sin((60° + Dm)/2) = 1.152 × 0.5, so Dm = 10.3°. Press the water button and watch Dm drop.'},
+      physics:'Bending depends on n of the glass relative to its surroundings: 1.532/1.33 = 1.152. Then sin((60° + Dm)/2) = 1.152 × 0.5, so Dm = 10.3°. Take it out and put it back with the water button: Dm goes from 40° to 10.3°.'},
     {idea:'Water makes the light bend more: Dm × 1.33.',tempting:'Water is denser than air, so it feels like it should add to the bending.',
-      physics:'40 × 1.33 = 53 multiplies the wrong thing. The glass is now only 1.532/1.33 = 1.152 times denser than its surroundings, much closer to 1, so it bends light less: Dm = 10.3°.'}],
+      physics:'40 × 1.33 = 53 multiplies the wrong thing. The glass is now only 1.532/1.33 = 1.152 times the index of its surroundings, much closer to 1, so it bends light less: Dm = 10.3°.'}],
   thin:[null,
     {idea:'Used δ = nA instead of (n − 1)A.',tempting:'n × A = 1.5 × 5° = 7.5° uses both numbers given.',
       physics:'If the glass had n = 1, like the air round it, it would not bend light at all. (n − 1)A gives 0 then; nA would give 5°. So δ = (1.5 − 1) × 5° = 2.5°, as the lab shows.'},

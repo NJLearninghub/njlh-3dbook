@@ -7,7 +7,7 @@ const B={mat:'Si',dop:'pure',logN:Math.log10(5e22),T:300};
 // Wrong-answer pop-ups (engine/feedback.js): one entry per option, null on the right answer.
 const BD_LAW='Doping does not leave the minority alone: the extra carriers fill in the other kind, so nₑnₕ = nᵢ² stays fixed.';
 const BD_PENTA=n=>({idea:n+' gives a p-type crystal.',tempting:'It is easy to mix up which group gives which type.',
-  physics:n+' has 5 valence electrons, like arsenic: 4 bond and the 5th is set free, so it gives n-type. p-type needs a trivalent atom such as indium, boron or aluminium, which leaves a hole.'});
+  physics:n+' has 5 valence electrons'+(n==='Arsenic'?'':', like arsenic')+': 4 bond and the 5th is set free, so it gives n-type. p-type needs a trivalent atom such as indium, boron or aluminium, which leaves a hole.'});
 const W={
   bands:[null,
     {idea:'Diamond is carbon, and carbon conducts, so its gap is small.',tempting:'Pencil lead (graphite) is carbon too, and it conducts.',
@@ -53,7 +53,7 @@ const WQ=[
     {idea:'Holes always equal electrons.',tempting:'That is true in pure silicon.',
       physics:'nₑ = nₕ only when pure. In n-type nₑnₕ = nᵢ², so nₕ = (10¹⁶)²/10²² = 10¹⁰ m⁻³.'},
     {idea:'Used nₑ/nᵢ instead of nᵢ²/nₑ.',tempting:'10²²/10¹⁶ = 10⁶ is a quick division.',
-      physics:'10⁶ has no units of m⁻³ and is how many times nₑ exceeds nᵢ. The law is nₑnₕ = nᵢ², so nₕ = 10³²/10²² = 10¹⁰ m⁻³.'}],
+      physics:'nₑ/nᵢ = 10⁶ is a pure number, how many times nₑ exceeds nᵢ, not a density. The law is nₑnₕ = nᵢ², so nₕ = 10³²/10²² = 10¹⁰ m⁻³.'}],
   [null,
     {idea:'About 1 eV makes an insulator.',tempting:'1 eV sounds like a big energy for one electron.',
       physics:'1 eV is silicon’s gap (1.1 eV), and silicon is a semiconductor. Insulators have gaps of several eV: diamond 5.4 eV.'},
