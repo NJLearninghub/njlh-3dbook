@@ -24,7 +24,7 @@ const W={
   cm2:[null,
     {idea:'m does not change when the final image moves.',tempting:'The lenses and their distance apart stay the same.',
       physics:'The first image must now sit at the eyepiece’s focus, so the object moves out to 2.59 cm. mo falls from 4 to 3.375 and me from 5 to 4: m = 13.5. Switch the final image and watch.'},
-    {idea:'The relaxed-eye setting gives more magnification.',tempting:'Infinity sounds like the bigger setting, and a relaxed eye feels better.',
+    {idea:'The relaxed-eye setting gives more magnification.',tempting:'An image at infinity sounds like the bigger setting, and a relaxed eye feels better.',
       physics:'Moving the final image from 25 cm to infinity lowers both parts: me from 5 to 4 and mo from 4 to 3.375. So m = 3.375 × 4 = 13.5, less than 20.'}],
   tube:[null,
     {idea:'Moving the lenses apart makes the image weaker and smaller.',tempting:'Light spreads out over a longer path.',
